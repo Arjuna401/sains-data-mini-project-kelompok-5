@@ -1,0 +1,9 @@
+Model,TN,FP,FN,TP
+LR - Baseline,972,0,49,1
+LR - Class Weight,722,250,10,40
+LR - SMOTE,728,244,10,40
+RF - Baseline,967,5,48,2
+RF - Class Weight,971,1,50,0
+RF - SMOTE,936,36,45,5
+LR - SMOTENC,730,242,10,40
+RF - SMOTENC,898,74,34,16
