@@ -80,8 +80,6 @@ sains-data-mini-project-kelompok-5/
 │   ├── Artikel_Ilmiah_Kelompok_5_Stroke_Prediction.docx        # Sumber Word artikel ilmiah
 │   ├── Lembar_Kerja_Mini_Project_Sains_Data_Kelompok_5.pdf     # Lembar Kerja Kelompok Pertemuan 15
 │   ├── Lembar_Kerja_Mini_Project_Sains_Data_Kelompok_5.docx    # Sumber Word Lembar Kerja Kelompok
-│   ├── LK_Individu_Arjuna_41525010139.md / .pdf                # Tugas Mandiri Individu — Arjuna Putra R. P.
-│   ├── LK_Individu_Bayu_41525010020.md / .docx                 # Tugas Mandiri Individu — Bayu Samudra B
 │   └── DRAFT_POSTINGAN_LINKEDIN_M4.md                          # Draf Portofolio LinkedIn (Versi Arjuna & Bayu)
 ├── slides/
 │   ├── Pitch_Deck_Kelompok_5_Stroke_Prediction.pdf             # Slide presentasi (10 slide)
@@ -90,14 +88,15 @@ sains-data-mini-project-kelompok-5/
 │   ├── 01-cover.webp                                           # Visual carousel 1: Sampul
 │   ├── 02-hasil-evaluasi-model.webp                            # Visual carousel 2: Hasil evaluasi model
 │   ├── 03-insight-bisnis.webp                                  # Visual carousel 3: 3 insight & rekomendasi
-│   ├── m1-colab-arjuna.png                                     # Bukti M1 Run All Colab (Arjuna)
-│   └── m1_bayu_confusion_matrix_eval.png                       # Visual evaluasi M1 Confusion Matrix & Recall (Bayu)
+│   └── linkedin/                                               # Versi siap unggah LinkedIn (PNG + PDF Carousel geser)
 ├── .vscode/
 │   └── tasks.json                                              # Shortcut launch Streamlit di VS Code (Ctrl+Shift+B)
 ├── requirements.txt                                            # Dependensi utama Streamlit + ML lokal
 ├── run_dashboard.bat                                           # Launcher 1-klik Dashboard Streamlit (Windows)
 └── README.md
 ```
+
+> **Catatan Branching:** Branch `main` hanya berisi luaran resmi **Kelompok 5** yang sudah stabil dan teruji. Berkas **Tugas Mandiri Individu (LK Individu)** masing-masing anggota tersimpan terpisah pada branch pribadi (`punyaarjuna` dan `punyabayu`).
 
 ---
 
