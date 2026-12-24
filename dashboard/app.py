@@ -680,6 +680,21 @@ elif menu == "5. Error Analysis Explorer (M2)":
         "lengkap dengan fitur asli pasien dan probabilitas prediksi model."
     )
 
+    h1, h2 = st.columns(2)
+    with h1:
+        st.info(
+            "**Studi Kasus M2 — Arjuna Putra R. P. (`41525010139`)**\n\n"
+            "- **Model:** `LR - SMOTE` | **Indeks Uji:** `#133` (**False Negative**)\n"
+            "- **Probabilitas Stroke:** `0,1364` (Aktual `1`, Prediksi `0`)\n"
+            "- **Profil:** Female, 38 thn, hipertensi `0`, jantung `0`, glukosa `101,45`, BMI kosong (imputasi median), `formerly smoked`."
+        )
+    with h2:
+        st.warning(
+            "**Studi Kasus M2 — Bayu Samudra B (`41525010020`)**\n\n"
+            "- **Model:** `LR - SMOTENC` (`0,1857`) & `RF - SMOTENC` (`0,0550`) | **Indeks Uji:** `#94` / ID `54385` (**False Negative**)\n"
+            "- **Profil:** Male, 45 thn, hipertensi `0`, jantung `0`, glukosa `64,14`, BMI `29,4` (tanpa missing), `never smoked`."
+        )
+
     c1, c2 = st.columns(2)
     with c1:
         err_model = st.selectbox(
