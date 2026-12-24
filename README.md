@@ -115,9 +115,8 @@ pip install -r dashboard/requirements.txt
 streamlit run dashboard/app.py
 ```
 
-### Opsi 3 — Google Colab (Reproduksi Notebook)
-- **Colab Arjuna (`41525010139`):** https://colab.research.google.com/drive/1ZfFVbrB8do0kKQSr3reJQqMgTuOgNbYG?usp=sharing
-- **Colab Bayu (`41525010020`):** https://colab.research.google.com/drive/1DUuWj5AbyjOKtrfBUaI-p661n5tAQ1aA
+### Opsi 3 — Google Colab Resmi Kelompok 5 (1-Klik *Restart & Run All*)
+- **Google Colab Kelompok 5:** https://colab.research.google.com/drive/16uJXoVjCXrD39-8kt4rw2AEJ8s-AEKsj *(dataset otomatis diunduh dari branch `main` saat dijalankan)*
 
 ---
 
