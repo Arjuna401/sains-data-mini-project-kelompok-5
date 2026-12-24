@@ -13,8 +13,8 @@
 |---|---|
 | **Nama Lengkap** | Bayu Samudra B |
 | **NIM** | 41525010020 |
-| **Peran** | Machine Learning Modeler *(serta Pengembang Dashboard Web Lokal)* |
-| **Tautan Google Colab Pribadi (Restart & Run All)** | `[LINK_COLAB_PRIBADI_BAYU]` |
+| **Peran** | Machine Learning Modeler & Full-Stack Web Developer |
+| **Tautan Google Colab Pribadi (Restart & Run All)** | https://colab.research.google.com/drive/1DUuWj5AbyjOKtrfBUaI-p661n5tAQ1aA |
 | **Tautan Repositori GitHub (Branch Kerja)** | https://github.com/Arjuna401/sains-data-mini-project-kelompok-5/tree/punyabayu |
 | **Tautan Repositori Utama Kelompok 5** | https://github.com/Arjuna401/sains-data-mini-project-kelompok-5 |
 
@@ -22,15 +22,12 @@
 
 ## M1. Audit & Reproduksi Kode (Sub-CPMK 31.1 & 43.1)
 
-### Bukti Tangkapan Layar Hasil Restart & Run All (Colab Pribadi)
+### Bukti Visual Hasil Evaluasi & Restart & Run All (Colab Pribadi)
 
-> **[TEMPELKAN SCREENSHOT CONFUSION MATRIX / TABEL EVALUASI 8+2 MODEL HASIL RESTART & RUN ALL GOOGLE COLAB PRIBADI BAYU DI SINI]**
->
-> *Panduan cepat untuk Bayu sebelum unggah ke LMS:*
-> 1. Buka `notebook/FINAL_MINI_PROJECT_KELOMPOK_5_STROKE_PREDICTION.ipynb` dari branch `punyabayu` di Google Colab pribadi Anda.
-> 2. Upload file `data/healthcare-dataset-stroke-data.csv` ke `/content/` (atau mount Drive/clone repo).
-> 3. Klik **Runtime → Restart session and run all**, pastikan seluruh sel berjalan hingga selesai tanpa error.
-> 4. Ambil tangkapan layar pada bagian **Confusion Matrix 8 Model** atau **Tabel Final Perbandingan Model**, tempelkan pada bagian ini di berkas `.docx`, lalu ganti `[LINK_COLAB_PRIBADI_BAYU]` dengan tautan share Colab Anda.
+![Evaluasi & Confusion Matrix LR-Baseline vs LR-SMOTENC dan Perbandingan Recall](../images/m1_bayu_confusion_matrix_eval.png)
+
+> **Tautan Google Colab Pribadi (siap Restart & Run All — auto-fetch dataset dari GitHub):**  
+> https://colab.research.google.com/drive/1DUuWj5AbyjOKtrfBUaI-p661n5tAQ1aA
 
 ### Ringkasan Angka Evaluasi Utama (Data Uji: 1.022 Pasien | 50 Kasus Stroke Aktual)
 

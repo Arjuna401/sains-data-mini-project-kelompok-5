@@ -62,11 +62,20 @@ sains-data-mini-project-kelompok-5/
 │   └── DATA_DICTIONARY.md                   # Kamus data lengkap 12 kolom
 ├── notebook/
 │   └── FINAL_MINI_PROJECT_KELOMPOK_5_STROKE_PREDICTION.ipynb  # Notebook end-to-end (Restart & Run All tested)
+├── web/
+│   ├── index.html                           # Portal Website Full-Stack Modern (Deploy-ready Vercel / GitHub Pages)
+│   ├── styles.css                           # Styling responsif dark-analytics
+│   ├── app.js                               # Chart.js interaktif, Threshold/Cost Simulator & Edge Inference
+│   ├── server.py                            # Backend Python (Starlette + Uvicorn) Live ML API
+│   └── data.json                            # Dataset agregasi, 10 model metrik, ROC, error M2 & bobot LR-SMOTENC
 ├── dashboard/
-│   ├── app.py                               # Aplikasi Web Analisis & Dashboard Lokal Interaktif (7 modul + Live Training & Demo Prediksi)
+│   ├── app.py                               # Aplikasi Web Analisis & Dashboard Lokal Interaktif (Streamlit 7 modul)
 │   ├── requirements.txt                     # Dependensi dashboard & ML lokal
 │   └── *.csv                                # Tabel metrik, ROC, confusion matrix, threshold
-├── run_dashboard.bat                        # Launcher 1-klik dashboard web lokal (Windows)
+├── requirements.txt                         # Dependensi utama (Web + Streamlit + ML)
+├── vercel.json                              # Konfigurasi deploy website ke Vercel
+├── run_web.bat                              # Launcher 1-klik Website Full-Stack (http://localhost:8000)
+├── run_dashboard.bat                        # Launcher 1-klik Dashboard Streamlit (http://localhost:8501)
 ├── report/
 │   ├── Artikel_Ilmiah_Kelompok_5_Stroke_Prediction.pdf        # Laporan artikel ilmiah (10–15 halaman)
 │   ├── Artikel_Ilmiah_Kelompok_5_Stroke_Prediction.docx       # Sumber Word artikel ilmiah
@@ -86,13 +95,31 @@ sains-data-mini-project-kelompok-5/
 
 ---
 
-## 5. How to Run (Web Lokal Tanpa Google Colab)
+## 5. How to Run & Deploy Website (Terminal VS Code)
 
-Pastikan Python 3.10+ sudah terpasang, lalu jalankan program analisis & dashboard Streamlit secara lokal (atau klik ganda `run_dashboard.bat` di Windows):
+### Opsi A — Menjalankan Website Full-Stack Lokal (Python API + Web UI)
+Jalankan dari terminal VS Code di folder proyek:
 
-```bash
-pip install -r dashboard/requirements.txt
-streamlit run dashboard/app.py
+```powershell
+# 1. Install dependensi (cukup sekali)
+pip install -r requirements.txt
+
+# 2. Jalankan server website lokal (atau klik ganda run_web.bat)
+.\.venv\Scripts\python.exe web\server.py
+```
+Buka browser di **`http://localhost:8000`**.
+
+### Opsi B — Menjalankan Dashboard Streamlit Lokal
+```powershell
+.\.venv\Scripts\streamlit.exe run dashboard\app.py
+```
+Buka browser di **`http://localhost:8501`**.
+
+### Opsi C — Deploy Website ke Publik (Vercel — 1 Perintah di Terminal VS Code)
+Folder `web/` dilengkapi *client-side inference* (bobot eksak `LR - SMOTENC`) dan `vercel.json`, sehingga langsung dapat di-deploy sebagai website publik gratis:
+
+```powershell
+npx vercel --prod
 ```
 
 ---
@@ -102,7 +129,7 @@ streamlit run dashboard/app.py
 | No | Nama & NIM | Peran | Tanggung Jawab Utama |
 |---:|---|---|---|
 | 1 | **Arjuna Putra Raspati Pinayungan** (`41525010139`) | Project Lead & Data Governance | Koordinasi proyek, perumusan masalah, integrasi hasil, manajemen GitHub, & tata kelola pengerjaan |
-| 2 | **Bayu Samudra B** (`41525010020`) | Machine Learning Modeler & Full-Stack Dashboard Developer | Pembangunan, pelatihan, & evaluasi Logistic Regression, Decision Tree, dan Random Forest (Class Weight, SMOTE, SMOTENC), Error Analysis, serta pengembangan dashboard web lokal |
+| 2 | **Bayu Samudra B** (`41525010020`) | Machine Learning Modeler & Full-Stack Web Developer | Pembangunan, pelatihan, & evaluasi Logistic Regression, Decision Tree, dan Random Forest (Class Weight, SMOTE, SMOTENC), Error Analysis, serta pengembangan website & dashboard lokal |
 | 3 | **Valiant Tegar Pratomo** (`41525010168`) | Data Analyst (EDA & Statistik) | Eksplorasi data (EDA), statistik deskriptif, analisis distribusi kelas, & interpretasi temuan |
 | 4 | **Pandu Pratama** (`41525010045`) | Data Engineer & Preprocessing | Pemeriksaan kualitas data, imputasi missing value, encoding, scaling, & pembagian data |
 | 5 | **Muhammad Hafiz Azvi** (`41525010108`) | Scientific Writer & Revisi Laporan | Penyusunan & revisi laporan artikel ilmiah, ringkasan rekomendasi, & materi presentasi |
