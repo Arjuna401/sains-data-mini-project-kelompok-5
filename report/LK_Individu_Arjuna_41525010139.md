@@ -14,65 +14,81 @@
 | **Nama Lengkap** | Arjuna Putra Raspati Pinayungan |
 | **NIM** | 41525010139 |
 | **Peran** | Project Lead & Data Governance |
-| **Tautan Repositori GitHub** | https://github.com/Arjuna401/sains-data-mini-project-kelompok-5 |
 | **Tautan Google Colab Pribadi (Restart & Run All)** | https://colab.research.google.com/drive/1ZfFVbrB8do0kKQSr3reJQqMgTuOgNbYG?usp=sharing |
+| **Tautan Branch Kerja GitHub** | https://github.com/Arjuna401/sains-data-mini-project-kelompok-5/tree/punyaarjuna |
+| **Tautan Repositori Kelompok 5** | https://github.com/Arjuna401/sains-data-mini-project-kelompok-5 |
 
 ---
 
 ## M1. Audit & Reproduksi Kode (Sub-CPMK 31.1 & 43.1)
 
-Saya telah menjalankan ulang seluruh sel notebook proyek kelompok (*Restart & Run All*) pada Google Colab pribadi hingga selesai tanpa error. Metrik utama yang diperhatikan adalah **Recall** kelas stroke pada model **Logistic Regression dengan SMOTENC**, yaitu **0,80 (80%)**.
-
-Berdasarkan *confusion matrix* pada **1.022 data uji** (50 kasus stroke aktual), model memperoleh **TP = 40** dan **FN = 10**. Artinya, model berhasil mengenali 40 pasien berisiko stroke lebih awal, sedangkan 10 kasus masih terlewat (*False Negative*). Dalam konteks layanan kesehatan, Recall yang tinggi penting untuk menekan pasien berisiko yang lolos dari proses penyaringan awal dibandingkan model baseline (`LR - Baseline` hanya memiliki Recall `0,02` dan melewatkan `49` pasien). Namun, model juga menghasilkan **242 False Positive** sehingga hasil prediksi tetap harus diverifikasi melalui pemeriksaan tenaga kesehatan dan bukan merupakan diagnosis klinis.
-
 **Bukti Hasil Restart & Run All di Google Colab Pribadi (Tabel Perbandingan Final 8 Model):**
 
 ![Bukti Restart & Run All Colab Pribadi](../images/m1-colab-arjuna.png)
+
+**Ringkasan Hasil Evaluasi & Simulasi Biaya Risiko pada 1.022 Data Uji (50 Kasus Stroke Aktual):**
+
+| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | TN | FP | FN | TP | Biaya (FN:FP = 10:1) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| LR - Baseline | 0,9521 | 1,0000 | 0,0200 | 0,0392 | 0,8417 | 972 | 0 | 49 | 1 | 490 |
+| LR - Class Weight | 0,7456 | 0,1379 | 0,8000 | 0,2353 | 0,8437 | 722 | 250 | 10 | 40 | 350 |
+| LR - SMOTE | 0,7515 | 0,1408 | 0,8000 | 0,2395 | **0,8450** | 728 | 244 | 10 | 40 | 344 |
+| RF - Baseline | 0,9481 | 0,2857 | 0,0400 | 0,0702 | 0,7862 | 967 | 5 | 48 | 2 | 485 |
+| RF - Class Weight | 0,9501 | 0,0000 | 0,0000 | 0,0000 | 0,7614 | 971 | 1 | 50 | 0 | 501 |
+| RF - SMOTE | 0,9207 | 0,1220 | 0,1000 | 0,1099 | 0,7432 | 936 | 36 | 45 | 5 | 486 |
+| **LR - SMOTENC** | 0,7534 | 0,1418 | **0,8000** | **0,2410** | 0,8373 | 730 | 242 | **10** | **40** | **342** |
+| RF - SMOTENC | 0,8943 | 0,1778 | 0,3200 | 0,2286 | 0,7828 | 898 | 74 | 34 | 16 | 414 |
+
+**Penjelasan Bisnis:**  
+Berdasarkan reproduksi kode di Google Colab pribadi, model kandidat utama **LR - SMOTENC** menghasilkan **Recall 0,80 (80%)** dengan **TP = 40**, **FN = 10**, **FP = 242**, dan **TN = 730** dari `1.022` data uji (`50` pasien stroke aktual). Dalam perspektif tata kelola risiko layanan kesehatan, angka `TP = 40` berarti sistem skrining awal berhasil menjaring 80% pasien berisiko stroke untuk segera dirujuk ke pemeriksaan lanjutan. Jumlah pasien kecolongan (`FN = 10`) turun **79,6%** dibandingkan `LR - Baseline` (Accuracy `95,21%` namun Recall hanya `2%` dengan `FN = 49`). Ketika diterjemahkan ke simulasi biaya risiko dengan rasio `FN:FP = 10:1`, `LR - SMOTENC` mencatat total biaya relatif terendah (**342 unit**) dibandingkan `LR - Baseline` (`490` unit) maupun `RF - SMOTENC` (`414` unit). Konsekuensinya adalah `242` *False Positive* yang membutuhkan pemeriksaan verifikasi dokter, sehingga model ini berfungsi murni sebagai alat bantu penyaringan awal (*triage*) dan bukan diagnosis medis.
 
 ---
 
 ## M2. Analisis Kritis & 1 Kasus Kegagalan Model (Sub-CPMK 41.1 & 62.1)
 
-- **Model yang dianalisis:** Logistic Regression + SMOTE
-- **Baris data uji yang salah diprediksi:** Indeks **133**
-- **Profil data:** Perempuan berusia `38` tahun, `hypertension = 0`, `heart_disease = 0`, `ever_married = Yes`, `work_type = Private`, `Residence_type = Rural`, `avg_glucose_level = 101,45`, nilai `bmi` kosong, dan `smoking_status = formerly smoked`.
-- **Label aktual vs prediksi:** Aktual `1` (stroke), diprediksi `0` (tidak stroke) dengan probabilitas stroke `0,1364` (**False Negative**).
+| Atribut Kasus | Nilai Detail |
+| :--- | :--- |
+| **Model & Indeks Data Uji** | Logistic Regression + SMOTE \| Baris Uji Indeks `133` |
+| **Status Prediksi & Probabilitas** | Aktual: `1` (Stroke) \| Prediksi: `0` (Tidak Stroke) \| Probabilitas Stroke: `0,1364` \| **False Negative (FN)** |
+| **Profil Lengkap Pasien** | `Female`, Usia `38` thn, Hipertensi: `0`, Penyakit Jantung: `0`, Menikah: `Yes`, Kerja: `Private`, Wilayah: `Rural`, Glukosa: `101,45` mg/dL, BMI: Kosong (diimputasi median), Merokok: `formerly smoked` |
 
 **Dugaan Penyebab Teknis:**  
-Karakteristik pasien pada baris indeks `133` tidak cukup kuat menyerupai pola mayoritas kasus stroke yang dipelajari model. Usia `38` tahun tergolong relatif muda dibandingkan mayoritas pasien stroke dalam dataset, tidak terdapat riwayat hipertensi maupun penyakit jantung, dan nilai `bmi` yang kosong diimputasi menggunakan median global sehingga menghilangkan sinyal risiko individual. Selain itu, Logistic Regression merupakan model linier sehingga kombinasi fitur dengan nilai berisiko rendah menghasilkan skor probabilitas jauh di bawah ambang klasifikasi `0,50`. Meskipun SMOTE menambah sampel sintetis kelas minoritas pada data latih, tidak semua variasi kasus minoritas berprofil atipikal dapat tertangkap.
+Kesalahan *False Negative* pada baris uji indeks `133` (probabilitas stroke hanya `0,1364`, jauh di bawah ambang `0,50`) disebabkan oleh kombinasi keterbatasan fitur, sifat linier model, dan imputasi nilai hilang. Secara statistik pada dataset, kasus stroke sangat didominasi oleh pasien usia lanjut serta penderita hipertensi, penyakit jantung, atau kadar glukosa tinggi. Sebaliknya, pasien indeks `133` berusia relatif muda (`38` tahun), tidak memiliki hipertensi maupun penyakit jantung, dan kadar glukosanya normal-batas (`101,45` mg/dL). Selain itu, nilai `bmi` pasien yang kosong diimputasi menggunakan median populasi keseluruhan sehingga menghilangkan potensi sinyal risiko obesitas individual. Karena Logistic Regression memodelkan hubungan aditif linier berbobot koefisien, bobot negatif dari usia muda dan ketiadaan komorbiditas menekan skor *log-odds* ke kelas negatif. Walaupun SMOTE mensintesis sampel minoritas baru pada ruang fitur latih, sampel sintetis lebih banyak terbentuk di klaster pasien berisiko tinggi konvensional sehingga kasus minoritas muda berprofil atipikal tetap sulit dipisahkan.
 
-**Usulan Perbaikan Konkret:**  
-Melakukan penyesuaian *threshold* klasifikasi menggunakan data validasi terpisah (misalnya menguji rentang *threshold* `0,30` hingga `0,10` berdasarkan rasio biaya `FN:FP`) serta menambahkan fitur interaksi non-linier agar profil pasien muda dengan kombinasi risiko tertentu dapat terdeteksi lebih sensitif.
+**1 Usulan Perbaikan Konkret:**  
+Menambahkan fitur indikator *missingness* untuk BMI (`bmi_is_missing`) serta melakukan *cost-sensitive threshold tuning* berbasis validasi silang (*Stratified 5-Fold Cross-Validation* pada data latih, bukan data uji) untuk menguji ambang batas yang lebih rendah (misalnya `0,20–0,35`) sesuai rasio biaya `FN:FP`, atau membandingkan model non-linier berpenalti seperti XGBoost/LightGBM dengan kalibrasi probabilitas.
 
 ---
 
 ## M3. Log Kontribusi & Refleksi Mandiri (200–300 Kata) (Sub-CPMK 71.1 & 72.1)
 
-Kontribusi murni saya dalam Mini Project Kelompok 5 adalah memimpin koordinasi pengerjaan tim, mengelola repositori GitHub publik (`https://github.com/Arjuna401/sains-data-mini-project-kelompok-5`), merumuskan masalah bisnis, serta ikut mengembangkan dan mengaudit eksperimen pemodelan pada berkas [`notebook/FINAL_MINI_PROJECT_KELOMPOK_5_STROKE_PREDICTION.ipynb`](../notebook/FINAL_MINI_PROJECT_KELOMPOK_5_STROKE_PREDICTION.ipynb) (khususnya integrasi delapan konfigurasi model Logistic Regression dan Random Forest dengan Class Weight, SMOTE, dan SMOTENC, visualisasi kurva ROC, *confusion matrix*, dan analisis biaya relatif `FN:FP`), serta melengkapi modul simulasi biaya risiko pada [`dashboard/app.py`](../dashboard/app.py) dan dokumentasi [`README.md`](../README.md).
+Kontribusi murni saya dalam Mini Project Kelompok 5 berfokus pada peran Project Lead dan Data Governance, meliputi pengelolaan repositori GitHub publik (`https://github.com/Arjuna401/sains-data-mini-project-kelompok-5`), koordinasi pembagian peran lima anggota, penyusunan kamus data pada [`data/DATA_DICTIONARY.md`](../data/DATA_DICTIONARY.md), serta audit reproduktibilitas pada [`notebook/FINAL_MINI_PROJECT_KELOMPOK_5_STROKE_PREDICTION.ipynb`](../notebook/FINAL_MINI_PROJECT_KELOMPOK_5_STROKE_PREDICTION.ipynb). Saya juga menambahkan modul simulasi analisis biaya risiko (`FN` vs `FP`) pada [`dashboard/app.py`](../dashboard/app.py), menyusun laporan artikel ilmiah 11 halaman di folder `report/`, pitch deck 10 slide di folder `slides/`, serta merapikan [`README.md`](../README.md) sesuai standar portofolio.
 
-Kendala tersulit yang saya hadapi adalah memastikan urutan eksekusi sel dan alur preprocessing khusus SMOTENC berjalan konsisten tanpa error saat *Restart & Run All*. Saya sempat mengalami `NameError` karena variabel preprocessing khusus SMOTENC belum didefinisikan sebelum dipanggil pada pipeline model, serta terdapat sel duplikat dan path *hardcode* `/content/` yang hanya berjalan di Colab. Saya mengatasinya dengan membersihkan sel duplikat, mengimpor `OrdinalEncoder` langsung pada blok SMOTENC, serta menambahkan deteksi path portabel agar notebook berjalan mulus baik di Google Colab maupun lokal.
+Kendala tersulit yang saya hadapi adalah memperbaiki struktur eksekusi notebook setelah penambahan eksperimen SMOTENC dan memastikan notebook dapat berjalan ulang dari awal hingga akhir (*Restart & Run All*) di luar lingkungan Google Colab. Pada versi awal, terdapat sel duplikat pada definisi `preprocessor_smote` yang menyebabkan `NameError` saat urutan sel diubah, serta penggunaan *path hardcode* `/content/` yang langsung gagal ketika dijalankan di lingkungan lokal. Saya mengatasinya dengan menghapus sel duplikat, mengimpor `OrdinalEncoder` langsung pada blok SMOTENC, serta menambahkan pencarian *path* portabel untuk Google Colab maupun folder lokal.
 
-Pelajaran utama yang saya peroleh dari *Data Science Lifecycle* adalah setiap tahapan saling bergantung. Pada kasus data tidak seimbang (`4,87%` stroke), akurasi tinggi (`95,21%`) tidak berarti apa-apa jika model gagal mendeteksi kelas minoritas. Evaluasi harus disesuaikan dengan konsekuensi kesalahan bisnis (`FN` vs `FP`) dan diterjemahkan secara realistis dengan tetap menyadari bahwa model ini merupakan alat skrining akademik, bukan diagnosis medis.
+Pelajaran utama yang saya peroleh dari *Data Science Lifecycle* adalah tata kelola data dan keselarasan metrik bisnis sama pentingnya dengan pemilihan algoritma. Pada data tidak seimbang (`4,87%` stroke), akurasi `95,21%` menyesatkan karena mengabaikan 49 dari 50 pasien berisiko. Setiap tahap—dari validasi kualitas data, pencegahan *data leakage*, hingga penerjemahan *Confusion Matrix* menjadi dampak biaya risiko—menentukan apakah solusi benar-benar layak sebagai alat bantu skrining akademik.
 
 ---
 
-## M4. Portofolio LinkedIn (Standar Industri / Nilai Tambah)
+## M4. Draf Postingan LinkedIn — Versi Peran Project Lead (Nilai Tambah Portofolio)
 
-> Draf siap posting (disertai 3 gambar carousel 1:1 pada folder `images/`):
-
-Bagaimana model Machine Learning dengan akurasi **95,21%** bisa tetap kecolongan **49 dari 50 pasien berisiko stroke** hanya karena salah memilih metrik evaluasi?
-
-Dalam mini project mata kuliah Sains Data di Universitas Mercu Buana, saya bersama tim **Kelompok 5** membangun sistem deteksi dini risiko stroke menggunakan **Stroke Prediction Dataset** (`5.110` pasien, `4,87%` kasus stroke).
-- Melakukan EDA & *preprocessing pipeline* tanpa *data leakage* (*stratified split* 80:20, `1.022` data uji).
-- Membandingkan 8 konfigurasi Logistic Regression vs Random Forest (Baseline, Class Weight, SMOTE, SMOTENC).
-- Menerjemahkan *Confusion Matrix* ke simulasi biaya risiko `FN:FP` (`1:1` hingga `20:1`) & membangun dashboard Streamlit.
-
-**Hasil Utama (`1.022` Data Uji, `50` Kasus Stroke):**
-- **LR - Baseline:** Accuracy `95,21%` | Recall `2%` (`49` pasien kecolongan).
-- **LR - SMOTENC:** Recall melonjak ke `80%` (`40` terdeteksi, `FN` turun ke `10`) | F1-Score tertinggi `0,2410`.
-- **LR - SMOTE:** ROC-AUC tertinggi `0,8450` | Recall `80%`.
-
-**Pelajaran terbesar (Project Lead):** Akurasi tinggi tidak cukup pada data tidak seimbang; evaluasi harus selaras dengan dampak risiko kesalahan.
-
-GitHub: https://github.com/Arjuna401/sains-data-mini-project-kelompok-5  
-#DataScience #MachineLearning #PortfolioProject #Python #ImbalancedData #StrokePrediction #UniversitasMercuBuana
+> Bagaimana model Machine Learning dengan Accuracy **95,21%** bisa kecolongan **49 dari 50 pasien berisiko stroke** hanya karena salah memilih metrik evaluasi?
+>
+> Dalam Mini Project Sains Data (Universitas Mercu Buana), saya memimpin tim **Kelompok 5** membangun sistem deteksi dini risiko stroke menggunakan **Stroke Prediction Dataset** (`5.110` pasien, hanya `4,87%` kasus stroke — rasio `19,5:1`).
+>
+> **Pendekatan & Tata Kelola Proyek yang Kami Bangun:**
+> - Menyusun kamus data & *preprocessing pipeline* anti-*data leakage* (*stratified split* 80:20 pada `1.022` data uji).
+> - Membandingkan 8 konfigurasi Logistic Regression & Random Forest (Baseline, Class Weight, SMOTE, SMOTENC).
+> - Menerjemahkan *Confusion Matrix* ke simulasi biaya risiko `FN:FP` (`1:1` hingga `20:1`), *Error Analysis*, & Dashboard Streamlit.
+>
+> **Angka Dampak Utama (`1.022` Data Uji — `50` Kasus Stroke):**
+> - **LR - Baseline:** Accuracy `95,21%` | Recall hanya `2%` (`49` pasien kecolongan).
+> - **LR - SMOTENC:** Recall melonjak ke `80%` (`40` terdeteksi; `FN` turun `79,6%` ke `10`), F1-Score tertinggi `0,2410`, dan total biaya risiko terendah (`342` unit pada rasio `FN:FP = 10:1`).
+> - **LR - SMOTE:** ROC-AUC tertinggi `0,8450` dengan Recall `80%`.
+>
+> **Refleksi Project Lead:** Akurasi tinggi tidak ada artinya jika melanggar prosedur evaluasi atau gagal menekan risiko bisnis/keselamatan yang paling mahal *(eksperimen akademik, bukan alat diagnosis medis)*.
+>
+> Repositori GitHub: https://github.com/Arjuna401/sains-data-mini-project-kelompok-5  
+> Dashboard Lokal: `pip install -r dashboard/requirements.txt && streamlit run dashboard/app.py`
+>
+> #DataScience #MachineLearning #PortfolioProject #Python #ImbalancedData #StrokePrediction #UniversitasMercuBuana
