@@ -874,10 +874,14 @@ else:
 | No | Nama & NIM | Peran | Tanggung Jawab Utama |
 |---:|---|---|---|
 | 1 | **Arjuna Putra Raspati Pinayungan** (`41525010139`) | Project Lead & Data Governance | Koordinasi proyek, perumusan masalah, integrasi hasil, manajemen GitHub, & tata kelola pengerjaan |
-| 2 | **Bayu Samudra B** (`41525010020`) | Machine Learning Modeler & Full-Stack Dashboard Developer | Pembangunan, pelatihan, & evaluasi Logistic Regression, Decision Tree, dan Random Forest (Class Weight, SMOTE, SMOTENC), Error Analysis, serta pengembangan dashboard web lokal |
-| 3 | **Valiant Tegar Pratomo** (`41525010168`) | Data Analyst (EDA & Statistik) | Eksplorasi data (EDA), statistik deskriptif, analisis distribusi kelas, & interpretasi temuan |
-| 4 | **Pandu Pratama** (`41525010045`) | Data Engineer & Preprocessing | Pemeriksaan kualitas data, imputasi missing value, encoding, scaling, & pembagian data |
-| 5 | **Muhammad Hafiz Azvi** (`41525010108`) | Scientific Writer & Revisi Laporan | Penyusunan & revisi laporan artikel ilmiah, ringkasan rekomendasi, & materi presentasi |
+| 2 | **Bayu Samudra B** (`41525010020`) | Machine Learning Modeler & Full-Stack Developer | Pembangunan, pelatihan, & evaluasi Logistic Regression, Decision Tree, dan Random Forest (Class Weight, SMOTE, SMOTENC), Error Analysis, serta pengembangan aplikasi web dashboard lokal |
+| 3 | **Valiant Tegar Pratomo** (`41525010168`) | Data Analyst | Eksplorasi data (EDA), statistik deskriptif, analisis distribusi kelas, & interpretasi temuan |
+| 4 | **Muhammad Hafiz Azvi** (`41525010108`) | Dashboard & Report | Visualisasi hasil, penyusunan & revisi laporan artikel ilmiah, ringkasan rekomendasi, & materi presentasi |
+| 5 | **Pandu Pratama** (`41525010045`) | Data Preprocessing | Pemeriksaan kualitas data, imputasi missing value, encoding, scaling, & pembagian data |
+
+**Tautan Resmi Kelompok 5:**
+- GitHub: https://github.com/Arjuna401/sains-data-mini-project-kelompok-5
+- Google Colab Kelompok 5: https://colab.research.google.com/drive/16uJXoVjCXrD39-8kt4rw2AEJ8s-AEKsj
 """
     )
 
