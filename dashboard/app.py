@@ -354,9 +354,63 @@ st.divider()
 
 
 # ==================================================
-# 10. KESIMPULAN DAN REKOMENDASI
+# 10. SIMULASI ANALISIS BIAYA RISIKO (FN VS FP)
 # ==================================================
-st.header("6. Kesimpulan dan Rekomendasi")
+st.header("6. Simulasi Analisis Biaya Risiko (FN vs FP)")
+
+st.markdown(
+    "Pada deteksi dini stroke, kesalahan **False Negative (FN)** "
+    "(pasien stroke tidak terdeteksi) memiliki konsekuensi jauh lebih berat "
+    "dibandingkan **False Positive (FP)** (pemeriksaan lanjutan tambahan). "
+    "Simulasi berikut menggunakan bobot relatif untuk membandingkan total "
+    "biaya kesalahan antarmodel."
+)
+
+rasio_fn = st.select_slider(
+    "Pilih Rasio Biaya Relatif (FN : FP):",
+    options=[1, 5, 10, 20],
+    value=10,
+    format_func=lambda x: f"{x} : 1"
+)
+
+cost_df = confusion.copy()
+cost_df["Biaya_FN"] = cost_df["FN"] * rasio_fn
+cost_df["Biaya_FP"] = cost_df["FP"] * 1
+cost_df["Total_Biaya_Relatif"] = cost_df["Biaya_FN"] + cost_df["Biaya_FP"]
+cost_df_sorted = cost_df.sort_values("Total_Biaya_Relatif")
+
+st.dataframe(
+    cost_df_sorted[["Model", "FN", "FP", "Biaya_FN", "Biaya_FP", "Total_Biaya_Relatif"]],
+    use_container_width=True
+)
+
+fig, ax = plt.subplots(figsize=(11, 5))
+ax.barh(
+    cost_df_sorted["Model"],
+    cost_df_sorted["Total_Biaya_Relatif"],
+    color="#2b8cbe"
+)
+ax.set_xlabel(f"Total Biaya Relatif (Rasio FN:FP = {rasio_fn}:1)")
+ax.set_title(f"Perbandingan Total Biaya Risiko Kesalahan (Rasio {rasio_fn}:1)")
+ax.invert_yaxis()
+plt.tight_layout()
+st.pyplot(fig)
+plt.close(fig)
+
+best_cost_model = cost_df_sorted.iloc[0]["Model"]
+best_cost_val = int(cost_df_sorted.iloc[0]["Total_Biaya_Relatif"])
+st.success(
+    f"Pada rasio biaya FN:FP = {rasio_fn}:1, model dengan total biaya relatif "
+    f"terendah adalah **{best_cost_model}** ({best_cost_val} unit biaya relatif)."
+)
+
+st.divider()
+
+
+# ==================================================
+# 11. KESIMPULAN DAN REKOMENDASI
+# ==================================================
+st.header("7. Kesimpulan dan Rekomendasi")
 
 st.markdown("""
 ### Kesimpulan

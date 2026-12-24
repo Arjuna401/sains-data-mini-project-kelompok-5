@@ -1,125 +1,109 @@
+# Deteksi Dini Risiko Stroke Menggunakan Machine Learning (Imbalanced Data)
 
-# Deteksi Dini Risiko Stroke Menggunakan Machine Learning
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-ML-orange)
+![Imbalanced-Learn](https://img.shields.io/badge/Imbalanced--Learn-SMOTE%20%7C%20SMOTENC-green)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-red)
 
-**Mini Project Sains Data – Pertemuan 15**  
-**Kelompok 5 – Universitas Mercu Buana**
+**Mini Project Sains Data (W152500014) – Pertemuan 15**  
+**Kelompok 5 – Teknik Informatika, Fakultas Ilmu Komputer, Universitas Mercu Buana**
 
-## 1. Deskripsi Proyek
+---
 
-Proyek ini bertujuan untuk mengembangkan model Machine Learning yang dapat membantu mendeteksi risiko stroke berdasarkan karakteristik kesehatan dan demografi seseorang.
+## 1. Business Problem
 
-Fokus utama penelitian adalah menangani ketidakseimbangan kelas (*imbalanced data*), karena jumlah data pasien yang tidak mengalami stroke jauh lebih banyak dibandingkan pasien yang mengalami stroke.
+Pada dataset kesehatan berskala populasi, kasus positif stroke merupakan kelas minoritas yang sangat kecil dibandingkan kasus tidak stroke (4,87% vs 95,13%). Model klasifikasi konvensional yang hanya mengejar **Accuracy** berisiko mengabaikan pasien berisiko tinggi sehingga menghasilkan banyak **False Negative** (*kecolongan*).
 
-Penelitian membandingkan beberapa model dan teknik penanganan ketidakseimbangan data untuk mengetahui model yang mampu mengenali kasus stroke dengan lebih baik.
+Proyek ini membangun alur kerja *end-to-end* untuk membandingkan strategi penanganan *imbalanced data* (**Class Weight**, **SMOTE**, dan **SMOTENC**) pada **Logistic Regression** dan **Random Forest**, serta menerjemahkan *Confusion Matrix* ke dalam analisis risiko biaya relatif (**FN vs FP**).
 
-## 2. Tujuan Penelitian
+---
 
-1. Menganalisis ketidakseimbangan kelas pada dataset stroke.
-2. Membandingkan performa Logistic Regression dan Random Forest.
-3. Menguji teknik Class Weight, SMOTE, dan SMOTENC.
-4. Mengevaluasi model menggunakan Accuracy, Precision, Recall, F1-Score, dan ROC-AUC.
-5. Menganalisis kesalahan prediksi melalui Confusion Matrix.
-6. Menghitung dampak biaya relatif dari False Positive dan False Negative.
+## 2. Dataset & Kamus Data
 
-## 3. Dataset
+Dataset yang digunakan adalah **Stroke Prediction Dataset** (Kaggle) pada berkas [`data/healthcare-dataset-stroke-data.csv`](data/healthcare-dataset-stroke-data.csv):
 
-Dataset yang digunakan adalah **Stroke Prediction Dataset** dari Kaggle.
+- **Ukuran:** 5.110 baris × 12 kolom (10 fitur prediktor setelah kolom `id` dihapus, 1 target `stroke`)
+- **Distribusi Target:** `0` (Tidak Stroke) = 4.861 (95,13%) | `1` (Stroke) = 249 (4,87%) — rasio ~19,5:1
+- **Kualitas Data:** 0 baris duplikat; 201 *missing values* pada kolom `bmi` (diimputasi dengan median pada *pipeline* pelatihan)
+- **Kamus Data Lengkap:** lihat [`data/DATA_DICTIONARY.md`](data/DATA_DICTIONARY.md)
 
-- Jumlah data: 5.110 baris
-- Jumlah kolom: 12
-- Target: `stroke`
-- Data tidak mengalami stroke (0): 4.861
-- Data mengalami stroke (1): 249
-- Proporsi kelas minoritas: sekitar 4,87%
-- Missing value: 201 pada kolom `bmi`
+---
 
-Dataset disimpan pada folder `data/`.
+## 3. Key Results
 
-## 4. Metode Penelitian
+Evaluasi dilakukan pada **1.022 data uji** (20% stratified split; **50 kasus stroke aktual**):
 
-Tahapan penelitian mengikuti Data Science Lifecycle:
+| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | FN (Kecolongan) | FP |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| LR - Baseline | 0,9521 | 1,0000 | 0,0200 | 0,0392 | 0,8417 | 49 | 0 |
+| LR - Class Weight | 0,7456 | 0,1379 | 0,8000 | 0,2353 | 0,8437 | 10 | 250 |
+| LR - SMOTE | 0,7515 | 0,1408 | 0,8000 | 0,2395 | **0,8450** | 10 | 244 |
+| RF - Baseline | 0,9481 | 0,2857 | 0,0400 | 0,0702 | 0,7862 | 48 | 5 |
+| RF - Class Weight | 0,9501 | 0,0000 | 0,0000 | 0,0000 | 0,7614 | 50 | 1 |
+| RF - SMOTE | 0,9207 | 0,1220 | 0,1000 | 0,1099 | 0,7432 | 45 | 36 |
+| **LR - SMOTENC** | 0,7534 | 0,1418 | **0,8000** | **0,2410** | 0,8373 | **10** | 242 |
+| RF - SMOTENC | 0,8943 | 0,1778 | 0,3200 | 0,2286 | 0,7828 | 34 | 74 |
 
-1. Data Understanding
-2. Data Preparation
-3. Exploratory Data Analysis (EDA)
-4. Modeling
-5. Evaluation
-6. Analisis Risiko dan Rekomendasi
+**Temuan Utama:**
+1. **Jebakan Accuracy:** `LR - Baseline` mencapai Accuracy 95,21%, tetapi Recall hanya 2% (49 dari 50 pasien stroke gagal terdeteksi).
+2. **Dampak Penanganan Imbalance:** `LR - SMOTENC` dan `LR - SMOTE` meningkatkan Recall dari **0,02 menjadi 0,80** (mendeteksi 40 dari 50 kasus stroke; FN turun dari 49 menjadi 10).
+3. **Trade-off & Risiko Biaya:** `LR - SMOTENC` unggul pada F1-Score (`0,2410`), sedangkan `LR - SMOTE` memiliki ROC-AUC tertinggi (`0,8450`). Pada rasio biaya kesalahan `FN:FP = 10:1` dan `20:1`, model dengan Recall tinggi menekan total biaya risiko secara signifikan dibandingkan baseline.
 
-## 5. Model Machine Learning
+---
 
-Delapan konfigurasi model yang dibandingkan:
-
-- Logistic Regression – Baseline
-- Logistic Regression – Class Weight
-- Logistic Regression – SMOTE
-- Random Forest – Baseline
-- Random Forest – Class Weight
-- Random Forest – SMOTE
-- Logistic Regression – SMOTENC
-- Random Forest – SMOTENC
-
-Evaluasi menggunakan Accuracy, Precision, Recall, F1-Score, dan ROC-AUC.
-
-## 6. Hasil Evaluasi Model
-
-| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
-|---|---:|---:|---:|---:|---:|
-| LR - Baseline | 0.9521 | 1.0000 | 0.0200 | 0.0392 | 0.8417 |
-| LR - Class Weight | 0.7456 | 0.1379 | 0.8000 | 0.2353 | 0.8437 |
-| LR - SMOTE | 0.7515 | 0.1408 | 0.8000 | 0.2395 | 0.8450 |
-| RF - Baseline | 0.9481 | 0.2857 | 0.0400 | 0.0702 | 0.7862 |
-| RF - Class Weight | 0.9501 | 0.0000 | 0.0000 | 0.0000 | 0.7614 |
-| RF - SMOTE | 0.9207 | 0.1220 | 0.1000 | 0.1099 | 0.7432 |
-| LR - SMOTENC | 0.7534 | 0.1418 | 0.8000 | 0.2410 | 0.8373 |
-| RF - SMOTENC | 0.8943 | 0.1778 | 0.3200 | 0.2286 | 0.7828 |
-
-**Temuan awal:** Logistic Regression dengan SMOTE menghasilkan Recall 0,80 dan F1-Score 0,2395. Sementara itu, Logistic Regression Baseline memiliki Accuracy tertinggi, tetapi Recall hanya 0,02. Hal ini menunjukkan bahwa Accuracy saja tidak cukup untuk mengevaluasi model pada dataset yang tidak seimbang.
-
-## 7. Struktur Repository
+## 4. Repository Structure
 
 ```text
 sains-data-mini-project-kelompok-5/
 ├── data/
-│   └── healthcare-dataset-stroke-data.csv
+│   ├── healthcare-dataset-stroke-data.csv   # Dataset Stroke Prediction (5.110 baris)
+│   └── DATA_DICTIONARY.md                   # Kamus data lengkap 12 kolom
 ├── notebook/
-│   └── FINAL_MINI_PROJECT_KELOMPOK_5_STROKE_PREDICTION.ipynb
-├── report/
-├── slides/
+│   └── FINAL_MINI_PROJECT_KELOMPOK_5_STROKE_PREDICTION.ipynb  # Notebook end-to-end (Restart & Run All tested)
 ├── dashboard/
+│   ├── app.py                               # Aplikasi Streamlit interaktif (7 bagian)
+│   ├── requirements.txt                     # Dependensi dashboard
+│   └── *.csv                                # Tabel metrik, ROC, confusion matrix, threshold
+├── report/
+│   ├── Artikel_Ilmiah_Kelompok_5_Stroke_Prediction.pdf        # Laporan artikel ilmiah (10–15 halaman)
+│   ├── Artikel_Ilmiah_Kelompok_5_Stroke_Prediction.docx       # Sumber Word artikel ilmiah
+│   ├── Lembar_Kerja_Mini_Project_Sains_Data_Kelompok_5.pdf    # Lembar Kerja Pertemuan 15
+│   └── Lembar_Kerja_Mini_Project_Sains_Data_Kelompok_5.docx   # Sumber Word Lembar Kerja
+├── slides/
+│   ├── Pitch_Deck_Kelompok_5_Stroke_Prediction.pdf            # Slide presentasi (8–12 slide)
+│   └── Pitch_Deck_Kelompok_5_Stroke_Prediction.pptx           # Sumber PowerPoint pitch deck
+├── images/
+│   ├── 01-cover.webp                        # Visual carousel 1: Sampul
+│   ├── 02-hasil-evaluasi-model.webp         # Visual carousel 2: Hasil evaluasi 8 model
+│   └── 03-insight-bisnis.webp               # Visual carousel 3: 3 insight & rekomendasi
 └── README.md
 ```
 
-## 8. Pembagian Tugas Kelompok
+---
 
-1. Anggota 1 – Project Leader
-2. Anggota 2 – Data Analyst
-3. Anggota 3 – Data Preprocessing
-4. Anggota 4 – Machine Learning
-5. Anggota 5 – Dashboard & Report
+## 5. How to Run
 
-## 9. Tools dan Teknologi
+Pastikan Python 3.10+ sudah terpasang, lalu jalankan dashboard Streamlit secara lokal:
 
-- Python
-- Google Colab
-- Pandas
-- NumPy
-- Scikit-learn
-- Imbalanced-learn
-- Matplotlib
-- Seaborn
-- GitHub
-
-## 10. Kesimpulan Sementara
-
-Penelitian menunjukkan bahwa penanganan imbalanced data berpengaruh terhadap kemampuan model dalam mendeteksi kasus stroke.
-
-Model dengan Accuracy tinggi belum tentu mampu mengenali pasien yang mengalami stroke. Oleh karena itu, Recall, Precision, F1-Score, ROC-AUC, serta analisis biaya kesalahan prediksi perlu dipertimbangkan secara bersamaan.
-
-Hasil penelitian ini merupakan eksperimen akademik dan bukan alat diagnosis medis.
+```bash
+pip install -r dashboard/requirements.txt
+streamlit run dashboard/app.py
+```
 
 ---
 
-**Universitas Mercu Buana**  
-**Mata Kuliah: Sains Data**  
-**Mini Project Pertemuan 15 – Kelompok 5**
+## 6. Contributors & Roles (Kelompok 5)
+
+| No | Nama & NIM | Peran | Tanggung Jawab Utama |
+|---:|---|---|---|
+| 1 | **Arjuna Putra Raspati Pinayungan** (`41525010139`) | Project Lead & Data Governance | Koordinasi proyek, perumusan masalah, integrasi hasil, manajemen GitHub, & evaluasi risiko |
+| 2 | **Valiant Tegar Pratomo** (`41525010168`) | Data Analyst | Eksplorasi data (EDA), statistik deskriptif, analisis distribusi kelas, & interpretasi temuan |
+| 3 | **Pandu Pratama** (`41525010045`) | Data Preprocessing | Pemeriksaan kualitas data, imputasi missing value, encoding, scaling, & split data |
+| 4 | **Bayu Samudra B** (`41525010020`) | Machine Learning Modeler | Pembangunan, pelatihan, & evaluasi Logistic Regression, Random Forest, Class Weight, SMOTE, & SMOTENC |
+| 5 | **Muhammad Hafiz Azvi** (`41525010108`) | Dashboard & Scientific Writer | Visualisasi hasil, pengembangan dashboard Streamlit, penyusunan artikel ilmiah, & materi presentasi |
+
+---
+
+## 7. Disclaimer
+
+Seluruh hasil pemodelan dan dashboard dalam repositori ini merupakan **eksperimen akademik** untuk mata kuliah Sains Data (Universitas Mercu Buana) dan **bukan** alat diagnosis medis maupun pengganti pemeriksaan tenaga kesehatan profesional.
