@@ -43,6 +43,8 @@ Evaluasi dilakukan pada **1.022 data uji** (20% stratified split; **50 kasus str
 | RF - SMOTE | 0,9207 | 0,1220 | 0,1000 | 0,1099 | 0,7432 | 45 | 36 |
 | **LR - SMOTENC** | 0,7534 | 0,1418 | **0,8000** | **0,2410** | 0,8373 | **10** | 242 |
 | RF - SMOTENC | 0,8943 | 0,1778 | 0,3200 | 0,2286 | 0,7828 | 34 | 74 |
+| DT - Baseline *(Pembanding)* | 0,9119 | 0,1552 | 0,1800 | 0,1667 | 0,5648 | 41 | 49 |
+| DT - Class Weight *(Pembanding)* | 0,9295 | 0,1562 | 0,1000 | 0,1220 | 0,5361 | 45 | 27 |
 
 **Temuan Utama:**
 1. **Jebakan Accuracy:** `LR - Baseline` mencapai Accuracy 95,21%, tetapi Recall hanya 2% (49 dari 50 pasien stroke gagal terdeteksi).
@@ -61,14 +63,20 @@ sains-data-mini-project-kelompok-5/
 ├── notebook/
 │   └── FINAL_MINI_PROJECT_KELOMPOK_5_STROKE_PREDICTION.ipynb  # Notebook end-to-end (Restart & Run All tested)
 ├── dashboard/
-│   ├── app.py                               # Aplikasi Streamlit interaktif (7 bagian)
-│   ├── requirements.txt                     # Dependensi dashboard
+│   ├── app.py                               # Aplikasi Web Analisis & Dashboard Lokal Interaktif (Streamlit 7 modul)
+│   ├── requirements.txt                     # Dependensi dashboard & ML lokal
 │   └── *.csv                                # Tabel metrik, ROC, confusion matrix, threshold
+├── .vscode/
+│   └── tasks.json                           # Shortcut launch Streamlit dari VS Code (Ctrl+Shift+B)
+├── requirements.txt                         # Dependensi utama Streamlit + ML lokal
+├── run_dashboard.bat                        # Launcher 1-klik Dashboard Streamlit (http://localhost:8501)
 ├── report/
 │   ├── Artikel_Ilmiah_Kelompok_5_Stroke_Prediction.pdf        # Laporan artikel ilmiah (10–15 halaman)
 │   ├── Artikel_Ilmiah_Kelompok_5_Stroke_Prediction.docx       # Sumber Word artikel ilmiah
 │   ├── Lembar_Kerja_Mini_Project_Sains_Data_Kelompok_5.pdf    # Lembar Kerja Pertemuan 15
-│   └── Lembar_Kerja_Mini_Project_Sains_Data_Kelompok_5.docx   # Sumber Word Lembar Kerja
+│   ├── Lembar_Kerja_Mini_Project_Sains_Data_Kelompok_5.docx   # Sumber Word Lembar Kerja
+│   ├── LK_Individu_Bayu_41525010020.md                        # Jawaban Tugas Mandiri Individu (Bayu Samudra B)
+│   └── LK_Individu_Bayu_41525010020.docx                      # Versi Word Tugas Mandiri Individu (Bayu Samudra B)
 ├── slides/
 │   ├── Pitch_Deck_Kelompok_5_Stroke_Prediction.pdf            # Slide presentasi (8–12 slide)
 │   └── Pitch_Deck_Kelompok_5_Stroke_Prediction.pptx           # Sumber PowerPoint pitch deck
@@ -81,14 +89,22 @@ sains-data-mini-project-kelompok-5/
 
 ---
 
-## 5. How to Run
+## 5. How to Run (Website Localhost via Streamlit di VS Code)
 
-Pastikan Python 3.10+ sudah terpasang, lalu jalankan dashboard Streamlit secara lokal:
+Buka folder proyek ini di **VS Code**, lalu jalankan perintah berikut di **Terminal VS Code** (atau cukup tekan **`Ctrl + Shift + B`**):
 
-```bash
+```powershell
+.\.venv\Scripts\streamlit.exe run dashboard\app.py
+```
+
+Jika dijalankan di komputer lain (belum ada `.venv`):
+
+```powershell
 pip install -r dashboard/requirements.txt
 streamlit run dashboard/app.py
 ```
+
+Website otomatis terbuka di **`http://localhost:8501`** *(atau klik ganda `run_dashboard.bat` di Windows)*.
 
 ---
 
@@ -96,11 +112,11 @@ streamlit run dashboard/app.py
 
 | No | Nama & NIM | Peran | Tanggung Jawab Utama |
 |---:|---|---|---|
-| 1 | **Arjuna Putra Raspati Pinayungan** (`41525010139`) | Project Lead & Data Governance | Koordinasi proyek, perumusan masalah, integrasi hasil, manajemen GitHub, & evaluasi risiko |
-| 2 | **Valiant Tegar Pratomo** (`41525010168`) | Data Analyst | Eksplorasi data (EDA), statistik deskriptif, analisis distribusi kelas, & interpretasi temuan |
-| 3 | **Pandu Pratama** (`41525010045`) | Data Preprocessing | Pemeriksaan kualitas data, imputasi missing value, encoding, scaling, & split data |
-| 4 | **Bayu Samudra B** (`41525010020`) | Machine Learning Modeler | Pembangunan, pelatihan, & evaluasi Logistic Regression, Random Forest, Class Weight, SMOTE, & SMOTENC |
-| 5 | **Muhammad Hafiz Azvi** (`41525010108`) | Dashboard & Scientific Writer | Visualisasi hasil, pengembangan dashboard Streamlit, penyusunan artikel ilmiah, & materi presentasi |
+| 1 | **Arjuna Putra Raspati Pinayungan** (`41525010139`) | Project Lead & Data Governance | Koordinasi proyek, perumusan masalah, integrasi hasil, manajemen GitHub, & tata kelola pengerjaan |
+| 2 | **Bayu Samudra B** (`41525010020`) | Machine Learning Modeler & Full-Stack Web Developer | Pembangunan, pelatihan, & evaluasi Logistic Regression, Decision Tree, dan Random Forest (Class Weight, SMOTE, SMOTENC), Error Analysis, serta pengembangan website & dashboard lokal |
+| 3 | **Valiant Tegar Pratomo** (`41525010168`) | Data Analyst (EDA & Statistik) | Eksplorasi data (EDA), statistik deskriptif, analisis distribusi kelas, & interpretasi temuan |
+| 4 | **Pandu Pratama** (`41525010045`) | Data Engineer & Preprocessing | Pemeriksaan kualitas data, imputasi missing value, encoding, scaling, & pembagian data |
+| 5 | **Muhammad Hafiz Azvi** (`41525010108`) | Scientific Writer & Revisi Laporan | Penyusunan & revisi laporan artikel ilmiah, ringkasan rekomendasi, & materi presentasi |
 
 ---
 
