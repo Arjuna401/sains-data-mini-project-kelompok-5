@@ -62,7 +62,14 @@ Evaluasi dilakukan pada **1.022 data uji** (20% *stratified split*, `random_stat
 
 ---
 
-## 4. Repository Structure
+## 4. Repository Structure & Tautan Berkas Utama
+
+- **Notebook End-to-End:** [`notebook/FINAL_MINI_PROJECT_KELOMPOK_5_STROKE_PREDICTION.ipynb`](notebook/FINAL_MINI_PROJECT_KELOMPOK_5_STROKE_PREDICTION.ipynb)
+- **Laporan Artikel Ilmiah (PDF):** [`report/Artikel_Ilmiah_Kelompok_5_Stroke_Prediction.pdf`](report/Artikel_Ilmiah_Kelompok_5_Stroke_Prediction.pdf)
+- **Slide Presentasi / Pitch Deck (PDF):** [`slides/Pitch_Deck_Kelompok_5_Stroke_Prediction.pdf`](slides/Pitch_Deck_Kelompok_5_Stroke_Prediction.pdf)
+- **Dashboard Interaktif:** [`dashboard/app.py`](dashboard/app.py)
+- **Dataset & Kamus Data:** [`data/healthcare-dataset-stroke-data.csv`](data/healthcare-dataset-stroke-data.csv) | [`data/DATA_DICTIONARY.md`](data/DATA_DICTIONARY.md)
+- **Draf Postingan LinkedIn:** [`report/DRAFT_POSTINGAN_LINKEDIN_M4.md`](report/DRAFT_POSTINGAN_LINKEDIN_M4.md)
 
 ```text
 sains-data-mini-project-kelompok-5/
@@ -70,52 +77,58 @@ sains-data-mini-project-kelompok-5/
 │   ├── healthcare-dataset-stroke-data.csv                      # Dataset Stroke Prediction (5.110 baris)
 │   └── DATA_DICTIONARY.md                                      # Kamus data lengkap 12 kolom
 ├── notebook/
-│   └── FINAL_MINI_PROJECT_KELOMPOK_5_STROKE_PREDICTION.ipynb   # Notebook end-to-end (42 sel, Restart & Run All tested)
+│   └── FINAL_MINI_PROJECT_KELOMPOK_5_STROKE_PREDICTION.ipynb   # Notebook end-to-end (Restart & Run All tested)
 ├── dashboard/
-│   ├── app.py                                                  # Aplikasi Web Lokal Streamlit Interaktif (7 modul + live demo)
+│   ├── app.py                                                  # Aplikasi Web Lokal Streamlit Interaktif
 │   ├── requirements.txt                                        # Dependensi dashboard & ML lokal
-│   └── *.csv                                                   # Tabel metrik, ROC, confusion matrix, threshold
+│   ├── class_distribution.csv                                  # Data ringkasan distribusi kelas
+│   ├── confusion_matrix.csv                                    # Data confusion matrix model
+│   ├── model_metrics.csv                                       # Data metrik evaluasi model
+│   ├── roc_curves.csv                                          # Data titik kurva ROC
+│   └── threshold_analysis.csv                                  # Data simulasi threshold
 ├── report/
-│   ├── Artikel_Ilmiah_Kelompok_5_Stroke_Prediction.pdf         # Laporan artikel ilmiah (11 halaman, sitasi APA)
-│   ├── Artikel_Ilmiah_Kelompok_5_Stroke_Prediction.docx        # Sumber Word artikel ilmiah
-│   ├── Lembar_Kerja_Mini_Project_Sains_Data_Kelompok_5.pdf     # Lembar Kerja Kelompok Pertemuan 15
-│   ├── Lembar_Kerja_Mini_Project_Sains_Data_Kelompok_5.docx    # Sumber Word Lembar Kerja Kelompok
-│   └── DRAFT_POSTINGAN_LINKEDIN_M4.md                          # Draf Portofolio LinkedIn (Versi Arjuna & Bayu)
+│   ├── Artikel_Ilmiah_Kelompok_5_Stroke_Prediction.pdf         # Laporan artikel ilmiah (PDF, sitasi APA)
+│   └── DRAFT_POSTINGAN_LINKEDIN_M4.md                          # Draf Portofolio LinkedIn (M4)
 ├── slides/
-│   ├── Pitch_Deck_Kelompok_5_Stroke_Prediction.pdf             # Slide presentasi (10 slide)
-│   └── Pitch_Deck_Kelompok_5_Stroke_Prediction.pptx            # Sumber PowerPoint pitch deck
+│   └── Pitch_Deck_Kelompok_5_Stroke_Prediction.pdf             # Slide presentasi (PDF)
 ├── images/
 │   ├── 01-cover.webp                                           # Visual carousel 1: Sampul
 │   ├── 02-hasil-evaluasi-model.webp                            # Visual carousel 2: Hasil evaluasi model
 │   ├── 03-insight-bisnis.webp                                  # Visual carousel 3: 3 insight & rekomendasi
-│   └── linkedin/                                               # Versi siap unggah LinkedIn (PNG + PDF Carousel geser)
+│   └── linkedin/                                               # Aset visual LinkedIn (PNG & PDF Carousel ID/EN)
 ├── .vscode/
-│   └── tasks.json                                              # Shortcut launch Streamlit di VS Code (Ctrl+Shift+B)
+│   └── tasks.json                                              # Task launch Streamlit di VS Code (Ctrl+Shift+B)
 ├── requirements.txt                                            # Dependensi utama Streamlit + ML lokal
 ├── run_dashboard.bat                                           # Launcher 1-klik Dashboard Streamlit (Windows)
 └── README.md
 ```
 
-> **Catatan Branching:** Branch `main` hanya berisi luaran resmi **Kelompok 5** yang sudah stabil dan teruji. Berkas **Tugas Mandiri Individu (LK Individu)** masing-masing anggota tersimpan terpisah pada branch pribadi (`punyaarjuna` dan `punyabayu`).
+> **Catatan Branching:** Branch `main` memuat luaran utama **Kelompok 5**. Dokumentasi tugas individu tersimpan terpisah pada branch pribadi (`punyaarjuna` dan `punyabayu`).
 
 ---
 
-## 5. How to Run (Website Localhost via Streamlit di VS Code)
+## 5. How to Run (Dashboard Streamlit Lokal)
 
-### Opsi 1 — Shortcut Langsung di VS Code
-Buka folder repositori ini di **VS Code**, lalu tekan **`Ctrl + Shift + B`** untuk menjalankan task otomatis Streamlit. Website otomatis terbuka di **`http://localhost:8501`**.
-
-### Opsi 2 — Terminal VS Code
+### Opsi 1 — 1-Klik di Windows (`run_dashboard.bat`)
+Klik dua kali [`run_dashboard.bat`](run_dashboard.bat) atau jalankan di terminal dari root repositori:
 ```powershell
-# Jika menggunakan .venv yang sudah disiapkan:
-.\.venv\Scripts\streamlit.exe run dashboard\app.py
+.\run_dashboard.bat
+```
 
-# Atau di komputer baru (install dependensi terlebih dahulu):
-pip install -r dashboard/requirements.txt
+### Opsi 2 — Shortcut Langsung di VS Code
+Buka folder repositori ini di **VS Code**, lalu tekan **`Ctrl + Shift + B`** untuk menjalankan task otomatis dari [`.vscode/tasks.json`](.vscode/tasks.json). Website otomatis terbuka di **`http://localhost:8501`**.
+
+### Opsi 3 — Terminal Manual
+```powershell
+# Install dependensi (pilih salah satu, isi identik):
+pip install -r requirements.txt
+# atau: pip install -r dashboard/requirements.txt
+
+# Jalankan dashboard Streamlit:
 streamlit run dashboard/app.py
 ```
 
-### Opsi 3 — Google Colab Resmi Kelompok 5 (1-Klik *Restart & Run All*)
+### Opsi 4 — Google Colab Kelompok 5 (*Restart & Run All*)
 - **Google Colab Kelompok 5:** https://colab.research.google.com/drive/16uJXoVjCXrD39-8kt4rw2AEJ8s-AEKsj *(dataset otomatis diunduh dari branch `main` saat dijalankan)*
 
 ---
