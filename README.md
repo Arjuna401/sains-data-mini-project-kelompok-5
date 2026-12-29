@@ -26,7 +26,7 @@ Kontribusi pribadi saya berfokus pada koordinasi tim, perumusan masalah, tata ke
 - **Laporan Artikel Ilmiah Kelompok 5 (PDF):** [`report/Artikel_Ilmiah_Kelompok_5_Stroke_Prediction.pdf`](report/Artikel_Ilmiah_Kelompok_5_Stroke_Prediction.pdf)
 - **Dokumentasi Folder Report:** [`report/README.md`](report/README.md)
 - **Notebook End-to-End:** [`notebook/FINAL_MINI_PROJECT_KELOMPOK_5_STROKE_PREDICTION.ipynb`](notebook/FINAL_MINI_PROJECT_KELOMPOK_5_STROKE_PREDICTION.ipynb)
-- **Slide Presentasi / Pitch Deck:** [`slides/Pitch_Deck_Kelompok_5_Stroke_Prediction.pdf`](slides/Pitch_Deck_Kelompok_5_Stroke_Prediction.pdf) ([`.pptx`](slides/Pitch_Deck_Kelompok_5_Stroke_Prediction.pptx))
+- **Slide Presentasi / Pitch Deck:** [`slides/Pitch_Deck_Kelompok_5_Stroke_Prediction.pdf`](slides/Pitch_Deck_Kelompok_5_Stroke_Prediction.pdf) 
 - **Bukti Screenshot M1 (*Restart & Run All* Colab Pribadi):** [`images/m1-colab-arjuna.png`](images/m1-colab-arjuna.png)
 - **Google Colab Pribadi Arjuna (*Restart & Run All*):** https://colab.research.google.com/drive/1ZfFVbrB8do0kKQSr3reJQqMgTuOgNbYG?usp=sharing
 
