@@ -116,12 +116,12 @@ CORE_8_MODELS = [
 ]
 
 NAV_ITEMS = [
-    ("Ringkasan & EDA", "Dashboard & EDA", ":material/grid_view:"),
-    ("Prediksi Risiko Stroke (ML)", "Prediksi Risiko (ML)", ":material/ecg_heart:"),
-    ("Komparasi Model & ROC", "Komparasi Model", ":material/monitoring:"),
-    ("Confusion Matrix & Threshold", "Matrix & Threshold", ":material/tune:"),
-    ("Simulasi Biaya Risiko", "Simulasi Biaya", ":material/payments:"),
-    ("Error Analysis (M2)", "Error Analysis", ":material/troubleshoot:"),
+    ("Ringkasan & EDA", "Ringkasan Data", ":material/grid_view:"),
+    ("Prediksi Risiko Stroke (ML)", "Cek Risiko Stroke", ":material/ecg_heart:"),
+    ("Komparasi Model & ROC", "Perbandingan Model", ":material/monitoring:"),
+    ("Confusion Matrix & Threshold", "Akurasi & Batas Risiko", ":material/tune:"),
+    ("Simulasi Biaya Risiko", "Dampak Salah Prediksi", ":material/balance:"),
+    ("Error Analysis (M2)", "Kasus Salah Prediksi", ":material/troubleshoot:"),
     ("Laporan, Ekspor CSV & Tim", "Laporan & Unduh CSV", ":material/description:"),
 ]
 
@@ -245,17 +245,28 @@ st.markdown(
         margin: 4px 0 8px 0;
     }}
 
-    /* Sidebar Navigation Buttons (Exact SembakoSmart AppShell nav items) */
-    section[data-testid="stSidebar"] .stButton {{
-        margin-bottom: 2px !important;
+    /* Sidebar Navigation Buttons (Exact SembakoSmart AppShell: crisp left-aligned, tight spacing) */
+    section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {{
+        gap: 0.25rem !important;
     }}
-    section[data-testid="stSidebar"] .stButton > button {{
+    section[data-testid="stSidebar"] div[data-testid="stButton"],
+    section[data-testid="stSidebar"] .stButton {{
+        margin: 0 !important;
         width: 100% !important;
+    }}
+    section[data-testid="stSidebar"] div[data-testid="stButton"] > button,
+    section[data-testid="stSidebar"] .stButton > button {{
+        position: relative !important;
+        overflow: hidden !important;
+        display: flex !important;
+        align-items: center !important;
         justify-content: flex-start !important;
         text-align: left !important;
+        width: 100% !important;
+        min-height: 40px !important;
         gap: 10px !important;
-        padding: 0.62rem 0.85rem !important;
-        border-radius: 12px !important;
+        padding: 0.52rem 0.9rem !important;
+        border-radius: 11px !important;
         border: 1px solid transparent !important;
         background-color: transparent !important;
         color: #637083 !important;
@@ -264,22 +275,52 @@ st.markdown(
         box-shadow: none !important;
         transition: background-color 0.15s ease, color 0.15s ease !important;
     }}
+    section[data-testid="stSidebar"] div[data-testid="stButton"] > button > div,
+    section[data-testid="stSidebar"] .stButton > button > div {{
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        text-align: left !important;
+        width: 100% !important;
+        gap: 10px !important;
+    }}
+    section[data-testid="stSidebar"] div[data-testid="stButton"] > button [data-testid="stMarkdownContainer"],
+    section[data-testid="stSidebar"] .stButton > button [data-testid="stMarkdownContainer"] {{
+        text-align: left !important;
+        margin-right: auto !important;
+    }}
+    section[data-testid="stSidebar"] div[data-testid="stButton"] > button:hover,
     section[data-testid="stSidebar"] .stButton > button:hover {{
         background-color: #F3FAF6 !important;
         color: {BRAND} !important;
     }}
+    section[data-testid="stSidebar"] div[data-testid="stButton"] > button[kind="primary"],
     section[data-testid="stSidebar"] .stButton > button[kind="primary"] {{
         background-color: {BRAND_LIGHT} !important;
         color: {BRAND} !important;
         font-weight: 700 !important;
-        border-right: 3.5px solid {BRAND} !important;
+        border: 1px solid #D1EFE0 !important;
     }}
+    section[data-testid="stSidebar"] div[data-testid="stButton"] > button[kind="primary"]::after,
+    section[data-testid="stSidebar"] .stButton > button[kind="primary"]::after {{
+        content: "" !important;
+        position: absolute !important;
+        right: 0 !important;
+        top: 8px !important;
+        bottom: 8px !important;
+        width: 3.5px !important;
+        border-radius: 4px 0 0 4px !important;
+        background-color: {BRAND} !important;
+    }}
+    section[data-testid="stSidebar"] div[data-testid="stButton"] > button[kind="primary"]:hover,
     section[data-testid="stSidebar"] .stButton > button[kind="primary"]:hover {{
         background-color: #DCF3E7 !important;
         color: {BRAND_DARK} !important;
     }}
+    section[data-testid="stSidebar"] div[data-testid="stButton"] > button p,
     section[data-testid="stSidebar"] .stButton > button p {{
         font-size: 13px !important;
+        text-align: left !important;
         margin: 0 !important;
     }}
 
@@ -1440,17 +1481,17 @@ if menu == "Ringkasan & EDA":
 # ==================================================
 elif menu == "Prediksi Risiko Stroke (ML)":
     render_page_header(
-        eyebrow="Prediksi Real-Time · Explainable ML",
-        title="Studio Prediksi Risiko Stroke",
-        subtitle="Masukkan data pasien di sisi kiri untuk langsung melihat skor probabilitas nyata, faktor penyebab utama, simulasi perbaikan, atau unggah CSV massal.",
-        badge_text="Live Predict Proba · 10 Model Aktif",
+        eyebrow="Prediksi Real-Time · Machine Learning",
+        title="Cek Risiko Stroke Pasien",
+        subtitle="Isi data pasien di sebelah kiri untuk langsung melihat perkiraan risiko stroke, penyebab utamanya, dan simulasi perbaikan gaya hidup.",
+        badge_text="Prediksi Langsung · 10 Model Aktif",
     )
 
     tab_single, tab_batch, tab_cohort = st.tabs(
         [
-            ":material/person_search: Prediksi Pasien Tunggal",
-            ":material/upload_file: Skrining Massal (CSV)",
-            ":material/format_list_numbered: Daftar Prioritas Cohort",
+            ":material/person_search: Cek 1 Pasien",
+            ":material/upload_file: Cek Banyak Pasien (Upload CSV)",
+            ":material/format_list_numbered: Daftar Pasien Uji (1.022)",
         ]
     )
 
@@ -1604,12 +1645,12 @@ elif menu == "Prediksi Risiko Stroke (ML)":
                         )
 
                     sim_threshold = st.slider(
-                        "Batas Keputusan (Threshold)",
+                        "Batas Risiko Tinggi",
                         0.10,
                         0.85,
                         0.50,
                         0.05,
-                        help="Pasien dengan probabilitas >= batas ini ditandai Berisiko Tinggi (KRITIS).",
+                        help="Kalau skor pasien mencapai batas ini (default 0,50 / 50%), status otomatis ditandai RISIKO TINGGI.",
                     )
 
                     sub_a, sub_b = st.columns([1.8, 1], vertical_alignment="center")
@@ -1690,13 +1731,13 @@ elif menu == "Prediksi Risiko Stroke (ML)":
         with right_out:
             with st.container(border=True):
                 render_section_header(
-                    "2. Hasil Prediksi Risiko",
-                    f"Dihitung langsung oleh pipeline terlatih {sim_model} pada cutoff {sim_threshold * 100:.0f}%.",
+                    "2. Hasil Perkiraan Risiko",
+                    f"Dihitung langsung oleh model {sim_model} dengan batas risiko tinggi {sim_threshold * 100:.0f}%.",
                 )
                 st.markdown(
                     f'<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">'
                     f'{render_pill_html(tier_label, tier_tone)}'
-                    f'<span style="font-size:12px;font-weight:700;color:{MUTED};">Persentil Populasi: Top {max(0.1, 100 - percentile_rank):.1f}%</span>'
+                    f'<span style="font-size:12px;font-weight:700;color:{MUTED};">Lebih tinggi dari {percentile_rank:.1f}% pasien lain</span>'
                     f"</div>",
                     unsafe_allow_html=True,
                 )
@@ -1708,7 +1749,7 @@ elif menu == "Prediksi Risiko Stroke (ML)":
                         number={"suffix": "%", "font": {"size": 38, "color": INK}},
                         delta={
                             "reference": sim_threshold * 100,
-                            "suffix": "% vs cutoff",
+                            "suffix": "% dari batas risiko",
                             "increasing": {"color": DANGER_TEXT},
                             "decreasing": {"color": BRAND},
                         },
@@ -1736,18 +1777,18 @@ elif menu == "Prediksi Risiko Stroke (ML)":
                 sr1, sr2 = st.columns(2)
                 with sr1:
                     render_kpi_card(
-                        "Konsensus Model",
-                        f"{positive_votes} / {len(active_models)}",
-                        f"Rata-rata ensemble {ensemble_avg * 100:.1f}%",
+                        "Kesepakatan Model",
+                        f"{positive_votes} / {len(active_models)} Model",
+                        f"Rata-rata 10 model: {ensemble_avg * 100:.1f}%",
                         "cpu",
                         "ai",
                         "ai",
                     )
                 with sr2:
                     render_kpi_card(
-                        "Keputusan Skrining",
-                        "Stroke (1)" if pred_label == 1 else "Aman (0)",
-                        f"Cutoff aktif {sim_threshold:.2f}",
+                        "Status Skrining",
+                        "Perlu Cek Lanjut" if pred_label == 1 else "Aman",
+                        f"Batas risiko aktif {sim_threshold * 100:.0f}%",
                         "alert" if pred_label == 1 else "check_circle",
                         tier_tone,
                         tier_tone,
@@ -1793,8 +1834,8 @@ elif menu == "Prediksi Risiko Stroke (ML)":
             with st.container(border=True):
                 contrib_df, method_label = compute_local_feature_contributions(sim_model, input_df, bundle)
                 render_section_header(
-                    "3. Faktor Penyebab Prediksi (Explainability)",
-                    f"Metode: {method_label}. Merah mendorong risiko naik, hijau menurunkan risiko.",
+                    "3. Penyebab Skor Risiko Ini",
+                    "Batang merah mendorong risiko naik, batang hijau mendorong risiko turun.",
                 )
                 fig_xai = go.Figure(
                     data=[
@@ -1821,8 +1862,8 @@ elif menu == "Prediksi Risiko Stroke (ML)":
         with ex_r:
             with st.container(border=True):
                 render_section_header(
-                    "4. Simulasi Perbaikan (What-If)",
-                    "Estimasi perubahan risiko jika faktor klinis yang dapat diubah membaik.",
+                    "4. Simulasi Jika Gaya Hidup Diperbaiki",
+                    "Perkiraan turunnya risiko jika glukosa, BMI, atau kebiasaan merokok diperbaiki.",
                 )
                 cf_df = run_counterfactual_scenarios(sim_model, input_df, prob, bundle)
                 st.dataframe(
@@ -1838,7 +1879,7 @@ elif menu == "Prediksi Risiko Stroke (ML)":
                 )
 
         # --- Optional Deep Dive: 10-Model Consensus & Session History ---
-        with st.expander(f"Lihat Detail Konsensus di Seluruh {len(active_models)} Model"):
+        with st.expander(f"Lihat Perbandingan Hasil di Seluruh {len(active_models)} Model"):
             fig_cons = go.Figure(
                 data=[
                     go.Bar(
@@ -1855,7 +1896,7 @@ elif menu == "Prediksi Risiko Stroke (ML)":
                 x=sim_threshold * 100,
                 line_dash="dash",
                 line_color=INK,
-                annotation_text=f"Cutoff {sim_threshold * 100:.0f}%",
+                annotation_text=f"Batas risiko {sim_threshold * 100:.0f}%",
                 annotation_position="top right",
             )
             fig_cons.update_layout(
@@ -2275,10 +2316,10 @@ elif menu == "Komparasi Model & ROC":
 # ==================================================
 elif menu == "Confusion Matrix & Threshold":
     render_page_header(
-        eyebrow="Kalibrasi Ambang Keputusan",
-        title="Confusion Matrix & Simulasi Threshold",
-        subtitle="Geser batas probabilitas untuk melihat langsung perubahan jumlah pasien stroke terdeteksi (TP), terlewat (FN), dan alarm palsu (FP).",
-        badge_text="Simulasi Real-Time · 0.05 - 0.90",
+        eyebrow="Pengaturan Batas Risiko",
+        title="Akurasi & Simulasi Batas Risiko (Threshold)",
+        subtitle="Geser batas risiko untuk melihat perubahan jumlah pasien stroke yang berhasil tertangkap (TP), terlewat (FN), dan cek ulang berlebih (FP).",
+        badge_text="Simulasi Langsung · 5% - 90%",
     )
 
     with st.container(border=True):
@@ -2291,7 +2332,7 @@ elif menu == "Confusion Matrix & Threshold":
             )
         with c_thr:
             threshold_val = st.slider(
-                "Ambang Batas Probabilitas (Threshold)",
+                "Batas Risiko Tinggi (Threshold)",
                 min_value=0.05,
                 max_value=0.90,
                 value=0.50,
@@ -2342,7 +2383,7 @@ elif menu == "Confusion Matrix & Threshold":
     col1, col2 = st.columns([1, 1.3])
     with col1:
         with st.container(border=True):
-            render_section_header(f"Confusion Matrix ({selected_model})", f"Cutoff aktif = {threshold_val:.2f}")
+            render_section_header(f"Confusion Matrix ({selected_model})", f"Batas risiko aktif = {threshold_val * 100:.0f}%")
             z_mat = [[int(tn), int(fp)], [int(fn), int(tp)]]
             text_mat = [
                 [f"TN<br><b>{int(tn)}</b>", f"FP (Alarm Palsu)<br><b>{int(fp)}</b>"],
@@ -2381,11 +2422,11 @@ elif menu == "Confusion Matrix & Threshold":
             fig_thr.update_yaxes(range=[0, 1.06])
             st.plotly_chart(style_plotly(fig_thr, height=340, legend_top=True), width="stretch")
 
-    with st.expander("Lihat & Unduh Tabel Sweep Threshold (0.05 - 0.90)"):
+    with st.expander("Lihat & Unduh Tabel Pengaruh Batas Risiko (5% - 90%)"):
         st.download_button(
-            "Download Sweep Threshold (.csv)",
+            "Download Tabel Batas Risiko (.csv)",
             data=to_csv_bytes(thr_df),
-            file_name=f"threshold_sweep_{selected_model.lower().replace(' ', '_')}.csv",
+            file_name=f"pengaruh_batas_risiko_{selected_model.lower().replace(' ', '_')}.csv",
             mime="text/csv",
             icon=":material/download:",
         )
@@ -2393,35 +2434,46 @@ elif menu == "Confusion Matrix & Threshold":
 
 
 # ==================================================
-# HALAMAN 5: SIMULASI BIAYA RISIKO (FN VS FP)
+# HALAMAN 5: DAMPAK SALAH PREDIKSI (FN VS FP)
 # ==================================================
 elif menu == "Simulasi Biaya Risiko":
     render_page_header(
-        eyebrow="Analisis Keputusan Klinis",
-        title="Simulasi Biaya Risiko (FN vs FP)",
-        subtitle="Bandingkan total biaya risiko ketika melewatkan pasien stroke (FN) jauh lebih mahal dibanding alarm palsu (FP).",
-        badge_text="Asymmetric Cost Optimizer",
+        eyebrow="Evaluasi Dampak Kesalahan Medis",
+        title="Dampak Salah Prediksi (Terlewat vs Cek Ulang)",
+        subtitle="Bukan tagihan uang — ini adalah simulasi bobot dampak medis: melewatkan pasien stroke (FN) jauh lebih fatal daripada cek ulang pasien sehat (FP).",
+        badge_text="Perbandingan Bobot Risiko FN vs FP",
+    )
+
+    st.markdown(
+        """
+        <div class="ss-banner ss-banner-info">
+            <b>Cara membaca halaman ini:</b> Bayangkan 1 pasien sehat yang sempat dicek ulang (<b>False Positive / FP</b>) bernilai <b>1 poin beban</b>.
+            Sedangkan 1 pasien stroke yang gagal terdeteksi (<b>False Negative / FN</b>) dampaknya bisa <b>10x hingga 20x lebih berat</b> karena menyangkut keselamatan nyawa.
+            Model terbaik adalah yang <b>total skor dampak kesalahannya paling kecil</b>.
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     with st.container(border=True):
-        c1, c2 = st.columns([1.1, 2], vertical_alignment="bottom")
+        c1, c2 = st.columns([1.2, 1.9], vertical_alignment="bottom")
         with c1:
             preset = st.radio(
-                "Pilih Skenario Rasio FN : FP",
+                "Seberapa berat 1 kasus stroke terlewat (FN) vs cek ulang (FP)?",
                 [1, 5, 10, 20],
                 index=2,
                 horizontal=True,
-                format_func=lambda x: f"{x} : 1",
+                format_func=lambda x: f"{x}x lebih berat",
             )
         with c2:
-            rasio_fn = st.slider("Atau geser rasio biaya FN dibanding 1 unit FP:", 1, 40, preset)
+            rasio_fn = st.slider("Atau geser bobot dampak stroke terlewat (FN) dibanding 1 poin cek ulang (FP):", 1, 40, preset)
 
     cost_df = active_cm.copy()
-    cost_df["Rasio_FN_FP"] = f"{rasio_fn}:1"
-    cost_df["Biaya_FN"] = cost_df["FN"] * rasio_fn
-    cost_df["Biaya_FP"] = cost_df["FP"] * 1
-    cost_df["Total_Biaya_Relatif"] = cost_df["Biaya_FN"] + cost_df["Biaya_FP"]
-    cost_df_sorted = cost_df.sort_values("Total_Biaya_Relatif").reset_index(drop=True)
+    cost_df["Bobot_FN_FP"] = f"{rasio_fn}:1"
+    cost_df["Dampak_Terlewat_FN"] = cost_df["FN"] * rasio_fn
+    cost_df["Dampak_CekUlang_FP"] = cost_df["FP"] * 1
+    cost_df["Total_Skor_Dampak"] = cost_df["Dampak_Terlewat_FN"] + cost_df["Dampak_CekUlang_FP"]
+    cost_df_sorted = cost_df.sort_values("Total_Skor_Dampak").reset_index(drop=True)
     best_row = cost_df_sorted.iloc[0]
     worst_row = cost_df_sorted.iloc[-1]
 
@@ -2436,13 +2488,13 @@ elif menu == "Simulasi Biaya Risiko":
 
     ck1, ck2, ck3, ck4 = st.columns(4)
     with ck1:
-        render_kpi_card("Model Paling Hemat", best_row["Model"], f"Total {int(best_row['Total_Biaya_Relatif'])} unit (cutoff 0.50)", "award", "brand", "brand")
+        render_kpi_card("Model Paling Aman", best_row["Model"], f"Skor dampak {int(best_row['Total_Skor_Dampak'])} poin (batas 50%)", "award", "brand", "brand")
     with ck2:
-        render_kpi_card("Penghematan Biaya", f"-{int(worst_row['Total_Biaya_Relatif'] - best_row['Total_Biaya_Relatif'])} unit", f"Dibanding {worst_row['Model']}", "wallet", "info", "info")
+        render_kpi_card("Penurunan Risiko", f"-{int(worst_row['Total_Skor_Dampak'] - best_row['Total_Skor_Dampak'])} poin", f"Dibanding {worst_row['Model']}", "shield_check", "info", "info")
     with ck3:
-        render_kpi_card("Cutoff Optimal SMOTENC", f"{best_opt_thr:.2f}", f"Total biaya turun ke {best_opt_cost} unit", "zap", "ai", "ai")
+        render_kpi_card("Batas Risiko Terbaik", f"{best_opt_thr * 100:.0f}%", f"LR-SMOTENC turun ke {best_opt_cost} poin", "zap", "ai", "ai")
     with ck4:
-        render_kpi_card("FN & FP Optimal", f"FN={best_opt_fn} | FP={best_opt_fp}", f"Rasio aktif {rasio_fn}:1", "target", "warning", "muted")
+        render_kpi_card("Terlewat vs Cek Ulang", f"FN={best_opt_fn} | FP={best_opt_fp}", f"Bobot aktif {rasio_fn}x lebih berat", "scale", "warning", "muted")
 
     st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
     col1, col2 = st.columns([1.1, 1.35])
@@ -2450,32 +2502,32 @@ elif menu == "Simulasi Biaya Risiko":
         with st.container(border=True):
             ch1, ch2 = st.columns([1.6, 1], vertical_alignment="center")
             with ch1:
-                render_section_header("Peringkat Total Biaya", "Diurutkan dari biaya terendah")
+                render_section_header("Peringkat Dampak Kesalahan", "Diurutkan dari dampak paling kecil (terbaik)")
             with ch2:
                 st.download_button(
                     "Download (.csv)",
                     data=to_csv_bytes(cost_df_sorted),
-                    file_name=f"analisis_biaya_risiko_fn{rasio_fn}x.csv",
+                    file_name=f"dampak_salah_prediksi_fn{rasio_fn}x.csv",
                     mime="text/csv",
                     icon=":material/download:",
                     width="stretch",
                 )
             st.dataframe(
-                cost_df_sorted[["Model", "FN", "FP", "Biaya_FN", "Biaya_FP", "Total_Biaya_Relatif"]],
+                cost_df_sorted[["Model", "FN", "FP", "Dampak_Terlewat_FN", "Dampak_CekUlang_FP", "Total_Skor_Dampak"]],
                 width="stretch",
                 hide_index=True,
             )
 
     with col2:
         with st.container(border=True):
-            render_section_header(f"Komposisi Biaya FN vs FP (Rasio {rasio_fn}:1)", "Semakin pendek batang, semakin rendah total kerugian risiko")
+            render_section_header(f"Komposisi Dampak Risiko (Bobot FN = {rasio_fn}x FP)", "Semakin pendek batang, semakin kecil kerugian salah prediksi")
             fig_cost = go.Figure(
                 data=[
-                    go.Bar(name="Biaya FN (Terlewat)", y=cost_df_sorted["Model"], x=cost_df_sorted["Biaya_FN"], orientation="h", marker_color=DANGER),
-                    go.Bar(name="Biaya FP (Alarm Palsu)", y=cost_df_sorted["Model"], x=cost_df_sorted["Biaya_FP"], orientation="h", marker_color=INFO),
+                    go.Bar(name="Dampak Stroke Terlewat (FN)", y=cost_df_sorted["Model"], x=cost_df_sorted["Dampak_Terlewat_FN"], orientation="h", marker_color=DANGER),
+                    go.Bar(name="Beban Cek Ulang (FP)", y=cost_df_sorted["Model"], x=cost_df_sorted["Dampak_CekUlang_FP"], orientation="h", marker_color=INFO),
                 ]
             )
-            fig_cost.update_layout(barmode="stack", xaxis_title="Unit Biaya Relatif", yaxis=dict(autorange="reversed"))
+            fig_cost.update_layout(barmode="stack", xaxis_title="Total Poin Dampak Risiko (Lebih Kecil Lebih Baik)", yaxis=dict(autorange="reversed"))
             st.plotly_chart(style_plotly(fig_cost, height=370, legend_top=True), width="stretch")
 
 
