@@ -49,13 +49,13 @@ BG_CANVAS = "#F6F8FB"
 SURFACE = "#FFFFFF"
 BORDER = "#E8EDF3"
 INK = "#182230"
-MUTED = "#778397"
-SUBTLE = "#9AA4B2"
+MUTED = "#64748B"
+SUBTLE = "#94A3B8"
 DANGER = "#ED695F"
 DANGER_TEXT = "#D6453D"
 DANGER_BG = "#FEECEE"
 WARNING = "#D18B24"
-WARNING_TEXT = "#C27816"
+WARNING_TEXT = "#B97011"
 WARNING_BG = "#FFF3DF"
 INFO = "#477CCE"
 INFO_BG = "#EAF1FF"
@@ -95,9 +95,9 @@ ALL_FEATURES = [
 FEATURE_LABELS = {
     "age": "Usia (Tahun)",
     "avg_glucose_level": "Kadar Glukosa",
-    "hypertension": "Riwayat Hipertensi",
+    "hypertension": "Hipertensi",
     "heart_disease": "Penyakit Jantung",
-    "bmi": "Body Mass Index (BMI)",
+    "bmi": "Indeks Massa Tubuh (BMI)",
     "ever_married": "Status Menikah",
     "work_type": "Jenis Pekerjaan",
     "smoking_status": "Status Merokok",
@@ -118,11 +118,11 @@ CORE_8_MODELS = [
 NAV_ITEMS = [
     ("Ringkasan & EDA", "Dashboard & EDA", ":material/grid_view:"),
     ("Prediksi Risiko Stroke (ML)", "Prediksi Risiko (ML)", ":material/ecg_heart:"),
-    ("Komparasi Model & ROC", "Komparasi Model & ROC", ":material/monitoring:"),
+    ("Komparasi Model & ROC", "Komparasi Model", ":material/monitoring:"),
     ("Confusion Matrix & Threshold", "Matrix & Threshold", ":material/tune:"),
-    ("Simulasi Biaya Risiko", "Simulasi Biaya Risiko", ":material/payments:"),
-    ("Error Analysis (M2)", "Error Analysis (M2)", ":material/troubleshoot:"),
-    ("Laporan, Ekspor CSV & Tim", "Laporan, CSV & Tim", ":material/description:"),
+    ("Simulasi Biaya Risiko", "Simulasi Biaya", ":material/payments:"),
+    ("Error Analysis (M2)", "Error Analysis", ":material/troubleshoot:"),
+    ("Laporan, Ekspor CSV & Tim", "Laporan & Unduh CSV", ":material/description:"),
 ]
 
 # Crisp Lucide-style inline SVG icons (zero emojis)
@@ -157,22 +157,11 @@ def svg_icon(name: str, size: int = 18, stroke_width: float = 2.0) -> str:
     )
 
 
-# Inject SembakoSmart SaaS Light CSS (exact AppShell sidebar + cards + pills)
+# Inject Clean SembakoSmart SaaS CSS — Unified Cards, Generous Whitespace, Zero Clutter
 st.markdown(
     f"""
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
-    :root {{
-        --ss-primary: {BRAND};
-        --ss-primary-hover: {BRAND_HOVER};
-        --ss-primary-light: {BRAND_LIGHT};
-        --ss-bg: {BG_CANVAS};
-        --ss-surface: {SURFACE};
-        --ss-border: {BORDER};
-        --ss-ink: {INK};
-        --ss-muted: {MUTED};
-    }}
 
     html, body, [class*="css"] {{
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
@@ -184,10 +173,21 @@ st.markdown(
         color: {INK} !important;
     }}
 
+    /* Hide noisy footer & tighten top padding */
+    footer {{ visibility: hidden; }}
     .block-container {{
-        padding-top: 1.5rem !important;
+        padding-top: 1.6rem !important;
         padding-bottom: 3rem !important;
-        max-width: 1380px !important;
+        max-width: 1320px !important;
+    }}
+
+    /* Unified SembakoSmart Card Styling on native st.container(border=True) */
+    section[data-testid="stMain"] div[data-testid="stVerticalBlockBorderWrapper"] {{
+        background-color: {SURFACE} !important;
+        border: 1px solid {BORDER} !important;
+        border-radius: 16px !important;
+        padding: 1.2rem 1.35rem !important;
+        box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04) !important;
     }}
 
     /* Sidebar — Exact SembakoSmart AppShell white rail */
@@ -201,7 +201,7 @@ st.markdown(
         padding-right: 0.9rem !important;
     }}
 
-    /* Brand mark in sidebar (Exact SembakoSmart AppShell logo style) */
+    /* Brand mark in sidebar */
     .ss-brand-row {{
         display: flex;
         align-items: center;
@@ -245,7 +245,7 @@ st.markdown(
         margin: 4px 0 8px 0;
     }}
 
-    /* Sidebar Navigation Buttons (Exact SembakoSmart AppShell nav items, zero radio dots!) */
+    /* Sidebar Navigation Buttons (Exact SembakoSmart AppShell nav items) */
     section[data-testid="stSidebar"] .stButton {{
         margin-bottom: 2px !important;
     }}
@@ -267,37 +267,25 @@ st.markdown(
     section[data-testid="stSidebar"] .stButton > button:hover {{
         background-color: #F3FAF6 !important;
         color: {BRAND} !important;
-        border-color: transparent !important;
     }}
     section[data-testid="stSidebar"] .stButton > button[kind="primary"] {{
         background-color: {BRAND_LIGHT} !important;
         color: {BRAND} !important;
         font-weight: 700 !important;
-        border: 1px solid transparent !important;
         border-right: 3.5px solid {BRAND} !important;
-        box-shadow: none !important;
     }}
     section[data-testid="stSidebar"] .stButton > button[kind="primary"]:hover {{
         background-color: #DCF3E7 !important;
         color: {BRAND_DARK} !important;
-        border-right: 3.5px solid {BRAND_DARK} !important;
     }}
     section[data-testid="stSidebar"] .stButton > button p {{
         font-size: 13px !important;
         margin: 0 !important;
     }}
-    section[data-testid="stSidebar"] .stButton > button span[data-testid="stIconMaterial"] {{
-        font-size: 18px !important;
-    }}
 
     /* Page Header */
     .ss-header {{
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 1.25rem;
+        margin-bottom: 1.35rem;
     }}
     .ss-eyebrow-row {{
         display: flex;
@@ -332,27 +320,46 @@ st.markdown(
         display: inline-block;
     }}
     .ss-title {{
-        font-size: 27px;
+        font-size: 26px;
         font-weight: 800;
         letter-spacing: -0.02em;
         color: {INK};
         margin: 0;
-        line-height: 1.2;
+        line-height: 1.22;
     }}
     .ss-subtitle {{
         font-size: 13.5px;
         color: {MUTED};
-        margin: 4px 0 0 0;
+        margin: 5px 0 0 0;
+        line-height: 1.5;
     }}
 
-    /* KPI Card (Exact SembakoSmart rounded-2xl card with Lucide SVG tile) */
+    /* Card Section Header inside unified containers */
+    .ss-sec-title {{
+        font-size: 15px;
+        font-weight: 700;
+        color: {INK};
+        margin: 0;
+        line-height: 1.3;
+    }}
+    .ss-sec-sub {{
+        font-size: 12.5px;
+        color: {MUTED};
+        margin: 3px 0 12px 0;
+        line-height: 1.45;
+    }}
+
+    /* KPI Card (4-col spacious layout) */
     .ss-kpi-card {{
         background: {SURFACE};
         border: 1px solid {BORDER};
         border-radius: 16px;
         padding: 18px 20px;
         box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
-        height: 100%;
+        min-height: 124px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }}
     .ss-kpi-card:hover {{
@@ -361,28 +368,28 @@ st.markdown(
     }}
     .ss-kpi-top {{
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         justify-content: space-between;
         gap: 10px;
     }}
     .ss-kpi-label {{
         font-size: 11px;
         font-weight: 700;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.05em;
         color: {MUTED};
         text-transform: uppercase;
     }}
     .ss-kpi-icon {{
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
     }}
     .ss-kpi-value {{
-        margin-top: 10px;
+        margin-top: 8px;
         font-size: 24px;
         font-weight: 800;
         letter-spacing: -0.02em;
@@ -390,31 +397,10 @@ st.markdown(
         line-height: 1.15;
     }}
     .ss-kpi-sub {{
-        margin-top: 7px;
+        margin-top: 6px;
         font-size: 12px;
         font-weight: 600;
         line-height: 1.35;
-    }}
-
-    /* Surface Card container */
-    .ss-card {{
-        background: {SURFACE};
-        border: 1px solid {BORDER};
-        border-radius: 16px;
-        padding: 18px 22px;
-        box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
-        margin-bottom: 14px;
-    }}
-    .ss-card-title {{
-        font-size: 15px;
-        font-weight: 700;
-        color: {INK};
-        margin: 0;
-    }}
-    .ss-card-desc {{
-        font-size: 12.5px;
-        color: {MUTED};
-        margin: 3px 0 0 0;
     }}
 
     /* Status Pills */
@@ -462,11 +448,11 @@ st.markdown(
 
     /* Callout Banners */
     .ss-banner {{
-        padding: 14px 18px;
-        border-radius: 14px;
+        padding: 13px 16px;
+        border-radius: 12px;
         font-size: 13px;
         line-height: 1.55;
-        margin: 12px 0;
+        margin: 8px 0;
     }}
     .ss-banner-brand {{
         background: {BRAND_LIGHT};
@@ -492,10 +478,10 @@ st.markdown(
     /* Main-area Buttons & Download Buttons */
     section[data-testid="stMain"] .stButton > button,
     .stFormSubmitButton > button {{
-        border-radius: 12px !important;
+        border-radius: 11px !important;
         font-weight: 700 !important;
         font-size: 13px !important;
-        padding: 0.55rem 1.1rem !important;
+        padding: 0.55rem 1.05rem !important;
         transition: all 0.15s ease !important;
         border: 1px solid {BORDER} !important;
         background-color: {SURFACE} !important;
@@ -521,7 +507,7 @@ st.markdown(
     }}
 
     .stDownloadButton > button {{
-        border-radius: 12px !important;
+        border-radius: 11px !important;
         font-weight: 700 !important;
         font-size: 12.5px !important;
         padding: 0.5rem 1rem !important;
@@ -536,19 +522,19 @@ st.markdown(
         border-color: {BRAND} !important;
     }}
 
-    /* Segmented Tabs (SembakoSmart filter tabs style) */
+    /* Segmented Tabs (SembakoSmart style) */
     .stTabs [data-baseweb="tab-list"] {{
         background-color: {SURFACE} !important;
         border: 1px solid {BORDER} !important;
-        border-radius: 14px !important;
-        padding: 5px !important;
-        gap: 6px !important;
+        border-radius: 13px !important;
+        padding: 4px !important;
+        gap: 4px !important;
         width: fit-content !important;
-        margin-bottom: 1rem !important;
+        margin-bottom: 1.1rem !important;
     }}
     .stTabs [data-baseweb="tab"] {{
-        border-radius: 10px !important;
-        padding: 8px 18px !important;
+        border-radius: 9px !important;
+        padding: 8px 16px !important;
         font-size: 13px !important;
         font-weight: 700 !important;
         color: {MUTED} !important;
@@ -558,29 +544,31 @@ st.markdown(
     .stTabs [aria-selected="true"] {{
         background-color: {BRAND} !important;
         color: #FFFFFF !important;
-        box-shadow: 0 2px 5px rgba(22, 132, 91, 0.22) !important;
+        box-shadow: 0 2px 5px rgba(22, 132, 91, 0.2) !important;
     }}
     .stTabs [data-baseweb="tab-highlight"],
     .stTabs [data-baseweb="tab-border"] {{
         display: none !important;
     }}
 
-    /* Form, Expander, Dataframe containers */
+    /* Clean Form inside unified card (avoid double borders) */
     div[data-testid="stForm"] {{
-        background: {SURFACE} !important;
-        border: 1px solid {BORDER} !important;
-        border-radius: 16px !important;
-        padding: 20px 22px !important;
-        box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04) !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        box-shadow: none !important;
     }}
+
+    /* Expander & Dataframe polish */
     details[data-testid="stExpander"] {{
         background: {SURFACE} !important;
         border: 1px solid {BORDER} !important;
         border-radius: 14px !important;
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03) !important;
     }}
     div[data-testid="stDataFrame"] {{
         border: 1px solid {BORDER} !important;
-        border-radius: 14px !important;
+        border-radius: 12px !important;
         overflow: hidden !important;
     }}
 
@@ -595,7 +583,7 @@ st.markdown(
 
 
 # ==================================================
-# 2. UI HELPER COMPONENTS (SEMBAKOSMART STYLE)
+# 2. UI HELPER COMPONENTS (CLEAN & CONSISTENT)
 # ==================================================
 TONE_STYLES = {
     "brand": (BRAND_LIGHT, BRAND, BRAND),
@@ -616,19 +604,25 @@ def render_page_header(
     st.markdown(
         f"""
         <div class="ss-header">
-            <div>
-                <div class="ss-eyebrow-row">
-                    <span class="ss-eyebrow">{html.escape(eyebrow)}</span>
-                    <span class="ss-live-pill">
-                        <span class="ss-pulse-dot"></span>
-                        {html.escape(badge_text)}
-                    </span>
-                </div>
-                <h1 class="ss-title">{html.escape(title)}</h1>
-                <p class="ss-subtitle">{html.escape(subtitle)}</p>
+            <div class="ss-eyebrow-row">
+                <span class="ss-eyebrow">{html.escape(eyebrow)}</span>
+                <span class="ss-live-pill">
+                    <span class="ss-pulse-dot"></span>
+                    {html.escape(badge_text)}
+                </span>
             </div>
+            <h1 class="ss-title">{html.escape(title)}</h1>
+            <p class="ss-subtitle">{html.escape(subtitle)}</p>
         </div>
         """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_section_header(title: str, subtitle: str = "") -> None:
+    sub_html = f'<p class="ss-sec-sub">{html.escape(subtitle)}</p>' if subtitle else '<div style="height:8px"></div>'
+    st.markdown(
+        f'<p class="ss-sec-title">{html.escape(title)}</p>{sub_html}',
         unsafe_allow_html=True,
     )
 
@@ -651,8 +645,10 @@ def render_kpi_card(
                 <span class="ss-kpi-label">{html.escape(label)}</span>
                 <div class="ss-kpi-icon" style="background:{icon_bg}; color:{icon_fg};">{icon_html}</div>
             </div>
-            <div class="ss-kpi-value">{html.escape(value)}</div>
-            <div class="ss-kpi-sub" style="color:{sub_fg};">{html.escape(subtext)}</div>
+            <div>
+                <div class="ss-kpi-value">{html.escape(value)}</div>
+                <div class="ss-kpi-sub" style="color:{sub_fg};">{html.escape(subtext)}</div>
+            </div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -660,27 +656,26 @@ def render_kpi_card(
 
 
 def classify_urgency(prob: float, threshold: float) -> tuple[str, str, str, str]:
-    """Return (tier_code, pill_label, css_tone, clinical_recommendation)."""
     waspada_cut = max(0.10, threshold * 0.65)
     if prob >= threshold:
         return (
             "KRITIS",
             "RISIKO TINGGI · PERLU RUJUKAN",
             "danger",
-            "Segera jadwalkan pemeriksaan klinis lanjutan (tekanan darah, profil lipid, HbA1c, & evaluasi neurologis).",
+            "Disarankan segera menjalani pemeriksaan klinis lanjutan (tekanan darah, profil lipid, HbA1c, dan konsultasi dokter).",
         )
     if prob >= waspada_cut:
         return (
             "WASPADA",
             "WASPADA · BORDERLINE",
             "warning",
-            "Pantau ketat faktor risiko metabolik (glukosa, BMI, tekanan darah) & evaluasi ulang berkala.",
+            "Perlu pemantauan rutin faktor risiko metabolik (kadar glukosa, BMI, tekanan darah) serta evaluasi berkala.",
         )
     return (
         "AMAN",
         "RISIKO RENDAH · AMAN",
         "brand",
-        "Pertahankan gaya hidup sehat, aktivitas fisik rutin, dan pemeriksaan kesehatan tahunan.",
+        "Risiko berada di bawah ambang skrining. Pertahankan pola makan sehat, olahraga teratur, dan cek rutin tahunan.",
     )
 
 
@@ -694,17 +689,17 @@ def render_pill_html(label: str, tone: str = "brand") -> str:
 
 
 def to_csv_bytes(dataframe: pd.DataFrame) -> bytes:
-    """Export DataFrame as UTF-8 BOM CSV so Excel Indonesia opens columns cleanly."""
+    """Export DataFrame as UTF-8 BOM CSV so Microsoft Excel opens columns cleanly."""
     return dataframe.to_csv(index=False).encode("utf-8-sig")
 
 
-def style_plotly(fig: go.Figure, height: int = 380, legend_top: bool = False) -> go.Figure:
+def style_plotly(fig: go.Figure, height: int = 340, legend_top: bool = False) -> go.Figure:
     fig.update_layout(
         height=height,
         paper_bgcolor=SURFACE,
         plot_bgcolor=SURFACE,
         font=dict(family="Plus Jakarta Sans, Inter, sans-serif", color=INK, size=12),
-        margin=dict(l=24, r=24, t=42, b=32),
+        margin=dict(l=18, r=18, t=22 if not legend_top else 42, b=28),
         hoverlabel=dict(
             bgcolor=INK,
             font_size=12,
@@ -739,7 +734,7 @@ def load_dataset() -> pd.DataFrame:
     return pd.read_csv(DATASET_PATH)
 
 
-@st.cache_resource(show_spinner="Melatih 10 model Machine Learning secara real-time (hanya sekali)...")
+@st.cache_resource(show_spinner="Menyiapkan 10 model Machine Learning (hanya sekali)...")
 def train_all_models():
     df = load_dataset()
     X = df.drop(columns=["id", "stroke"])
@@ -974,14 +969,14 @@ def compute_local_feature_contributions(
         for cname, val in zip(raw_names, contribs):
             base = _map_transformed_col_to_base_feature(str(cname))
             grouped[base] = grouped.get(base, 0.0) + float(val)
-        method_label = "Kontribusi Log-Odds Eksak (Koefisien x Deviasi dari Rata-rata Latih)"
+        method_label = "Kontribusi Log-Odds Eksak"
     else:
         imps = np.asarray(est.feature_importances_, dtype=float).ravel()
         for cname, imp, xv, rv in zip(raw_names, imps, x_vec, ref_vec):
             base = _map_transformed_col_to_base_feature(str(cname))
             direction = 1.0 if (xv - rv) >= 0 else -1.0
             grouped[base] = grouped.get(base, 0.0) + float(imp * direction)
-        method_label = "Feature Importance Berarah (Bobot Pohon x Arah Deviasi Pasien)"
+        method_label = "Feature Importance Berarah"
 
     rows = []
     for feat, val in grouped.items():
@@ -989,9 +984,8 @@ def compute_local_feature_contributions(
         rows.append(
             {
                 "Fitur": FEATURE_LABELS.get(feat, feat),
-                "Nilai Pasien": str(raw_val),
+                "Nilai": str(raw_val),
                 "Kontribusi": round(val, 4),
-                "Arah": "Meningkatkan Risiko" if val >= 0 else "Menurunkan Risiko",
             }
         )
     out = pd.DataFrame(rows)
@@ -1014,21 +1008,21 @@ def run_counterfactual_scenarios(
         new_prob = float(pipe.predict_proba(mod_df)[0, 1])
         scenarios.append(
             {
-                "Skenario Intervensi (What-If)": label,
-                "Probabilitas Awal": base_prob * 100,
-                "Probabilitas Baru": new_prob * 100,
-                "Perubahan Risiko (Δ)": (new_prob - base_prob) * 100,
+                "Skenario Perubahan": label,
+                "Awal": base_prob * 100,
+                "Sesudah": new_prob * 100,
+                "Selisih": (new_prob - base_prob) * 100,
             }
         )
 
     if float(row["avg_glucose_level"]) > 105:
-        eval_mod("Kontrol Glukosa ke Normal (95 mg/dL)", {"avg_glucose_level": 95.0})
+        eval_mod("Glukosa normal (95 mg/dL)", {"avg_glucose_level": 95.0})
     if float(row["bmi"]) > 25.0:
-        eval_mod("Turunkan BMI ke Ideal (23,0 kg/m²)", {"bmi": 23.0})
+        eval_mod("BMI ideal (23,0 kg/m²)", {"bmi": 23.0})
     if str(row["smoking_status"]) in ("smokes", "formerly smoked"):
-        eval_mod("Status Non-Perokok (never smoked)", {"smoking_status": "never smoked"})
+        eval_mod("Berhenti merokok (never smoked)", {"smoking_status": "never smoked"})
     if int(row["hypertension"]) == 1:
-        eval_mod("Simulasi Tanpa Hipertensi (Terkontrol = 0)", {"hypertension": 0})
+        eval_mod("Tanpa hipertensi (0)", {"hypertension": 0})
 
     combo_mods = {}
     if float(row["avg_glucose_level"]) > 105:
@@ -1038,11 +1032,11 @@ def run_counterfactual_scenarios(
     if str(row["smoking_status"]) in ("smokes", "formerly smoked"):
         combo_mods["smoking_status"] = "never smoked"
     if len(combo_mods) >= 2:
-        eval_mod("Kombinasi Intervensi Gaya Hidup (Glukosa + BMI + Rokok)", combo_mods)
+        eval_mod("Kombinasi gaya hidup sehat", combo_mods)
 
     if not scenarios:
-        eval_mod("Simulasi Kenaikan Glukosa (210 mg/dL)", {"avg_glucose_level": 210.0})
-        eval_mod("Simulasi Tambahan Hipertensi (1)", {"hypertension": 1})
+        eval_mod("Simulasi glukosa tinggi (210 mg/dL)", {"avg_glucose_level": 210.0})
+        eval_mod("Simulasi tambahan hipertensi (1)", {"hypertension": 1})
 
     return pd.DataFrame(scenarios)
 
@@ -1116,7 +1110,7 @@ if "active_page" not in st.session_state:
 
 
 # ==================================================
-# 4. SIDEBAR NAVIGASI (EXACT SEMBAKOSMART APPSHELL)
+# 4. SIDEBAR NAVIGASI (CLEAN SEMBAKOSMART APPSHELL)
 # ==================================================
 with st.sidebar:
     st.markdown(
@@ -1146,39 +1140,31 @@ with st.sidebar:
             st.rerun()
 
     st.markdown(
-        f'<div style="border-top:1px solid #F0F3F7;margin:14px 0 12px 0;"></div>'
-        f'<div class="ss-nav-section">Pengaturan Global</div>',
+        '<div style="border-top:1px solid #F0F3F7;margin:16px 0 12px 0;"></div>'
+        '<div class="ss-nav-section">Cakupan Model</div>',
         unsafe_allow_html=True,
     )
-    include_dt = st.toggle("Sertakan Decision Tree (10 Model)", value=True)
-    default_threshold = st.slider(
-        "Threshold Skrining Default",
-        min_value=0.10,
-        max_value=0.85,
-        value=0.50,
-        step=0.05,
-        help="Ambang probabilitas minimum agar pasien ditandai Berisiko Tinggi (KRITIS).",
-    )
+    include_dt = st.toggle("Tampilkan Decision Tree (10 Model)", value=True)
 
     st.markdown(
         f"""
         <div style="margin-top:14px;padding:12px 14px;border-radius:14px;background:#F8FAFC;border:1px solid {BORDER};">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
                 <div style="width:28px;height:28px;border-radius:8px;background:{BRAND_LIGHT};color:{BRAND};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                     {svg_icon("shield_check", size=15, stroke_width=2.2)}
                 </div>
                 <div>
-                    <div style="font-size:11px;font-weight:700;color:{INK};line-height:1.15;">Model Rekomendasi</div>
+                    <div style="font-size:11px;font-weight:700;color:{INK};line-height:1.15;">Model Terbaik</div>
                     <div style="font-size:12px;font-weight:800;color:{BRAND};">LR - SMOTENC</div>
                 </div>
             </div>
-            <div style="font-size:11px;color:{MUTED};line-height:1.45;">
-                Recall <b>80,0%</b> · F1 <b>0,2410</b> · AUC <b>0,8373</b><br>
-                Split 80:20 · <code>random_state=42</code>
+            <div style="font-size:11px;color:{MUTED};line-height:1.5;">
+                Recall <b>80,0%</b> · F1 <b>0,2410</b><br>
+                ROC-AUC <b>0,8373</b> · Split 80:20
             </div>
         </div>
         <div style="text-align:center;font-size:10px;font-weight:700;letter-spacing:0.12em;color:{SUBTLE};margin-top:14px;">
-            STROKESMART · V2.0
+            STROKESMART · V2.1
         </div>
         """,
         unsafe_allow_html=True,
@@ -1200,9 +1186,9 @@ active_cm = cm_df[cm_df["Model"].isin(active_models)].reset_index(drop=True)
 if menu == "Ringkasan & EDA":
     render_page_header(
         eyebrow="Ringkasan Klinis & Data",
-        title="StrokeSmart Risk Intelligence",
-        subtitle="Dashboard analitik end-to-end untuk deteksi dini risiko stroke pada dataset medis tidak seimbang (5.110 pasien).",
-        badge_text=f"Sinkron Real-Time · {len(active_models)} Model Terlatih",
+        title="Dashboard Deteksi Dini Risiko Stroke",
+        subtitle="Pantau kondisi dataset medis (5.110 pasien), pahami tantangan ketidakseimbangan kelas, dan eksplorasi pola risiko secara interaktif.",
+        badge_text=f"Sinkron Real-Time · {len(active_models)} Model Siap",
     )
 
     total = len(df)
@@ -1212,253 +1198,263 @@ if menu == "Ringkasan & EDA":
     missing_bmi = int(df["bmi"].isna().sum())
     best_smotenc = metrics_df.loc[metrics_df["Model"] == "LR - SMOTENC"].iloc[0]
 
-    k1, k2, k3, k4, k5 = st.columns(5)
+    # Clean 4-column KPI Grid (generous breathing room)
+    k1, k2, k3, k4 = st.columns(4)
     with k1:
-        render_kpi_card("Total Pasien", f"{total:,}", "10 fitur klinis + 1 target", "users", "info", "muted")
+        render_kpi_card("Total Pasien", f"{total:,}", f"{missing_bmi} BMI kosong (imputasi median)", "users", "info", "muted")
     with k2:
-        render_kpi_card("Kasus Stroke (1)", f"{stroke_cnt:,}", f"{stroke_pct:.2f}% (kelas minoritas)", "alert", "danger", "danger")
+        render_kpi_card("Kasus Stroke (1)", f"{stroke_cnt:,}", f"Hanya {stroke_pct:.2f}% dari total data", "alert", "danger", "danger")
     with k3:
-        render_kpi_card("Rasio Imbalance", f"{non_stroke_cnt / stroke_cnt:.1f} : 1", f"{non_stroke_cnt:,} tidak stroke", "scale", "warning", "warning")
+        render_kpi_card("Rasio Imbalance", f"{non_stroke_cnt / stroke_cnt:.1f} : 1", f"{non_stroke_cnt:,} tidak stroke vs {stroke_cnt}", "scale", "warning", "warning")
     with k4:
         render_kpi_card(
-            "Recall LR - SMOTENC",
+            "Recall Model Terbaik",
             f"{best_smotenc['Recall']:.0%}",
-            f"40/50 stroke terdeteksi (F1 {best_smotenc['F1-Score']:.4f})",
+            f"LR - SMOTENC (40/50 stroke terdeteksi)",
             "target",
             "brand",
             "brand",
         )
-    with k5:
-        render_kpi_card("Missing Value BMI", f"{missing_bmi}", f"{missing_bmi / total * 100:.2f}% diimputasi median", "activity", "ai", "muted")
 
-    st.markdown(
-        """
-        <div class="ss-banner ss-banner-info">
-            <b>Mengapa Accuracy 95,21% Menyesatkan (Accuracy Trap)?</b>
-            Karena <b>95,13%</b> data adalah pasien tidak stroke, model <code>LR - Baseline</code> meraih Accuracy 95,21% namun
-            <b>Recall hanya 2%</b> (melewatkan 49 dari 50 pasien stroke). Dengan <b>SMOTENC</b>, Recall melonjak ke <b>80%</b>
-            dan memangkas False Negative dari 49 menjadi hanya 10 kasus.
-        </div>
-        """,
-        unsafe_allow_html=True,
+    st.markdown("<div style='height:14px'></div>", unsafe_allow_html=True)
+
+    tab_ov, tab_eda = st.tabs(
+        [
+            ":material/dashboard: Ringkasan Utama",
+            ":material/filter_alt: Eksplorasi Data & Unduh CSV",
+        ]
     )
 
-    c_left, c_right = st.columns([1.15, 1])
-    with c_left:
-        st.markdown('<div class="ss-card"><p class="ss-card-title">Distribusi Kelas Target</p><p class="ss-card-desc">Perbandingan absolut pasien Tidak Stroke vs Stroke</p></div>', unsafe_allow_html=True)
-        fig_bar = go.Figure(
-            data=[
-                go.Bar(
-                    x=["Tidak Stroke (0)", "Stroke (1)"],
-                    y=[non_stroke_cnt, stroke_cnt],
-                    marker_color=[BRAND, DANGER],
-                    text=[f"{non_stroke_cnt:,} ({100 - stroke_pct:.2f}%)", f"{stroke_cnt:,} ({stroke_pct:.2f}%)"],
-                    textposition="outside",
-                    width=0.52,
+    with tab_ov:
+        st.markdown(
+            """
+            <div class="ss-banner ss-banner-info">
+                <b>Kenapa tidak cukup melihat Accuracy saja?</b>
+                Karena <b>95,13%</b> pasien tidak mengalami stroke, model standar (<code>LR - Baseline</code>) mendapat Accuracy 95,21% namun hanya mendeteksi <b>1 dari 50</b> kasus stroke (Recall 2%).
+                Setelah ditangani dengan <b>SMOTENC</b>, Recall naik menjadi <b>80%</b> (40 dari 50 kasus terdeteksi).
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        col_l, col_r = st.columns(2)
+        with col_l:
+            with st.container(border=True):
+                render_section_header(
+                    "Proporsi Ketidakseimbangan Kelas",
+                    "Perbandingan pasien Tidak Stroke (0) vs Stroke (1) pada 5.110 data",
                 )
-            ]
-        )
-        fig_bar.update_layout(yaxis_title="Jumlah Pasien", showlegend=False)
-        fig_bar.update_yaxes(range=[0, non_stroke_cnt * 1.15])
-        st.plotly_chart(style_plotly(fig_bar, height=340), width="stretch")
-
-    with c_right:
-        st.markdown('<div class="ss-card"><p class="ss-card-title">Proporsi Ketidakseimbangan Kelas</p><p class="ss-card-desc">Visualisasi rasio 19,5 : 1 pada dataset penuh</p></div>', unsafe_allow_html=True)
-        fig_donut = go.Figure(
-            data=[
-                go.Pie(
-                    labels=["Tidak Stroke (0)", "Stroke (1)"],
-                    values=[non_stroke_cnt, stroke_cnt],
-                    hole=0.62,
-                    marker_colors=[BRAND, DANGER],
-                    textinfo="percent",
-                    hovertemplate="<b>%{label}</b><br>Jumlah: %{value:,}<br>Proporsi: %{percent}<extra></extra>",
+                fig_donut = go.Figure(
+                    data=[
+                        go.Pie(
+                            labels=["Tidak Stroke (0)", "Stroke (1)"],
+                            values=[non_stroke_cnt, stroke_cnt],
+                            hole=0.64,
+                            marker_colors=[BRAND, DANGER],
+                            textinfo="percent",
+                            hovertemplate="<b>%{label}</b><br>Jumlah: %{value:,}<br>Proporsi: %{percent}<extra></extra>",
+                        )
+                    ]
                 )
+                fig_donut.add_annotation(
+                    text=f"<b>{stroke_pct:.2f}%</b><br><span style='font-size:11px;color:{MUTED}'>Stroke</span>",
+                    x=0.5,
+                    y=0.5,
+                    showarrow=False,
+                    font=dict(size=18, color=DANGER_TEXT),
+                )
+                st.plotly_chart(style_plotly(fig_donut, height=320, legend_top=True), width="stretch")
+
+        with col_r:
+            with st.container(border=True):
+                render_section_header(
+                    "Persentase Stroke per Kelompok Usia",
+                    "Risiko stroke meningkat tajam seiring bertambahnya usia pasien",
+                )
+                age_bins = pd.cut(
+                    df["age"],
+                    bins=[0, 30, 45, 60, 75, 100],
+                    labels=["<=30 thn", "31-45 thn", "46-60 thn", "61-75 thn", ">75 thn"],
+                )
+                rate_df = (
+                    df.assign(kelompok_usia=age_bins)
+                    .groupby("kelompok_usia", observed=False)["stroke"]
+                    .agg(["count", "mean"])
+                    .reset_index()
+                )
+                rate_df["stroke_pct"] = (rate_df["mean"] * 100).round(2)
+                fig_rate = go.Figure(
+                    data=[
+                        go.Bar(
+                            x=rate_df["kelompok_usia"].astype(str),
+                            y=rate_df["stroke_pct"],
+                            marker_color=[BRAND if v < 5 else (WARNING if v < 12 else DANGER) for v in rate_df["stroke_pct"]],
+                            text=[f"{v:.1f}%<br>(n={c})" for v, c in zip(rate_df["stroke_pct"], rate_df["count"])],
+                            textposition="outside",
+                        )
+                    ]
+                )
+                fig_rate.update_layout(xaxis_title="Kelompok Usia", yaxis_title="Prevalensi Stroke (%)", showlegend=False)
+                fig_rate.update_yaxes(range=[0, max(25.0, float(rate_df["stroke_pct"].max()) * 1.28)])
+                st.plotly_chart(style_plotly(fig_rate, height=320), width="stretch")
+
+        with st.container(border=True):
+            cta_l, cta_r = st.columns([2.6, 1], vertical_alignment="center")
+            with cta_l:
+                render_section_header(
+                    "Ingin langsung mencoba prediksi risiko pasien?",
+                    "Buka Studio Prediksi ML untuk menguji profil pasien tunggal, simulasi What-If, atau unggah file CSV massal.",
+                )
+            with cta_r:
+                if st.button("Buka Studio Prediksi", icon=":material/ecg_heart:", type="primary", width="stretch"):
+                    st.session_state["active_page"] = "Prediksi Risiko Stroke (ML)"
+                    st.rerun()
+
+    with tab_eda:
+        with st.container(border=True):
+            render_section_header(
+                "Filter Segmen Pasien",
+                "Pilih kriteria pasien yang ingin dianalisis lalu unduh hasilnya dalam format CSV siap Excel",
+            )
+            f1, f2, f3, f4 = st.columns([1.1, 1.4, 1.0, 1.5])
+            with f1:
+                sel_gender = st.multiselect(
+                    "Gender",
+                    options=sorted(df["gender"].unique().tolist()),
+                    default=sorted(df["gender"].unique().tolist()),
+                )
+            with f2:
+                sel_smoking = st.multiselect(
+                    "Status Merokok",
+                    options=sorted(df["smoking_status"].unique().tolist()),
+                    default=sorted(df["smoking_status"].unique().tolist()),
+                )
+            with f3:
+                sel_hyp = st.multiselect(
+                    "Hipertensi",
+                    options=[0, 1],
+                    default=[0, 1],
+                    format_func=lambda x: "Ya (1)" if x == 1 else "Tidak (0)",
+                )
+            with f4:
+                age_range = st.slider(
+                    "Rentang Usia (tahun)",
+                    float(df["age"].min()),
+                    float(df["age"].max()),
+                    (0.0, 82.0),
+                )
+
+            filtered_df = df[
+                df["gender"].isin(sel_gender)
+                & df["smoking_status"].isin(sel_smoking)
+                & df["hypertension"].isin(sel_hyp)
+                & df["age"].between(age_range[0], age_range[1])
             ]
-        )
-        fig_donut.add_annotation(
-            text=f"<b>{stroke_pct:.2f}%</b><br><span style='font-size:11px;color:{MUTED}'>Stroke</span>",
-            x=0.5,
-            y=0.5,
-            showarrow=False,
-            font=dict(size=18, color=DANGER_TEXT),
-        )
-        st.plotly_chart(style_plotly(fig_donut, height=340, legend_top=True), width="stretch")
 
-    st.markdown(
-        '<div class="ss-card"><p class="ss-card-title">Eksplorasi Fitur Klinis Interaktif (Live EDA)</p>'
-        '<p class="ss-card-desc">Filter segmen pasien secara langsung lalu unduh hasil subset data ke format CSV siap Excel</p></div>',
-        unsafe_allow_html=True,
-    )
-    f1, f2, f3, f4 = st.columns([1.1, 1.3, 1.1, 1.5])
-    with f1:
-        sel_gender = st.multiselect(
-            "Gender",
-            options=sorted(df["gender"].unique().tolist()),
-            default=sorted(df["gender"].unique().tolist()),
-        )
-    with f2:
-        sel_smoking = st.multiselect(
-            "Status Merokok",
-            options=sorted(df["smoking_status"].unique().tolist()),
-            default=sorted(df["smoking_status"].unique().tolist()),
-        )
-    with f3:
-        sel_hyp = st.multiselect(
-            "Hipertensi",
-            options=[0, 1],
-            default=[0, 1],
-            format_func=lambda x: "Ya (1)" if x == 1 else "Tidak (0)",
-        )
-    with f4:
-        age_range = st.slider(
-            "Rentang Usia (tahun)",
-            float(df["age"].min()),
-            float(df["age"].max()),
-            (0.0, 82.0),
-        )
+            info_c, dl1_c, dl2_c = st.columns([2.2, 1, 1], vertical_alignment="center")
+            with info_c:
+                if len(filtered_df) > 0:
+                    f_cnt = int(filtered_df["stroke"].sum())
+                    f_pct = filtered_df["stroke"].mean() * 100
+                    st.markdown(
+                        f"{render_pill_html(f'{len(filtered_df):,} Pasien Cocok', 'info')} "
+                        f"{render_pill_html(f'{f_cnt} Stroke ({f_pct:.2f}%)', 'danger')}",
+                        unsafe_allow_html=True,
+                    )
+                else:
+                    st.warning("Tidak ada data yang cocok dengan filter.")
+            with dl1_c:
+                st.download_button(
+                    "Download Dataset (.csv)",
+                    data=to_csv_bytes(filtered_df),
+                    file_name=f"stroke_dataset_filtered_{datetime.now().strftime('%Y%m%d')}.csv",
+                    mime="text/csv",
+                    icon=":material/download:",
+                    width="stretch",
+                    disabled=len(filtered_df) == 0,
+                )
+            with dl2_c:
+                desc_df = filtered_df[NUMERICAL_FEATURES].describe().round(3).reset_index() if len(filtered_df) > 0 else pd.DataFrame()
+                st.download_button(
+                    "Download Statistik (.csv)",
+                    data=to_csv_bytes(desc_df),
+                    file_name=f"statistik_deskriptif_stroke_{datetime.now().strftime('%Y%m%d')}.csv",
+                    mime="text/csv",
+                    icon=":material/download:",
+                    width="stretch",
+                    disabled=len(filtered_df) == 0,
+                )
 
-    filtered_df = df[
-        df["gender"].isin(sel_gender)
-        & df["smoking_status"].isin(sel_smoking)
-        & df["hypertension"].isin(sel_hyp)
-        & df["age"].between(age_range[0], age_range[1])
-    ]
-
-    bar_info, bar_dl1, bar_dl2 = st.columns([2.4, 1, 1])
-    with bar_info:
         if len(filtered_df) > 0:
-            filt_stroke_cnt = int(filtered_df["stroke"].sum())
-            filt_stroke_pct = filtered_df["stroke"].mean() * 100
-            pill_total = render_pill_html(f"{len(filtered_df):,} Pasien Terfilter", "info")
-            pill_stroke = render_pill_html(f"{filt_stroke_cnt} Stroke ({filt_stroke_pct:.2f}%)", "danger")
-            st.markdown(f"{pill_total} {pill_stroke}", unsafe_allow_html=True)
-        else:
-            st.warning("Tidak ada pasien yang cocok dengan kombinasi filter saat ini.")
-    with bar_dl1:
-        st.download_button(
-            "Download Dataset (.csv)",
-            data=to_csv_bytes(filtered_df),
-            file_name=f"stroke_dataset_filtered_{datetime.now().strftime('%Y%m%d')}.csv",
-            mime="text/csv",
-            icon=":material/download:",
-            width="stretch",
-            disabled=len(filtered_df) == 0,
-        )
-    with bar_dl2:
-        desc_df = filtered_df[NUMERICAL_FEATURES].describe().round(3).reset_index() if len(filtered_df) > 0 else pd.DataFrame()
-        st.download_button(
-            "Download Statistik (.csv)",
-            data=to_csv_bytes(desc_df),
-            file_name=f"statistik_deskriptif_stroke_{datetime.now().strftime('%Y%m%d')}.csv",
-            mime="text/csv",
-            icon=":material/download:",
-            width="stretch",
-            disabled=len(filtered_df) == 0,
-        )
-
-    if len(filtered_df) > 0:
-        e1, e2 = st.columns(2)
-        with e1:
             plot_df = filtered_df.copy()
             plot_df["Status"] = plot_df["stroke"].map({0: "Tidak Stroke (0)", 1: "Stroke (1)"})
-            fig_age = px.box(
-                plot_df,
-                x="Status",
-                y="age",
-                color="Status",
-                color_discrete_map={"Tidak Stroke (0)": BRAND, "Stroke (1)": DANGER},
-                points="outliers",
-                title="Distribusi Usia Berdasarkan Status Stroke",
-            )
-            fig_age.update_layout(showlegend=False, xaxis_title="", yaxis_title="Usia (Tahun)")
-            st.plotly_chart(style_plotly(fig_age, height=360), width="stretch")
 
-        with e2:
-            fig_scat = px.scatter(
-                plot_df,
-                x="age",
-                y="avg_glucose_level",
-                color="Status",
-                color_discrete_map={"Tidak Stroke (0)": "#93C5FD", "Stroke (1)": DANGER},
-                opacity=0.72,
-                hover_data=["gender", "bmi", "hypertension", "heart_disease", "smoking_status"],
-                title="Peta Sebaran Usia vs Kadar Glukosa",
-            )
-            fig_scat.update_layout(xaxis_title="Usia (Tahun)", yaxis_title="Kadar Glukosa (mg/dL)")
-            st.plotly_chart(style_plotly(fig_scat, height=360, legend_top=True), width="stretch")
-
-        c_corr, c_rate = st.columns(2)
-        with c_corr:
-            corr = filtered_df[NUMERICAL_FEATURES + ["stroke"]].corr().round(2)
-            fig_corr = px.imshow(
-                corr,
-                text_auto=True,
-                color_continuous_scale=["#477CCE", "#FFFFFF", "#ED695F"],
-                zmin=-1,
-                zmax=1,
-                title="Matriks Korelasi Fitur Numerik & Target Stroke",
-            )
-            st.plotly_chart(style_plotly(fig_corr, height=360), width="stretch")
-
-        with c_rate:
-            age_bins = pd.cut(
-                filtered_df["age"],
-                bins=[0, 30, 45, 60, 75, 100],
-                labels=["<=30 thn", "31-45 thn", "46-60 thn", "61-75 thn", ">75 thn"],
-            )
-            rate_df = (
-                filtered_df.assign(kelompok_usia=age_bins)
-                .groupby("kelompok_usia", observed=False)["stroke"]
-                .agg(["count", "mean"])
-                .reset_index()
-            )
-            rate_df["stroke_pct"] = (rate_df["mean"] * 100).round(2)
-            fig_rate = go.Figure(
-                data=[
-                    go.Bar(
-                        x=rate_df["kelompok_usia"].astype(str),
-                        y=rate_df["stroke_pct"],
-                        marker_color=[BRAND if v < 5 else (WARNING if v < 12 else DANGER) for v in rate_df["stroke_pct"]],
-                        text=[f"{v:.1f}%<br>(n={c})" for v, c in zip(rate_df["stroke_pct"], rate_df["count"])],
-                        textposition="outside",
+            e1, e2 = st.columns(2)
+            with e1:
+                with st.container(border=True):
+                    render_section_header("Distribusi Usia vs Status Stroke", "Median usia pasien stroke jauh lebih tinggi dibanding non-stroke")
+                    fig_age = px.box(
+                        plot_df,
+                        x="Status",
+                        y="age",
+                        color="Status",
+                        color_discrete_map={"Tidak Stroke (0)": BRAND, "Stroke (1)": DANGER},
+                        points="outliers",
                     )
-                ]
-            )
-            fig_rate.update_layout(
-                title="Persentase Kasus Stroke per Kelompok Usia",
-                xaxis_title="Kelompok Usia",
-                yaxis_title="Prevalensi Stroke (%)",
-                showlegend=False,
-            )
-            fig_rate.update_yaxes(range=[0, max(25.0, float(rate_df["stroke_pct"].max()) * 1.25)])
-            st.plotly_chart(style_plotly(fig_rate, height=360), width="stretch")
+                    fig_age.update_layout(showlegend=False, xaxis_title="", yaxis_title="Usia (Tahun)")
+                    st.plotly_chart(style_plotly(fig_age, height=330), width="stretch")
 
-        with st.expander("Lihat Pratinjau Dataset Terfilter & Statistik Deskriptif"):
-            st.dataframe(filtered_df.head(50), width="stretch", hide_index=True)
-            st.dataframe(desc_df, width="stretch", hide_index=True)
+            with e2:
+                with st.container(border=True):
+                    render_section_header("Sebaran Usia & Kadar Glukosa", "Arahkan kursor ke titik pasien untuk melihat detail klinis")
+                    fig_scat = px.scatter(
+                        plot_df,
+                        x="age",
+                        y="avg_glucose_level",
+                        color="Status",
+                        color_discrete_map={"Tidak Stroke (0)": "#93C5FD", "Stroke (1)": DANGER},
+                        opacity=0.72,
+                        hover_data=["gender", "bmi", "hypertension", "heart_disease", "smoking_status"],
+                    )
+                    fig_scat.update_layout(xaxis_title="Usia (Tahun)", yaxis_title="Glukosa (mg/dL)")
+                    st.plotly_chart(style_plotly(fig_scat, height=330, legend_top=True), width="stretch")
+
+            with st.expander("Lihat Matriks Korelasi & Pratinjau Tabel Data"):
+                c_m1, c_m2 = st.columns([1, 1.35])
+                with c_m1:
+                    corr = filtered_df[NUMERICAL_FEATURES + ["stroke"]].corr().round(2)
+                    fig_corr = px.imshow(
+                        corr,
+                        text_auto=True,
+                        color_continuous_scale=["#477CCE", "#FFFFFF", "#ED695F"],
+                        zmin=-1,
+                        zmax=1,
+                    )
+                    st.plotly_chart(style_plotly(fig_corr, height=330), width="stretch")
+                with c_m2:
+                    st.dataframe(filtered_df.head(50), width="stretch", height=330, hide_index=True)
 
 
 # ==================================================
-# HALAMAN 2: PREDIKSI RISIKO STROKE (REAL ML STUDIO)
+# HALAMAN 2: PREDIKSI RISIKO STROKE (GUIDED 2-COLUMN ML STUDIO)
 # ==================================================
 elif menu == "Prediksi Risiko Stroke (ML)":
     render_page_header(
-        eyebrow="Rekomendasi Cerdas · Live Inference",
+        eyebrow="Prediksi Real-Time · Explainable ML",
         title="Studio Prediksi Risiko Stroke",
-        subtitle="Inferensi Machine Learning real-time untuk pasien tunggal (dilengkapi explainability & what-if), skrining batch CSV, dan daftar prioritas cohort.",
-        badge_text="Real-Time Predict Proba · Explainable ML",
+        subtitle="Masukkan data pasien di sisi kiri untuk langsung melihat skor probabilitas nyata, faktor penyebab utama, simulasi perbaikan, atau unggah CSV massal.",
+        badge_text="Live Predict Proba · 10 Model Aktif",
     )
 
     tab_single, tab_batch, tab_cohort = st.tabs(
         [
-            ":material/person_search: Prediksi Pasien Tunggal & Explainability",
-            ":material/upload_file: Skrining Massal Upload CSV (Batch)",
-            ":material/format_list_numbered: Daftar Prioritas Cohort (1.022 Uji)",
+            ":material/person_search: Prediksi Pasien Tunggal",
+            ":material/upload_file: Skrining Massal (CSV)",
+            ":material/format_list_numbered: Daftar Prioritas Cohort",
         ]
     )
 
-    # ---------- TAB 1: SINGLE PATIENT REAL ML PREDICTION ----------
+    # ---------- TAB 1: CLEAN 2-COLUMN SINGLE PATIENT PREDICTION ----------
     with tab_single:
         PRESETS = {
             "Kustom / Manual": {
@@ -1474,7 +1470,7 @@ elif menu == "Prediksi Risiko Stroke (ML)":
                 "bmi": 29.8,
                 "smoking_status": "formerly smoked",
             },
-            "Sehat Usia Muda (Low Risk)": {
+            "Sehat Usia Muda (Risiko Rendah)": {
                 "nama": "Rina — Kontrol Rutin",
                 "gender": "Female",
                 "age": 29.0,
@@ -1487,7 +1483,7 @@ elif menu == "Prediksi Risiko Stroke (ML)":
                 "bmi": 22.1,
                 "smoking_status": "never smoked",
             },
-            "Komorbid Lansia (High Risk)": {
+            "Komorbid Lansia (Risiko Tinggi)": {
                 "nama": "Bpk. Hendra — Poli Jantung",
                 "gender": "Male",
                 "age": 74.0,
@@ -1514,7 +1510,7 @@ elif menu == "Prediksi Risiko Stroke (ML)":
                 "smoking_status": "never smoked",
             },
             "Kasus Uji Nyata #133 (Arjuna M2)": {
-                "nama": "Test #133 (Aktual Stroke, BMI Median)",
+                "nama": "Test #133 (Aktual Stroke)",
                 "gender": "Female",
                 "age": 38.0,
                 "hypertension": 0,
@@ -1528,98 +1524,105 @@ elif menu == "Prediksi Risiko Stroke (ML)":
             },
         }
 
-        p_col1, p_col2 = st.columns([2.2, 1.3])
-        with p_col1:
-            selected_preset = st.selectbox(
-                "Pilih Profil Cepat (Preset Klinis) atau Isi Manual:",
-                options=list(PRESETS.keys()),
-                index=0,
-            )
-        with p_col2:
-            sim_model = st.selectbox(
-                "Model Inferensi Utama:",
-                options=active_models,
-                index=active_models.index("LR - SMOTENC") if "LR - SMOTENC" in active_models else 0,
-            )
+        # Guided 2-Column Split: Left = Input Form, Right = Live Prediction Result!
+        left_in, right_out = st.columns([1.15, 1.0], gap="medium")
 
-        pv = PRESETS[selected_preset]
+        with left_in:
+            with st.container(border=True):
+                render_section_header(
+                    "1. Input Data Klinis Pasien",
+                    "Pilih contoh cepat atau ubah nilai klinis pasien, lalu klik Hitung Risiko.",
+                )
+                top_a, top_b = st.columns(2)
+                with top_a:
+                    selected_preset = st.selectbox("Contoh Profil Cepat", list(PRESETS.keys()), index=0)
+                with top_b:
+                    sim_model = st.selectbox(
+                        "Model ML Utama",
+                        options=active_models,
+                        index=active_models.index("LR - SMOTENC") if "LR - SMOTENC" in active_models else 0,
+                    )
 
-        with st.form("single_patient_prediction_form"):
-            st.markdown(
-                f'<p class="ss-card-title" style="margin-bottom:2px;">Profil Klinis Pasien</p>'
-                f'<p class="ss-card-desc" style="margin-bottom:14px;">Setiap parameter diproses langsung oleh pipeline <b>{sim_model}</b> (imputasi, scaling, encoding, & prediksi probabilitas nyata).</p>',
-                unsafe_allow_html=True,
-            )
-            fc1, fc2, fc3 = st.columns(3)
-            with fc1:
-                patient_name = st.text_input("Nama / Kode Pasien", value=pv["nama"])
-                gender = st.selectbox(
-                    "Jenis Kelamin",
-                    ["Female", "Male", "Other"],
-                    index=["Female", "Male", "Other"].index(pv["gender"]),
-                )
-                age = st.slider("Usia (Tahun)", 1.0, 90.0, float(pv["age"]), 1.0)
-                ever_married = st.selectbox(
-                    "Pernah Menikah",
-                    ["Yes", "No"],
-                    index=["Yes", "No"].index(pv["ever_married"]),
-                )
-            with fc2:
-                hypertension = st.selectbox(
-                    "Riwayat Hipertensi",
-                    [0, 1],
-                    index=int(pv["hypertension"]),
-                    format_func=lambda x: "Ya — Hipertensi (1)" if x == 1 else "Tidak (0)",
-                )
-                heart_disease = st.selectbox(
-                    "Riwayat Penyakit Jantung",
-                    [0, 1],
-                    index=int(pv["heart_disease"]),
-                    format_func=lambda x: "Ya — Penyakit Jantung (1)" if x == 1 else "Tidak (0)",
-                )
-                avg_glucose_level = st.number_input(
-                    "Rata-rata Kadar Glukosa (mg/dL)",
-                    min_value=45.0,
-                    max_value=320.0,
-                    value=float(pv["avg_glucose_level"]),
-                    step=0.5,
-                )
-                bmi = st.number_input(
-                    "Body Mass Index (BMI)",
-                    min_value=10.0,
-                    max_value=65.0,
-                    value=float(pv["bmi"]),
-                    step=0.1,
-                )
-            with fc3:
-                work_opts = ["Private", "Self-employed", "Govt_job", "children", "Never_worked"]
-                work_type = st.selectbox("Jenis Pekerjaan", work_opts, index=work_opts.index(pv["work_type"]))
-                res_opts = ["Urban", "Rural"]
-                residence_type = st.selectbox(
-                    "Wilayah Tempat Tinggal", res_opts, index=res_opts.index(pv["Residence_type"])
-                )
-                smoke_opts = ["never smoked", "formerly smoked", "smokes", "Unknown"]
-                smoking_status = st.selectbox(
-                    "Status Merokok", smoke_opts, index=smoke_opts.index(pv["smoking_status"])
-                )
-                sim_threshold = st.slider(
-                    "Threshold Keputusan (Cutoff)",
-                    min_value=0.10,
-                    max_value=0.85,
-                    value=float(default_threshold),
-                    step=0.05,
-                )
+                pv = PRESETS[selected_preset]
 
-            b1, b2 = st.columns([2, 1])
-            with b1:
-                run_pred = st.form_submit_button(
-                    "Jalankan Prediksi ML Real-Time",
-                    icon=":material/analytics:",
-                    width="stretch",
-                )
-            with b2:
-                save_to_log = st.checkbox("Simpan ke Riwayat CSV Sesi", value=True)
+                with st.form("single_patient_prediction_form"):
+                    r1a, r1b = st.columns(2)
+                    with r1a:
+                        patient_name = st.text_input("Nama / Kode Pasien", value=pv["nama"])
+                    with r1b:
+                        gender = st.selectbox(
+                            "Jenis Kelamin",
+                            ["Female", "Male", "Other"],
+                            index=["Female", "Male", "Other"].index(pv["gender"]),
+                        )
 
+                    age = st.slider("Usia (Tahun)", 1.0, 90.0, float(pv["age"]), 1.0)
+
+                    r2a, r2b = st.columns(2)
+                    with r2a:
+                        avg_glucose_level = st.number_input(
+                            "Kadar Glukosa (mg/dL)", 45.0, 320.0, float(pv["avg_glucose_level"]), step=0.5
+                        )
+                    with r2b:
+                        bmi = st.number_input("Indeks Massa Tubuh (BMI)", 10.0, 65.0, float(pv["bmi"]), step=0.1)
+
+                    r3a, r3b = st.columns(2)
+                    with r3a:
+                        hypertension = st.selectbox(
+                            "Hipertensi",
+                            [0, 1],
+                            index=int(pv["hypertension"]),
+                            format_func=lambda x: "Ya (1)" if x == 1 else "Tidak (0)",
+                        )
+                    with r3b:
+                        heart_disease = st.selectbox(
+                            "Penyakit Jantung",
+                            [0, 1],
+                            index=int(pv["heart_disease"]),
+                            format_func=lambda x: "Ya (1)" if x == 1 else "Tidak (0)",
+                        )
+
+                    r4a, r4b = st.columns(2)
+                    with r4a:
+                        smoke_opts = ["never smoked", "formerly smoked", "smokes", "Unknown"]
+                        smoking_status = st.selectbox(
+                            "Status Merokok", smoke_opts, index=smoke_opts.index(pv["smoking_status"])
+                        )
+                    with r4b:
+                        work_opts = ["Private", "Self-employed", "Govt_job", "children", "Never_worked"]
+                        work_type = st.selectbox("Jenis Pekerjaan", work_opts, index=work_opts.index(pv["work_type"]))
+
+                    r5a, r5b = st.columns(2)
+                    with r5a:
+                        ever_married = st.selectbox(
+                            "Pernah Menikah", ["Yes", "No"], index=["Yes", "No"].index(pv["ever_married"])
+                        )
+                    with r5b:
+                        res_opts = ["Urban", "Rural"]
+                        residence_type = st.selectbox(
+                            "Wilayah Tinggal", res_opts, index=res_opts.index(pv["Residence_type"])
+                        )
+
+                    sim_threshold = st.slider(
+                        "Batas Keputusan (Threshold)",
+                        0.10,
+                        0.85,
+                        0.50,
+                        0.05,
+                        help="Pasien dengan probabilitas >= batas ini ditandai Berisiko Tinggi (KRITIS).",
+                    )
+
+                    sub_a, sub_b = st.columns([1.8, 1], vertical_alignment="center")
+                    with sub_a:
+                        run_pred = st.form_submit_button(
+                            "Hitung Risiko Stroke",
+                            icon=":material/analytics:",
+                            width="stretch",
+                        )
+                    with sub_b:
+                        save_to_log = st.checkbox("Simpan ke riwayat", value=True)
+
+        # Compute real ML inference
         input_df = pd.DataFrame(
             [
                 {
@@ -1659,7 +1662,6 @@ elif menu == "Prediksi Risiko Stroke (ML)":
 
         ref_dist = bundle["all_dataset_probs"].get(sim_model, prob_store[sim_model])
         percentile_rank = float((ref_dist <= prob).mean() * 100)
-        odds_ratio = prob / max(1e-6, 1.0 - prob)
 
         if run_pred and save_to_log:
             st.session_state["prediction_history"].insert(
@@ -1685,121 +1687,158 @@ elif menu == "Prediksi Risiko Stroke (ML)":
                 },
             )
 
-        st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
-        rk1, rk2, rk3, rk4 = st.columns(4)
-        with rk1:
-            render_kpi_card(
-                f"Probabilitas ({sim_model})",
-                f"{prob * 100:.2f}%",
-                f"Odds {odds_ratio:.2f}x | Cutoff {sim_threshold * 100:.0f}%",
-                "bar_chart",
-                tier_tone,
-                tier_tone,
-            )
-        with rk2:
-            status_icon = "alert" if tier_code in ("KRITIS", "WASPADA") else "check_circle"
-            render_kpi_card(
-                "Status Skrining",
-                tier_code,
-                "Positif Risiko (1)" if pred_label == 1 else "Di Bawah Ambang (0)",
-                status_icon,
-                tier_tone,
-                tier_tone,
-            )
-        with rk3:
-            render_kpi_card(
-                "Konsensus Multi-Model",
-                f"{positive_votes} / {len(active_models)} Model",
-                f"Rata-rata ensemble {ensemble_avg * 100:.2f}%",
-                "cpu",
-                "ai",
-                "ai",
-            )
-        with rk4:
-            render_kpi_card(
-                "Persentil Populasi",
-                f"Top {max(0.1, 100 - percentile_rank):.1f}%",
-                f"Lebih tinggi dari {percentile_rank:.1f}% populasi",
-                "trending_up",
-                "info",
-                "muted",
-            )
-
-        banner_cls = "ss-banner-danger" if tier_tone == "danger" else ("ss-banner-warning" if tier_tone == "warning" else "ss-banner-brand")
-        st.markdown(
-            f"""
-            <div class="ss-banner {banner_cls}">
-                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;">
-                    {render_pill_html(tier_label, tier_tone)}
-                    <b>Pasien: {html.escape(patient_name)}</b>
-                </div>
-                <b>Rekomendasi Klinis Skrining:</b> {html.escape(recommendation)}
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-        g_col, xai_col = st.columns([1, 1.35])
-        with g_col:
-            fig_gauge = go.Figure(
-                go.Indicator(
-                    mode="gauge+number+delta",
-                    value=round(prob * 100, 2),
-                    number={"suffix": "%", "font": {"size": 36, "color": INK}},
-                    delta={
-                        "reference": sim_threshold * 100,
-                        "suffix": "% vs cutoff",
-                        "increasing": {"color": DANGER_TEXT},
-                        "decreasing": {"color": BRAND},
-                    },
-                    title={"text": f"Skor Risiko — {sim_model}", "font": {"size": 14, "color": MUTED}},
-                    gauge={
-                        "axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": SUBTLE},
-                        "bar": {"color": DANGER if tier_code == "KRITIS" else (WARNING if tier_code == "WASPADA" else BRAND)},
-                        "bgcolor": "#F1F5F9",
-                        "borderwidth": 0,
-                        "steps": [
-                            {"range": [0, sim_threshold * 65], "color": BRAND_LIGHT},
-                            {"range": [sim_threshold * 65, sim_threshold * 100], "color": WARNING_BG},
-                            {"range": [sim_threshold * 100, 100], "color": DANGER_BG},
-                        ],
-                        "threshold": {
-                            "line": {"color": INK, "width": 3},
-                            "thickness": 0.8,
-                            "value": sim_threshold * 100,
-                        },
-                    },
+        with right_out:
+            with st.container(border=True):
+                render_section_header(
+                    "2. Hasil Prediksi Risiko",
+                    f"Dihitung langsung oleh pipeline terlatih {sim_model} pada cutoff {sim_threshold * 100:.0f}%.",
                 )
-            )
-            st.plotly_chart(style_plotly(fig_gauge, height=340), width="stretch")
+                st.markdown(
+                    f'<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">'
+                    f'{render_pill_html(tier_label, tier_tone)}'
+                    f'<span style="font-size:12px;font-weight:700;color:{MUTED};">Persentil Populasi: Top {max(0.1, 100 - percentile_rank):.1f}%</span>'
+                    f"</div>",
+                    unsafe_allow_html=True,
+                )
 
-        with xai_col:
-            contrib_df, method_label = compute_local_feature_contributions(sim_model, input_df, bundle)
-            fig_xai = go.Figure(
-                data=[
-                    go.Bar(
-                        y=contrib_df["Fitur"],
-                        x=contrib_df["Kontribusi"],
-                        orientation="h",
-                        marker_color=[DANGER if v >= 0 else BRAND for v in contrib_df["Kontribusi"]],
-                        text=[f"{v:+.3f} ({nv})" for v, nv in zip(contrib_df["Kontribusi"], contrib_df["Nilai Pasien"])],
-                        textposition="outside",
-                        hovertemplate="<b>%{y}</b><br>Kontribusi: %{x:+.4f}<extra></extra>",
+                fig_gauge = go.Figure(
+                    go.Indicator(
+                        mode="gauge+number+delta",
+                        value=round(prob * 100, 2),
+                        number={"suffix": "%", "font": {"size": 38, "color": INK}},
+                        delta={
+                            "reference": sim_threshold * 100,
+                            "suffix": "% vs cutoff",
+                            "increasing": {"color": DANGER_TEXT},
+                            "decreasing": {"color": BRAND},
+                        },
+                        gauge={
+                            "axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": SUBTLE},
+                            "bar": {"color": DANGER if tier_code == "KRITIS" else (WARNING if tier_code == "WASPADA" else BRAND)},
+                            "bgcolor": "#F1F5F9",
+                            "borderwidth": 0,
+                            "steps": [
+                                {"range": [0, sim_threshold * 65], "color": BRAND_LIGHT},
+                                {"range": [sim_threshold * 65, sim_threshold * 100], "color": WARNING_BG},
+                                {"range": [sim_threshold * 100, 100], "color": DANGER_BG},
+                            ],
+                            "threshold": {
+                                "line": {"color": INK, "width": 3},
+                                "thickness": 0.8,
+                                "value": sim_threshold * 100,
+                            },
+                        },
                     )
-                ]
-            )
-            max_abs = max(0.3, float(contrib_df["Kontribusi"].abs().max()) * 1.45)
-            fig_xai.update_layout(
-                title=f"Faktor Pendorong Prediksi Pasien ({method_label.split(' (')[0]})",
-                xaxis_title="Menurunkan Risiko  |  Meningkatkan Risiko",
-                yaxis_title="",
-                showlegend=False,
-            )
-            fig_xai.update_xaxes(range=[-max_abs, max_abs], zeroline=True, zerolinewidth=1.5, zerolinecolor=INK)
-            st.plotly_chart(style_plotly(fig_xai, height=340), width="stretch")
+                )
+                st.plotly_chart(style_plotly(fig_gauge, height=250), width="stretch")
 
-        m_col, wi_col = st.columns([1.2, 1])
-        with m_col:
+                # Compact 2-metric summary inside result card
+                sr1, sr2 = st.columns(2)
+                with sr1:
+                    render_kpi_card(
+                        "Konsensus Model",
+                        f"{positive_votes} / {len(active_models)}",
+                        f"Rata-rata ensemble {ensemble_avg * 100:.1f}%",
+                        "cpu",
+                        "ai",
+                        "ai",
+                    )
+                with sr2:
+                    render_kpi_card(
+                        "Keputusan Skrining",
+                        "Stroke (1)" if pred_label == 1 else "Aman (0)",
+                        f"Cutoff aktif {sim_threshold:.2f}",
+                        "alert" if pred_label == 1 else "check_circle",
+                        tier_tone,
+                        tier_tone,
+                    )
+
+                banner_cls = "ss-banner-danger" if tier_tone == "danger" else ("ss-banner-warning" if tier_tone == "warning" else "ss-banner-brand")
+                st.markdown(
+                    f'<div class="ss-banner {banner_cls}"><b>Rekomendasi:</b> {html.escape(recommendation)}</div>',
+                    unsafe_allow_html=True,
+                )
+
+                single_export = pd.DataFrame(
+                    [
+                        {
+                            "Waktu": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                            "Nama_Pasien": patient_name,
+                            "Model_Utama": sim_model,
+                            "Threshold": sim_threshold,
+                            **input_df.iloc[0].to_dict(),
+                            "Probabilitas_Stroke_%": round(prob * 100, 2),
+                            "Rata2_Ensemble_%": round(ensemble_avg * 100, 2),
+                            "Konsensus_Model": f"{positive_votes}/{len(active_models)}",
+                            "Persentil_Populasi_%": round(percentile_rank, 1),
+                            "Status_Urgensi": tier_code,
+                            "Rekomendasi": recommendation,
+                        }
+                    ]
+                )
+                st.download_button(
+                    "Download Laporan Pasien Ini (.csv)",
+                    data=to_csv_bytes(single_export),
+                    file_name=f"prediksi_stroke_{patient_name.lower().replace(' ', '_')[:24]}_{datetime.now().strftime('%Y%m%d_%H%M')}.csv",
+                    mime="text/csv",
+                    icon=":material/download:",
+                    width="stretch",
+                )
+
+        # --- Row 2: Clean Side-by-Side Explainability & What-If ---
+        st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+        ex_l, ex_r = st.columns([1.25, 1.0], gap="medium")
+
+        with ex_l:
+            with st.container(border=True):
+                contrib_df, method_label = compute_local_feature_contributions(sim_model, input_df, bundle)
+                render_section_header(
+                    "3. Faktor Penyebab Prediksi (Explainability)",
+                    f"Metode: {method_label}. Merah mendorong risiko naik, hijau menurunkan risiko.",
+                )
+                fig_xai = go.Figure(
+                    data=[
+                        go.Bar(
+                            y=contrib_df["Fitur"],
+                            x=contrib_df["Kontribusi"],
+                            orientation="h",
+                            marker_color=[DANGER if v >= 0 else BRAND for v in contrib_df["Kontribusi"]],
+                            text=[f"{v:+.2f} ({nv})" for v, nv in zip(contrib_df["Kontribusi"], contrib_df["Nilai"])],
+                            textposition="outside",
+                            hovertemplate="<b>%{y}</b><br>Kontribusi: %{x:+.4f}<extra></extra>",
+                        )
+                    ]
+                )
+                max_abs = max(0.3, float(contrib_df["Kontribusi"].abs().max()) * 1.48)
+                fig_xai.update_layout(
+                    xaxis_title="Menurunkan Risiko  |  Meningkatkan Risiko",
+                    yaxis_title="",
+                    showlegend=False,
+                )
+                fig_xai.update_xaxes(range=[-max_abs, max_abs], zeroline=True, zerolinewidth=1.5, zerolinecolor=INK)
+                st.plotly_chart(style_plotly(fig_xai, height=320), width="stretch")
+
+        with ex_r:
+            with st.container(border=True):
+                render_section_header(
+                    "4. Simulasi Perbaikan (What-If)",
+                    "Estimasi perubahan risiko jika faktor klinis yang dapat diubah membaik.",
+                )
+                cf_df = run_counterfactual_scenarios(sim_model, input_df, prob, bundle)
+                st.dataframe(
+                    cf_df.style.format(
+                        {
+                            "Awal": "{:.1f}%",
+                            "Sesudah": "{:.1f}%",
+                            "Selisih": "{:+.1f}%",
+                        }
+                    ),
+                    width="stretch",
+                    hide_index=True,
+                )
+
+        # --- Optional Deep Dive: 10-Model Consensus & Session History ---
+        with st.expander(f"Lihat Detail Konsensus di Seluruh {len(active_models)} Model"):
             fig_cons = go.Figure(
                 data=[
                     go.Bar(
@@ -1820,93 +1859,39 @@ elif menu == "Prediksi Risiko Stroke (ML)":
                 annotation_position="top right",
             )
             fig_cons.update_layout(
-                title=f"Konsensus Prediksi di Seluruh {len(active_models)} Model Terlatih",
                 xaxis_title="Probabilitas Risiko Stroke (%)",
                 yaxis=dict(autorange="reversed"),
                 showlegend=False,
             )
             fig_cons.update_xaxes(range=[0, 112])
-            st.plotly_chart(style_plotly(fig_cons, height=370), width="stretch")
-
-        with wi_col:
-            st.markdown(
-                '<div class="ss-card"><p class="ss-card-title">Simulasi Intervensi (What-If Counterfactual)</p>'
-                '<p class="ss-card-desc">Dampak nyata perubahan faktor klinis yang dapat dimodifikasi terhadap skor probabilitas model</p></div>',
-                unsafe_allow_html=True,
-            )
-            cf_df = run_counterfactual_scenarios(sim_model, input_df, prob, bundle)
-            st.dataframe(
-                cf_df.style.format(
-                    {
-                        "Probabilitas Awal": "{:.2f}%",
-                        "Probabilitas Baru": "{:.2f}%",
-                        "Perubahan Risiko (Δ)": "{:+.2f}%",
-                    }
-                ),
-                width="stretch",
-                hide_index=True,
-            )
-
-            single_export = pd.DataFrame(
-                [
-                    {
-                        "Waktu": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                        "Nama_Pasien": patient_name,
-                        "Model_Utama": sim_model,
-                        "Threshold": sim_threshold,
-                        **input_df.iloc[0].to_dict(),
-                        "Probabilitas_Stroke_%": round(prob * 100, 2),
-                        "Rata2_Ensemble_%": round(ensemble_avg * 100, 2),
-                        "Konsensus_Model": f"{positive_votes}/{len(active_models)}",
-                        "Persentil_Populasi_%": round(percentile_rank, 1),
-                        "Status_Urgensi": tier_code,
-                        "Rekomendasi": recommendation,
-                    }
-                ]
-            )
-            st.download_button(
-                "Download Hasil Prediksi Pasien (.csv)",
-                data=to_csv_bytes(single_export),
-                file_name=f"prediksi_stroke_{patient_name.lower().replace(' ', '_')[:24]}_{datetime.now().strftime('%Y%m%d_%H%M')}.csv",
-                mime="text/csv",
-                icon=":material/download:",
-                width="stretch",
-            )
+            st.plotly_chart(style_plotly(fig_cons, height=340), width="stretch")
 
         if st.session_state["prediction_history"]:
-            st.divider()
-            hist_df = pd.DataFrame(st.session_state["prediction_history"])
-            h_left, h_right1, h_right2 = st.columns([2.3, 1.1, 0.8])
-            with h_left:
-                st.markdown(
-                    f'<p class="ss-card-title">Riwayat Prediksi Sesi Ini ({len(hist_df)} Pasien)</p>'
-                    f'<p class="ss-card-desc">Tercatat otomatis setiap kali tombol prediksi ditekan</p>',
-                    unsafe_allow_html=True,
-                )
-            with h_right1:
-                st.download_button(
-                    "Download Riwayat (.csv)",
-                    data=to_csv_bytes(hist_df),
-                    file_name=f"riwayat_prediksi_stroke_{datetime.now().strftime('%Y%m%d_%H%M')}.csv",
-                    mime="text/csv",
-                    icon=":material/download:",
-                    width="stretch",
-                )
-            with h_right2:
-                if st.button("Hapus Riwayat", icon=":material/delete:", width="stretch"):
-                    st.session_state["prediction_history"] = []
-                    st.rerun()
-
-            st.dataframe(hist_df, width="stretch", hide_index=True)
+            with st.container(border=True):
+                hist_df = pd.DataFrame(st.session_state["prediction_history"])
+                hl, hr1, hr2 = st.columns([2.2, 1.1, 0.8], vertical_alignment="center")
+                with hl:
+                    render_section_header(
+                        f"Riwayat Prediksi Sesi Ini ({len(hist_df)} Pasien)",
+                        "Otomatis tersimpan setiap kali tombol Hitung Risiko Stroke diklik.",
+                    )
+                with hr1:
+                    st.download_button(
+                        "Download Riwayat (.csv)",
+                        data=to_csv_bytes(hist_df),
+                        file_name=f"riwayat_prediksi_stroke_{datetime.now().strftime('%Y%m%d_%H%M')}.csv",
+                        mime="text/csv",
+                        icon=":material/download:",
+                        width="stretch",
+                    )
+                with hr2:
+                    if st.button("Bersihkan", icon=":material/delete:", width="stretch"):
+                        st.session_state["prediction_history"] = []
+                        st.rerun()
+                st.dataframe(hist_df, width="stretch", hide_index=True)
 
     # ---------- TAB 2: BATCH CSV UPLOAD PREDICTION ----------
     with tab_batch:
-        st.markdown(
-            '<div class="ss-card"><p class="ss-card-title">Skrining Massal Berbasis CSV (Batch Inference)</p>'
-            '<p class="ss-card-desc">Unggah file CSV berisi puluhan atau ribuan pasien. Model ML akan menghitung probabilitas risiko, konsensus multi-model, dan prioritas rujukan secara otomatis lalu siap diunduh kembali sebagai CSV.</p></div>',
-            unsafe_allow_html=True,
-        )
-
         template_df = pd.DataFrame(
             [
                 {
@@ -1982,43 +1967,36 @@ elif menu == "Prediksi Risiko Stroke (ML)":
             ]
         )
 
-        bc1, bc2, bc3 = st.columns([1.2, 1.1, 1.1])
-        with bc1:
-            batch_model = st.selectbox(
-                "Model Skrining Batch:",
-                options=active_models,
-                index=active_models.index("LR - SMOTENC") if "LR - SMOTENC" in active_models else 0,
-                key="batch_model_sel",
+        with st.container(border=True):
+            render_section_header(
+                "Skrining Massal dari File CSV",
+                "Unduh template CSV, isi data pasien, lalu unggah di sini untuk mendapatkan prediksi & rekomendasi otomatis.",
             )
-        with bc2:
-            batch_thr = st.slider(
-                "Threshold Batch:",
-                0.10,
-                0.85,
-                float(default_threshold),
-                0.05,
-                key="batch_thr_sel",
-            )
-        with bc3:
-            st.markdown("<div style='height:26px'></div>", unsafe_allow_html=True)
-            st.download_button(
-                "Download Template CSV",
-                data=to_csv_bytes(template_df),
-                file_name="template_skrining_pasien_stroke.csv",
-                mime="text/csv",
-                icon=":material/download:",
-                width="stretch",
-            )
+            bc1, bc2, bc3 = st.columns([1.2, 1.2, 1.0], vertical_alignment="bottom")
+            with bc1:
+                batch_model = st.selectbox(
+                    "Model Prediksi Batch",
+                    options=active_models,
+                    index=active_models.index("LR - SMOTENC") if "LR - SMOTENC" in active_models else 0,
+                    key="batch_model_sel",
+                )
+            with bc2:
+                batch_thr = st.slider("Threshold Keputusan", 0.10, 0.85, 0.50, 0.05, key="batch_thr_sel")
+            with bc3:
+                st.download_button(
+                    "Download Template CSV",
+                    data=to_csv_bytes(template_df),
+                    file_name="template_skrining_pasien_stroke.csv",
+                    mime="text/csv",
+                    icon=":material/download:",
+                    width="stretch",
+                )
 
-        up_col, demo_col = st.columns([2.5, 1])
-        with up_col:
-            uploaded_file = st.file_uploader(
-                "Unggah File CSV Pasien (mendukung header Bahasa Indonesia maupun Inggris):",
-                type=["csv"],
-            )
-        with demo_col:
-            st.markdown("<div style='height:28px'></div>", unsafe_allow_html=True)
-            use_sample_batch = st.checkbox("Gunakan 5 Contoh Template (Demo Cepat)", value=uploaded_file is None)
+            up_c, demo_c = st.columns([2.4, 1], vertical_alignment="center")
+            with up_c:
+                uploaded_file = st.file_uploader("Unggah File CSV Pasien", type=["csv"])
+            with demo_c:
+                use_sample_batch = st.checkbox("Pakai 5 data contoh (Demo)", value=uploaded_file is None)
 
         raw_batch = None
         if uploaded_file is not None:
@@ -2032,15 +2010,10 @@ elif menu == "Prediksi Risiko Stroke (ML)":
         if raw_batch is not None and len(raw_batch) > 0:
             norm_batch, missing_cols = normalize_batch_csv(raw_batch)
             if missing_cols:
-                st.error(
-                    f"Kolom wajib tidak ditemukan pada CSV: `{', '.join(missing_cols)}`. "
-                    f"Silakan unduh **Template CSV** di atas sebagai acuan."
-                )
+                st.error(f"Kolom wajib belum lengkap di CSV: `{', '.join(missing_cols)}`. Unduh Template CSV sebagai acuan.")
             else:
                 X_batch = norm_batch[ALL_FEATURES]
-                b_pipe = fitted_models[batch_model]
-                b_probs = b_pipe.predict_proba(X_batch)[:, 1]
-
+                b_probs = fitted_models[batch_model].predict_proba(X_batch)[:, 1]
                 vote_matrix = np.column_stack(
                     [(fitted_models[m].predict_proba(X_batch)[:, 1] >= batch_thr).astype(int) for m in active_models]
                 )
@@ -2066,150 +2039,118 @@ elif menu == "Prediksi Risiko Stroke (ML)":
 
                 bk1, bk2, bk3, bk4 = st.columns(4)
                 with bk1:
-                    render_kpi_card("Total Pasien Batch", f"{len(result_batch):,}", f"Model: {batch_model}", "file_spreadsheet", "info", "muted")
+                    render_kpi_card("Total Pasien", f"{len(result_batch):,}", f"Model: {batch_model}", "file_spreadsheet", "info", "muted")
                 with bk2:
-                    render_kpi_card("Perlu Rujukan (KRITIS)", f"{cnt_kritis:,}", f"Prob >= {batch_thr * 100:.0f}%", "alert", "danger", "danger")
+                    render_kpi_card("KRITIS (Rujukan)", f"{cnt_kritis:,}", f"Prob >= {batch_thr * 100:.0f}%", "alert", "danger", "danger")
                 with bk3:
-                    render_kpi_card("Waspada (Borderline)", f"{cnt_waspada:,}", "Perlu pemantauan berkala", "activity", "warning", "warning")
+                    render_kpi_card("WASPADA", f"{cnt_waspada:,}", "Pantau berkala", "activity", "warning", "warning")
                 with bk4:
-                    render_kpi_card("Risiko Rendah (AMAN)", f"{cnt_aman:,}", "Di bawah ambang waspada", "check_circle", "brand", "brand")
+                    render_kpi_card("AMAN", f"{cnt_aman:,}", "Risiko rendah", "check_circle", "brand", "brand")
 
-                st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
-                bf1, bf2 = st.columns([2, 1])
-                with bf1:
-                    batch_filter = st.radio(
-                        "Filter Daftar Prioritas Batch:",
-                        ["Semua", "Perlu Tindakan (KRITIS & WASPADA)", "KRITIS Saja", "AMAN"],
-                        horizontal=True,
-                    )
-                with bf2:
-                    st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
-                    st.download_button(
-                        "Download Hasil Batch (.csv)",
-                        data=to_csv_bytes(result_batch),
-                        file_name=f"hasil_prediksi_batch_{batch_model.lower().replace(' ', '_')}_{datetime.now().strftime('%Y%m%d_%H%M')}.csv",
-                        mime="text/csv",
-                        icon=":material/download:",
-                        width="stretch",
-                    )
-
-                if batch_filter == "Perlu Tindakan (KRITIS & WASPADA)":
-                    view_batch = result_batch[result_batch["Status_Urgensi"].isin(["KRITIS", "WASPADA"])]
-                elif batch_filter == "KRITIS Saja":
-                    view_batch = result_batch[result_batch["Status_Urgensi"] == "KRITIS"]
-                elif batch_filter == "AMAN":
-                    view_batch = result_batch[result_batch["Status_Urgensi"] == "AMAN"]
-                else:
-                    view_batch = result_batch
-
-                st.dataframe(
-                    view_batch,
-                    width="stretch",
-                    hide_index=True,
-                    column_config={
-                        "Probabilitas_Stroke_%": st.column_config.ProgressColumn(
-                            "Probabilitas Risiko (%)",
-                            format="%.2f%%",
-                            min_value=0.0,
-                            max_value=100.0,
+                st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
+                with st.container(border=True):
+                    bf1, bf2 = st.columns([2.2, 1], vertical_alignment="center")
+                    with bf1:
+                        batch_filter = st.radio(
+                            "Filter Prioritas",
+                            ["Semua", "Perlu Tindakan", "KRITIS Saja", "AMAN"],
+                            horizontal=True,
                         )
-                    },
-                )
+                    with bf2:
+                        st.download_button(
+                            "Download Hasil Batch (.csv)",
+                            data=to_csv_bytes(result_batch),
+                            file_name=f"hasil_prediksi_batch_{batch_model.lower().replace(' ', '_')}_{datetime.now().strftime('%Y%m%d_%H%M')}.csv",
+                            mime="text/csv",
+                            icon=":material/download:",
+                            width="stretch",
+                        )
 
-                if len(result_batch) >= 3:
-                    fig_bhist = px.histogram(
-                        result_batch,
-                        x="Probabilitas_Stroke_%",
-                        color="Status_Urgensi",
-                        nbins=20,
-                        color_discrete_map={"KRITIS": DANGER, "WASPADA": WARNING, "AMAN": BRAND},
-                        title="Distribusi Probabilitas Risiko Hasil Skrining Batch",
+                    if batch_filter == "Perlu Tindakan":
+                        view_batch = result_batch[result_batch["Status_Urgensi"].isin(["KRITIS", "WASPADA"])]
+                    elif batch_filter == "KRITIS Saja":
+                        view_batch = result_batch[result_batch["Status_Urgensi"] == "KRITIS"]
+                    elif batch_filter == "AMAN":
+                        view_batch = result_batch[result_batch["Status_Urgensi"] == "AMAN"]
+                    else:
+                        view_batch = result_batch
+
+                    st.dataframe(
+                        view_batch,
+                        width="stretch",
+                        hide_index=True,
+                        column_config={
+                            "Probabilitas_Stroke_%": st.column_config.ProgressColumn(
+                                "Skor Risiko (%)", format="%.2f%%", min_value=0.0, max_value=100.0
+                            )
+                        },
                     )
-                    fig_bhist.add_vline(x=batch_thr * 100, line_dash="dash", line_color=INK)
-                    st.plotly_chart(style_plotly(fig_bhist, height=310, legend_top=True), width="stretch")
 
     # ---------- TAB 3: COHORT PRIORITY LIST (1,022 TEST PATIENTS) ----------
     with tab_cohort:
-        co1, co2, co3 = st.columns([1.3, 1.3, 1.2])
-        with co1:
-            cohort_model = st.selectbox(
-                "Model Evaluasi Cohort:",
-                options=active_models,
-                index=active_models.index("LR - SMOTENC") if "LR - SMOTENC" in active_models else 0,
-                key="cohort_model_sel",
+        with st.container(border=True):
+            render_section_header(
+                "Daftar Prioritas Skrining (1.022 Pasien Data Uji)",
+                "Diurutkan otomatis dari skor risiko tertinggi agar tim medis dapat memprioritaskan pasien berisiko tinggi.",
             )
-        with co2:
-            cohort_tab = st.radio(
-                "Status Prioritas:",
-                ["Semua", "Perlu Tindakan", "Aman"],
-                horizontal=True,
-                key="cohort_tab_sel",
-            )
-        with co3:
-            search_pid = st.text_input("Cari Patient ID / Indeks:", placeholder="misal 54385 atau 133")
-
-        c_probs = prob_store[cohort_model]
-        cohort_df = X_test.copy()
-        cohort_df.insert(0, "Indeks_Uji", X_test.index)
-        cohort_df.insert(1, "Patient_ID", df.loc[X_test.index, "id"].values)
-        cohort_df["Probabilitas_%"] = np.round(c_probs * 100, 2)
-        cohort_df["Status_Urgensi"] = [classify_urgency(float(p), default_threshold)[0] for p in c_probs]
-        cohort_df["Prediksi"] = (c_probs >= default_threshold).astype(int)
-        cohort_df["Aktual_Stroke"] = y_test.values
-        cohort_df = cohort_df.sort_values("Probabilitas_%", ascending=False).reset_index(drop=True)
-
-        c_act = int(cohort_df["Status_Urgensi"].isin(["KRITIS", "WASPADA"]).sum())
-        c_crit = int((cohort_df["Status_Urgensi"] == "KRITIS").sum())
-        c_safe = int((cohort_df["Status_Urgensi"] == "AMAN").sum())
-
-        ck1, ck2, ck3 = st.columns(3)
-        with ck1:
-            render_kpi_card("Perlu Tindakan (KRITIS + WASPADA)", f"{c_act:,}", f"{c_crit:,} berstatus KRITIS (>= {default_threshold * 100:.0f}%)", "alert", "danger", "danger")
-        with ck2:
-            render_kpi_card("Total Cohort Dipantau", f"{len(cohort_df):,}", f"20% data uji ({int(y_test.sum())} aktual stroke)", "trending_up", "info", "muted")
-        with ck3:
-            render_kpi_card("Status Aman", f"{c_safe:,}", "Di bawah batas waspada", "check_circle", "brand", "brand")
-
-        view_cohort = cohort_df.copy()
-        if cohort_tab == "Perlu Tindakan":
-            view_cohort = view_cohort[view_cohort["Status_Urgensi"].isin(["KRITIS", "WASPADA"])]
-        elif cohort_tab == "Aman":
-            view_cohort = view_cohort[view_cohort["Status_Urgensi"] == "AMAN"]
-
-        if search_pid.strip():
-            q = search_pid.strip()
-            view_cohort = view_cohort[
-                view_cohort["Patient_ID"].astype(str).str.contains(q)
-                | view_cohort["Indeks_Uji"].astype(str).str.contains(q)
-            ]
-
-        dl_c1, dl_c2 = st.columns([2.2, 1])
-        with dl_c1:
-            st.caption(f"Menampilkan **{len(view_cohort):,}** pasien terurut dari probabilitas tertinggi.")
-        with dl_c2:
-            st.download_button(
-                "Download Prioritas Cohort (.csv)",
-                data=to_csv_bytes(view_cohort),
-                file_name=f"prioritas_skrining_cohort_{cohort_model.lower().replace(' ', '_')}.csv",
-                mime="text/csv",
-                icon=":material/download:",
-                width="stretch",
-            )
-
-        st.dataframe(
-            view_cohort,
-            width="stretch",
-            hide_index=True,
-            height=420,
-            column_config={
-                "Probabilitas_%": st.column_config.ProgressColumn(
-                    "Skor Risiko (%)",
-                    format="%.2f%%",
-                    min_value=0.0,
-                    max_value=100.0,
+            co1, co2, co3, co4 = st.columns([1.2, 1.3, 1.1, 1.0], vertical_alignment="bottom")
+            with co1:
+                cohort_model = st.selectbox(
+                    "Model Cohort",
+                    options=active_models,
+                    index=active_models.index("LR - SMOTENC") if "LR - SMOTENC" in active_models else 0,
+                    key="cohort_model_sel",
                 )
-            },
-        )
+            with co2:
+                cohort_tab = st.radio("Filter Status", ["Semua", "Perlu Tindakan", "Aman"], horizontal=True, key="cohort_tab_sel")
+            with co3:
+                search_pid = st.text_input("Cari Patient ID / Indeks", placeholder="misal 54385")
+
+            c_probs = prob_store[cohort_model]
+            cohort_df = X_test.copy()
+            cohort_df.insert(0, "Indeks_Uji", X_test.index)
+            cohort_df.insert(1, "Patient_ID", df.loc[X_test.index, "id"].values)
+            cohort_df["Probabilitas_%"] = np.round(c_probs * 100, 2)
+            cohort_df["Status_Urgensi"] = [classify_urgency(float(p), 0.50)[0] for p in c_probs]
+            cohort_df["Prediksi"] = (c_probs >= 0.50).astype(int)
+            cohort_df["Aktual_Stroke"] = y_test.values
+            cohort_df = cohort_df.sort_values("Probabilitas_%", ascending=False).reset_index(drop=True)
+
+            view_cohort = cohort_df.copy()
+            if cohort_tab == "Perlu Tindakan":
+                view_cohort = view_cohort[view_cohort["Status_Urgensi"].isin(["KRITIS", "WASPADA"])]
+            elif cohort_tab == "Aman":
+                view_cohort = view_cohort[view_cohort["Status_Urgensi"] == "AMAN"]
+
+            if search_pid.strip():
+                q = search_pid.strip()
+                view_cohort = view_cohort[
+                    view_cohort["Patient_ID"].astype(str).str.contains(q)
+                    | view_cohort["Indeks_Uji"].astype(str).str.contains(q)
+                ]
+
+            with co4:
+                st.download_button(
+                    "Download Cohort (.csv)",
+                    data=to_csv_bytes(view_cohort),
+                    file_name=f"prioritas_skrining_cohort_{cohort_model.lower().replace(' ', '_')}.csv",
+                    mime="text/csv",
+                    icon=":material/download:",
+                    width="stretch",
+                )
+
+            st.caption(f"Menampilkan **{len(view_cohort):,}** pasien (threshold 0.50).")
+            st.dataframe(
+                view_cohort,
+                width="stretch",
+                hide_index=True,
+                height=420,
+                column_config={
+                    "Probabilitas_%": st.column_config.ProgressColumn(
+                        "Skor Risiko (%)", format="%.2f%%", min_value=0.0, max_value=100.0
+                    )
+                },
+            )
 
 
 # ==================================================
@@ -2219,7 +2160,7 @@ elif menu == "Komparasi Model & ROC":
     render_page_header(
         eyebrow="Benchmark Eksperimen ML",
         title="Perbandingan Performa Model & Kurva ROC",
-        subtitle=f"Evaluasi objektif pada 1.022 data uji terstratifikasi (50 kasus stroke aktual) di {len(active_models)} skenario model.",
+        subtitle=f"Evaluasi objektif pada 1.022 data uji terstratifikasi (50 kasus stroke aktual) di seluruh {len(active_models)} skenario model.",
         badge_text="Baseline vs Class Weight vs SMOTE vs SMOTENC",
     )
 
@@ -2238,91 +2179,95 @@ elif menu == "Komparasi Model & ROC":
     with m4:
         render_kpi_card("False Negative Terendah", f"{int(min_fn_row['FN'])} Kasus", f"{min_fn_row['Model']} (turun dari 49)", "shield_check", "brand", "brand")
 
-    st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
-    th1, th2 = st.columns([2.5, 1])
-    with th1:
-        st.markdown('<p class="ss-card-title">Leaderboard Metrik Evaluasi Lengkap</p><p class="ss-card-desc">Nilai terbaik pada Recall, F1-Score, dan ROC-AUC disorot hijau</p>', unsafe_allow_html=True)
-    with th2:
-        st.download_button(
-            "Download Evaluasi Model (.csv)",
-            data=to_csv_bytes(active_metrics),
-            file_name=f"evaluasi_model_stroke_{len(active_models)}model.csv",
-            mime="text/csv",
-            icon=":material/download:",
-            width="stretch",
-        )
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
 
-    st.dataframe(
-        active_metrics.style.format(
-            {
-                "Accuracy": "{:.4f}",
-                "Precision": "{:.4f}",
-                "Recall": "{:.4f}",
-                "F1-Score": "{:.4f}",
-                "ROC-AUC": "{:.4f}",
-            }
-        ).highlight_max(subset=["Recall", "F1-Score", "ROC-AUC"], color="#D9F5E5"),
-        width="stretch",
-        hide_index=True,
-    )
+    with st.container(border=True):
+        th1, th2 = st.columns([2.6, 1], vertical_alignment="center")
+        with th1:
+            render_section_header(
+                "Leaderboard Metrik Evaluasi",
+                "Nilai terbaik pada Recall, F1-Score, dan ROC-AUC disorot hijau lembut.",
+            )
+        with th2:
+            st.download_button(
+                "Download Evaluasi (.csv)",
+                data=to_csv_bytes(active_metrics),
+                file_name=f"evaluasi_model_stroke_{len(active_models)}model.csv",
+                mime="text/csv",
+                icon=":material/download:",
+                width="stretch",
+            )
+
+        st.dataframe(
+            active_metrics.style.format(
+                {
+                    "Accuracy": "{:.4f}",
+                    "Precision": "{:.4f}",
+                    "Recall": "{:.4f}",
+                    "F1-Score": "{:.4f}",
+                    "ROC-AUC": "{:.4f}",
+                }
+            ).highlight_max(subset=["Recall", "F1-Score", "ROC-AUC"], color="#D9F5E5"),
+            width="stretch",
+            hide_index=True,
+        )
 
     col1, col2 = st.columns(2)
     with col1:
-        melted = active_metrics.melt(
-            id_vars=["Model"],
-            value_vars=["Precision", "Recall", "F1-Score", "ROC-AUC"],
-            var_name="Metrik",
-            value_name="Skor",
-        )
-        fig_comp = px.bar(
-            melted,
-            x="Model",
-            y="Skor",
-            color="Metrik",
-            barmode="group",
-            color_discrete_map={
-                "Precision": INFO,
-                "Recall": BRAND,
-                "F1-Score": AI_ACCENT,
-                "ROC-AUC": WARNING,
-            },
-            title="Perbandingan Metrik Evaluasi Antar-Model",
-        )
-        fig_comp.update_layout(xaxis_tickangle=-35, xaxis_title="", yaxis_title="Skor (0-1)")
-        fig_comp.update_yaxes(range=[0, 1.08])
-        st.plotly_chart(style_plotly(fig_comp, height=420, legend_top=True), width="stretch")
+        with st.container(border=True):
+            render_section_header("Perbandingan Metrik Utama", "Precision, Recall, F1-Score, dan ROC-AUC tiap model")
+            melted = active_metrics.melt(
+                id_vars=["Model"],
+                value_vars=["Precision", "Recall", "F1-Score", "ROC-AUC"],
+                var_name="Metrik",
+                value_name="Skor",
+            )
+            fig_comp = px.bar(
+                melted,
+                x="Model",
+                y="Skor",
+                color="Metrik",
+                barmode="group",
+                color_discrete_map={
+                    "Precision": INFO,
+                    "Recall": BRAND,
+                    "F1-Score": AI_ACCENT,
+                    "ROC-AUC": WARNING,
+                },
+            )
+            fig_comp.update_layout(xaxis_tickangle=-35, xaxis_title="", yaxis_title="Skor (0-1)")
+            fig_comp.update_yaxes(range=[0, 1.08])
+            st.plotly_chart(style_plotly(fig_comp, height=370, legend_top=True), width="stretch")
 
     with col2:
-        fig_roc = go.Figure()
-        palette = [BRAND, INFO, AI_ACCENT, DANGER, WARNING, "#0EA5E9", "#10B981", "#F97316", "#64748B", "#EC4899"]
-        for idx, m in enumerate(active_models):
-            fpr, tpr = roc_store[m]
-            auc_val = float(active_metrics.loc[active_metrics["Model"] == m, "ROC-AUC"].iloc[0])
-            is_hero = m in ("LR - SMOTENC", "LR - SMOTE")
+        with st.container(border=True):
+            render_section_header("Kurva ROC Interaktif", "Semakin mendekati sudut kiri atas, semakin tajam pemisahan risiko")
+            fig_roc = go.Figure()
+            palette = [BRAND, INFO, AI_ACCENT, DANGER, WARNING, "#0EA5E9", "#10B981", "#F97316", "#64748B", "#EC4899"]
+            for idx, m in enumerate(active_models):
+                fpr, tpr = roc_store[m]
+                auc_val = float(active_metrics.loc[active_metrics["Model"] == m, "ROC-AUC"].iloc[0])
+                is_hero = m in ("LR - SMOTENC", "LR - SMOTE")
+                fig_roc.add_trace(
+                    go.Scatter(
+                        x=fpr,
+                        y=tpr,
+                        mode="lines",
+                        name=f"{m} ({auc_val:.3f})",
+                        line=dict(color=palette[idx % len(palette)], width=3 if is_hero else 1.6),
+                    )
+                )
             fig_roc.add_trace(
                 go.Scatter(
-                    x=fpr,
-                    y=tpr,
+                    x=[0, 1],
+                    y=[0, 1],
                     mode="lines",
-                    name=f"{m} (AUC={auc_val:.4f})",
-                    line=dict(color=palette[idx % len(palette)], width=3 if is_hero else 1.7),
+                    name="Random (0.50)",
+                    line=dict(color=SUBTLE, dash="dash", width=1.4),
                 )
             )
-        fig_roc.add_trace(
-            go.Scatter(
-                x=[0, 1],
-                y=[0, 1],
-                mode="lines",
-                name="Random Classifier (0.50)",
-                line=dict(color=SUBTLE, dash="dash", width=1.5),
-            )
-        )
-        fig_roc.update_layout(
-            title="Kurva ROC Interaktif pada Data Uji",
-            xaxis_title="False Positive Rate (FPR)",
-            yaxis_title="True Positive Rate (Recall)",
-        )
-        st.plotly_chart(style_plotly(fig_roc, height=420), width="stretch")
+            fig_roc.update_layout(xaxis_title="False Positive Rate (FPR)", yaxis_title="True Positive Rate (Recall)")
+            st.plotly_chart(style_plotly(fig_roc, height=370), width="stretch")
 
 
 # ==================================================
@@ -2331,26 +2276,27 @@ elif menu == "Komparasi Model & ROC":
 elif menu == "Confusion Matrix & Threshold":
     render_page_header(
         eyebrow="Kalibrasi Ambang Keputusan",
-        title="Confusion Matrix & Simulasi Threshold Live",
-        subtitle="Geser threshold probabilitas secara real-time untuk menyeimbangkan sensitivitas skrining (Recall) dan beban alarm palsu (FP).",
-        badge_text="Interactive Threshold Sweep · 0.05 - 0.90",
+        title="Confusion Matrix & Simulasi Threshold",
+        subtitle="Geser batas probabilitas untuk melihat langsung perubahan jumlah pasien stroke terdeteksi (TP), terlewat (FN), dan alarm palsu (FP).",
+        badge_text="Simulasi Real-Time · 0.05 - 0.90",
     )
 
-    c_sel, c_thr = st.columns([1.4, 1.8])
-    with c_sel:
-        selected_model = st.selectbox(
-            "Pilih Model:",
-            options=active_models,
-            index=active_models.index("LR - SMOTENC") if "LR - SMOTENC" in active_models else 0,
-        )
-    with c_thr:
-        threshold_val = st.slider(
-            "Ambang Batas Probabilitas (Threshold):",
-            min_value=0.05,
-            max_value=0.90,
-            value=float(default_threshold),
-            step=0.05,
-        )
+    with st.container(border=True):
+        c_sel, c_thr = st.columns([1.2, 1.8], vertical_alignment="bottom")
+        with c_sel:
+            selected_model = st.selectbox(
+                "Pilih Model",
+                options=active_models,
+                index=active_models.index("LR - SMOTENC") if "LR - SMOTENC" in active_models else 0,
+            )
+        with c_thr:
+            threshold_val = st.slider(
+                "Ambang Batas Probabilitas (Threshold)",
+                min_value=0.05,
+                max_value=0.90,
+                value=0.50,
+                step=0.05,
+            )
 
     y_prob = prob_store[selected_model]
     y_pred_thr = (y_prob >= threshold_val).astype(int)
@@ -2368,7 +2314,7 @@ elif menu == "Confusion Matrix & Threshold":
     with k3:
         render_kpi_card("False Positive (FP)", f"{int(fp)}", f"Precision {prec:.1%}", "sliders", "warning", "warning")
     with k4:
-        render_kpi_card("F1-Score & Accuracy", f"{f1:.4f}", f"Accuracy {acc:.2%} | TN={int(tn)}", "target", "info", "muted")
+        render_kpi_card("F1-Score", f"{f1:.4f}", f"Accuracy {acc:.2%} · TN={int(tn)}", "target", "info", "muted")
 
     thr_grid = np.round(np.arange(0.05, 0.91, 0.05), 2)
     thr_rows = []
@@ -2392,76 +2338,58 @@ elif menu == "Confusion Matrix & Threshold":
         )
     thr_df = pd.DataFrame(thr_rows)
 
-    st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
     col1, col2 = st.columns([1, 1.3])
     with col1:
-        z_mat = [[int(tn), int(fp)], [int(fn), int(tp)]]
-        text_mat = [
-            [f"TN<br><b>{int(tn)}</b>", f"FP (Alarm Palsu)<br><b>{int(fp)}</b>"],
-            [f"FN (Terlewat)<br><b>{int(fn)}</b>", f"TP (Terdeteksi)<br><b>{int(tp)}</b>"],
-        ]
-        fig_cm = go.Figure(
-            data=go.Heatmap(
-                z=z_mat,
-                x=["Pred: Tidak Stroke (0)", "Pred: Stroke (1)"],
-                y=["Aktual: Tidak Stroke (0)", "Aktual: Stroke (1)"],
-                text=text_mat,
-                texttemplate="%{text}",
-                textfont={"size": 14},
-                colorscale=[[0, BRAND_LIGHT], [0.5, "#6CC39B"], [1, BRAND_DARK]],
-                showscale=False,
+        with st.container(border=True):
+            render_section_header(f"Confusion Matrix ({selected_model})", f"Cutoff aktif = {threshold_val:.2f}")
+            z_mat = [[int(tn), int(fp)], [int(fn), int(tp)]]
+            text_mat = [
+                [f"TN<br><b>{int(tn)}</b>", f"FP (Alarm Palsu)<br><b>{int(fp)}</b>"],
+                [f"FN (Terlewat)<br><b>{int(fn)}</b>", f"TP (Terdeteksi)<br><b>{int(tp)}</b>"],
+            ]
+            fig_cm = go.Figure(
+                data=go.Heatmap(
+                    z=z_mat,
+                    x=["Pred: Tidak Stroke (0)", "Pred: Stroke (1)"],
+                    y=["Aktual: Tidak Stroke (0)", "Aktual: Stroke (1)"],
+                    text=text_mat,
+                    texttemplate="%{text}",
+                    textfont={"size": 14},
+                    colorscale=[[0, BRAND_LIGHT], [0.5, "#6CC39B"], [1, BRAND_DARK]],
+                    showscale=False,
+                )
             )
-        )
-        fig_cm.update_layout(
-            title=f"Confusion Matrix — {selected_model} (Cutoff {threshold_val:.2f})",
-            yaxis=dict(autorange="reversed"),
-        )
-        st.plotly_chart(style_plotly(fig_cm, height=390), width="stretch")
+            fig_cm.update_layout(yaxis=dict(autorange="reversed"))
+            st.plotly_chart(style_plotly(fig_cm, height=340), width="stretch")
 
     with col2:
-        fig_thr = go.Figure()
-        fig_thr.add_trace(go.Scatter(x=thr_df["Threshold"], y=thr_df["Recall"], mode="lines+markers", name="Recall", line=dict(color=BRAND, width=2.6)))
-        fig_thr.add_trace(go.Scatter(x=thr_df["Threshold"], y=thr_df["Precision"], mode="lines+markers", name="Precision", line=dict(color=INFO, width=2.4)))
-        fig_thr.add_trace(go.Scatter(x=thr_df["Threshold"], y=thr_df["F1-Score"], mode="lines+markers", name="F1-Score", line=dict(color=AI_ACCENT, width=2.4)))
-        fig_thr.add_vline(
-            x=threshold_val,
-            line_dash="dash",
-            line_color=DANGER,
-            annotation_text=f"Aktif ({threshold_val:.2f})",
-            annotation_position="top right",
-        )
-        fig_thr.update_layout(
-            title=f"Kurva Trade-off Threshold — {selected_model}",
-            xaxis_title="Threshold Probabilitas",
-            yaxis_title="Skor Metrik",
-        )
-        fig_thr.update_yaxes(range=[0, 1.06])
-        st.plotly_chart(style_plotly(fig_thr, height=390, legend_top=True), width="stretch")
+        with st.container(border=True):
+            render_section_header("Kurva Trade-off Threshold", "Pengaruh perubahan batas probabilitas terhadap Recall, Precision, dan F1")
+            fig_thr = go.Figure()
+            fig_thr.add_trace(go.Scatter(x=thr_df["Threshold"], y=thr_df["Recall"], mode="lines+markers", name="Recall", line=dict(color=BRAND, width=2.6)))
+            fig_thr.add_trace(go.Scatter(x=thr_df["Threshold"], y=thr_df["Precision"], mode="lines+markers", name="Precision", line=dict(color=INFO, width=2.4)))
+            fig_thr.add_trace(go.Scatter(x=thr_df["Threshold"], y=thr_df["F1-Score"], mode="lines+markers", name="F1-Score", line=dict(color=AI_ACCENT, width=2.4)))
+            fig_thr.add_vline(
+                x=threshold_val,
+                line_dash="dash",
+                line_color=DANGER,
+                annotation_text=f"Aktif ({threshold_val:.2f})",
+                annotation_position="top right",
+            )
+            fig_thr.update_layout(xaxis_title="Threshold", yaxis_title="Skor")
+            fig_thr.update_yaxes(range=[0, 1.06])
+            st.plotly_chart(style_plotly(fig_thr, height=340, legend_top=True), width="stretch")
 
-    st.markdown(
-        f"""
-        <div class="ss-banner ss-banner-warning">
-            Pada cutoff <b>{threshold_val:.2f}</b>, model <b>{selected_model}</b> menangkap <b>{int(tp)} dari 50</b>
-            kasus stroke aktual (Recall <b>{rec:.1%}</b>), melewatkan <b>{int(fn)}</b> pasien (FN), dan memicu
-            <b>{int(fp)}</b> pemeriksaan lanjutan tambahan (FP).
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    dt1, dt2 = st.columns([2.4, 1])
-    with dt1:
-        st.markdown('<p class="ss-card-title">Tabel Sweep Threshold (0.05 - 0.90)</p>', unsafe_allow_html=True)
-    with dt2:
+    with st.expander("Lihat & Unduh Tabel Sweep Threshold (0.05 - 0.90)"):
         st.download_button(
             "Download Sweep Threshold (.csv)",
             data=to_csv_bytes(thr_df),
             file_name=f"threshold_sweep_{selected_model.lower().replace(' ', '_')}.csv",
             mime="text/csv",
             icon=":material/download:",
-            width="stretch",
         )
-    st.dataframe(thr_df, width="stretch", hide_index=True)
+        st.dataframe(thr_df, width="stretch", hide_index=True)
 
 
 # ==================================================
@@ -2469,28 +2397,24 @@ elif menu == "Confusion Matrix & Threshold":
 # ==================================================
 elif menu == "Simulasi Biaya Risiko":
     render_page_header(
-        eyebrow="Cost-Sensitive Decision Support",
-        title="Simulasi Analisis Biaya Risiko (FN vs FP)",
-        subtitle="Dalam skrining medis, biaya melewatkan pasien stroke (False Negative) jauh lebih besar daripada biaya pemeriksaan lanjutan (False Positive).",
+        eyebrow="Analisis Keputusan Klinis",
+        title="Simulasi Biaya Risiko (FN vs FP)",
+        subtitle="Bandingkan total biaya risiko ketika melewatkan pasien stroke (FN) jauh lebih mahal dibanding alarm palsu (FP).",
         badge_text="Asymmetric Cost Optimizer",
     )
 
-    c1, c2 = st.columns([1.1, 2])
-    with c1:
-        preset = st.radio(
-            "Preset Rasio Biaya FN : FP",
-            [1, 5, 10, 20],
-            index=2,
-            horizontal=True,
-            format_func=lambda x: f"{x} : 1",
-        )
-    with c2:
-        rasio_fn = st.slider(
-            "Atau atur rasio biaya FN relatif terhadap 1 unit biaya FP:",
-            min_value=1,
-            max_value=40,
-            value=preset,
-        )
+    with st.container(border=True):
+        c1, c2 = st.columns([1.1, 2], vertical_alignment="bottom")
+        with c1:
+            preset = st.radio(
+                "Pilih Skenario Rasio FN : FP",
+                [1, 5, 10, 20],
+                index=2,
+                horizontal=True,
+                format_func=lambda x: f"{x} : 1",
+            )
+        with c2:
+            rasio_fn = st.slider("Atau geser rasio biaya FN dibanding 1 unit FP:", 1, 40, preset)
 
     cost_df = active_cm.copy()
     cost_df["Rasio_FN_FP"] = f"{rasio_fn}:1"
@@ -2512,61 +2436,47 @@ elif menu == "Simulasi Biaya Risiko":
 
     ck1, ck2, ck3, ck4 = st.columns(4)
     with ck1:
-        render_kpi_card("Model Paling Efisien (0.50)", best_row["Model"], f"Total biaya {int(best_row['Total_Biaya_Relatif'])} unit", "award", "brand", "brand")
+        render_kpi_card("Model Paling Hemat", best_row["Model"], f"Total {int(best_row['Total_Biaya_Relatif'])} unit (cutoff 0.50)", "award", "brand", "brand")
     with ck2:
-        render_kpi_card("Penghematan vs Terburuk", f"-{int(worst_row['Total_Biaya_Relatif'] - best_row['Total_Biaya_Relatif'])} unit", f"vs {worst_row['Model']} ({int(worst_row['Total_Biaya_Relatif'])})", "wallet", "info", "info")
+        render_kpi_card("Penghematan Biaya", f"-{int(worst_row['Total_Biaya_Relatif'] - best_row['Total_Biaya_Relatif'])} unit", f"Dibanding {worst_row['Model']}", "wallet", "info", "info")
     with ck3:
-        render_kpi_card("Cutoff Optimal LR-SMOTENC", f"{best_opt_thr:.2f}", f"Total biaya turun ke {best_opt_cost} unit", "zap", "ai", "ai")
+        render_kpi_card("Cutoff Optimal SMOTENC", f"{best_opt_thr:.2f}", f"Total biaya turun ke {best_opt_cost} unit", "zap", "ai", "ai")
     with ck4:
-        render_kpi_card("FN / FP di Cutoff Optimal", f"FN={best_opt_fn} | FP={best_opt_fp}", f"Rasio FN:FP = {rasio_fn}:1", "target", "warning", "muted")
+        render_kpi_card("FN & FP Optimal", f"FN={best_opt_fn} | FP={best_opt_fp}", f"Rasio aktif {rasio_fn}:1", "target", "warning", "muted")
 
-    st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
-    col1, col2 = st.columns([1.15, 1.35])
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+    col1, col2 = st.columns([1.1, 1.35])
     with col1:
-        ch1, ch2 = st.columns([1.5, 1])
-        with ch1:
-            st.markdown('<p class="ss-card-title">Tabel Peringkat Biaya Risiko</p>', unsafe_allow_html=True)
-        with ch2:
-            st.download_button(
-                "Download Biaya (.csv)",
-                data=to_csv_bytes(cost_df_sorted),
-                file_name=f"analisis_biaya_risiko_fn{rasio_fn}x.csv",
-                mime="text/csv",
-                icon=":material/download:",
+        with st.container(border=True):
+            ch1, ch2 = st.columns([1.6, 1], vertical_alignment="center")
+            with ch1:
+                render_section_header("Peringkat Total Biaya", "Diurutkan dari biaya terendah")
+            with ch2:
+                st.download_button(
+                    "Download (.csv)",
+                    data=to_csv_bytes(cost_df_sorted),
+                    file_name=f"analisis_biaya_risiko_fn{rasio_fn}x.csv",
+                    mime="text/csv",
+                    icon=":material/download:",
+                    width="stretch",
+                )
+            st.dataframe(
+                cost_df_sorted[["Model", "FN", "FP", "Biaya_FN", "Biaya_FP", "Total_Biaya_Relatif"]],
                 width="stretch",
+                hide_index=True,
             )
-        st.dataframe(
-            cost_df_sorted[["Model", "FN", "FP", "Biaya_FN", "Biaya_FP", "Total_Biaya_Relatif"]],
-            width="stretch",
-            hide_index=True,
-        )
 
     with col2:
-        fig_cost = go.Figure(
-            data=[
-                go.Bar(
-                    name="Biaya FN (Kasus Terlewat)",
-                    y=cost_df_sorted["Model"],
-                    x=cost_df_sorted["Biaya_FN"],
-                    orientation="h",
-                    marker_color=DANGER,
-                ),
-                go.Bar(
-                    name="Biaya FP (Alarm Palsu)",
-                    y=cost_df_sorted["Model"],
-                    x=cost_df_sorted["Biaya_FP"],
-                    orientation="h",
-                    marker_color=INFO,
-                ),
-            ]
-        )
-        fig_cost.update_layout(
-            barmode="stack",
-            title=f"Komposisi Total Biaya Risiko (Rasio FN:FP = {rasio_fn}:1)",
-            xaxis_title="Total Unit Biaya Relatif (Lebih Kecil Lebih Baik)",
-            yaxis=dict(autorange="reversed"),
-        )
-        st.plotly_chart(style_plotly(fig_cost, height=420, legend_top=True), width="stretch")
+        with st.container(border=True):
+            render_section_header(f"Komposisi Biaya FN vs FP (Rasio {rasio_fn}:1)", "Semakin pendek batang, semakin rendah total kerugian risiko")
+            fig_cost = go.Figure(
+                data=[
+                    go.Bar(name="Biaya FN (Terlewat)", y=cost_df_sorted["Model"], x=cost_df_sorted["Biaya_FN"], orientation="h", marker_color=DANGER),
+                    go.Bar(name="Biaya FP (Alarm Palsu)", y=cost_df_sorted["Model"], x=cost_df_sorted["Biaya_FP"], orientation="h", marker_color=INFO),
+                ]
+            )
+            fig_cost.update_layout(barmode="stack", xaxis_title="Unit Biaya Relatif", yaxis=dict(autorange="reversed"))
+            st.plotly_chart(style_plotly(fig_cost, height=370, legend_top=True), width="stretch")
 
 
 # ==================================================
@@ -2576,131 +2486,129 @@ elif menu == "Error Analysis (M2)":
     render_page_header(
         eyebrow="Audit Kesalahan Model · Tugas M2",
         title="Error Analysis Explorer",
-        subtitle="Bedah mendalam kasus False Negative & False Positive lengkap dengan fitur asli pasien, probabilitas multi-model, dan kontribusi faktor.",
+        subtitle="Telusuri pasien yang salah diprediksi (False Negative / False Positive) dan lihat langsung alasan teknis di balik prediksi model.",
         badge_text="Studi Kasus #133 (Arjuna) & #94 (Bayu)",
     )
 
     h1, h2 = st.columns(2)
     with h1:
-        st.markdown(
-            f"""
-            <div class="ss-card" style="border-left:4px solid {INFO};">
-                <div style="margin-bottom:6px;">{render_pill_html("Studi Kasus M2 · Arjuna (41525010139)", "info")}</div>
-                <p class="ss-card-title">Indeks Uji #133 — False Negative (LR - SMOTE)</p>
-                <p class="ss-card-desc" style="margin-top:6px;line-height:1.55;">
-                    <b>Probabilitas:</b> <code>0,1364</code> (Aktual <code>1</code>, Prediksi <code>0</code>)<br>
-                    <b>Profil:</b> Female, usia 38 thn, hipertensi <code>0</code>, jantung <code>0</code>, glukosa <code>101,45</code>, BMI kosong (imputasi median), <code>formerly smoked</code>.
+        with st.container(border=True):
+            st.markdown(render_pill_html("Studi Kasus M2 · Arjuna (41525010139)", "info"), unsafe_allow_html=True)
+            st.markdown(
+                f"""
+                <p class="ss-sec-title" style="margin-top:8px;">Indeks Uji #133 — False Negative (LR - SMOTE)</p>
+                <p class="ss-sec-sub" style="margin-bottom:0;">
+                    <b>Probabilitas:</b> <code>13,64%</code> (Aktual <code>1</code>, Prediksi <code>0</code>)<br>
+                    Female, 38 thn, hipertensi 0, jantung 0, glukosa 101,45, BMI kosong (imputasi median), formerly smoked.
                 </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+                """,
+                unsafe_allow_html=True,
+            )
     with h2:
-        st.markdown(
-            f"""
-            <div class="ss-card" style="border-left:4px solid {WARNING};">
-                <div style="margin-bottom:6px;">{render_pill_html("Studi Kasus M2 · Bayu (41525010020)", "warning")}</div>
-                <p class="ss-card-title">Indeks Uji #94 (ID 54385) — False Negative (SMOTENC)</p>
-                <p class="ss-card-desc" style="margin-top:6px;line-height:1.55;">
-                    <b>Probabilitas:</b> <code>0,1857</code> (LR-SMOTENC) &amp; <code>0,0550</code> (RF-SMOTENC)<br>
-                    <b>Profil:</b> Male, usia 45 thn, hipertensi <code>0</code>, jantung <code>0</code>, glukosa <code>64,14</code>, BMI <code>29,4</code> (lengkap), <code>never smoked</code>.
+        with st.container(border=True):
+            st.markdown(render_pill_html("Studi Kasus M2 · Bayu (41525010020)", "warning"), unsafe_allow_html=True)
+            st.markdown(
+                f"""
+                <p class="ss-sec-title" style="margin-top:8px;">Indeks Uji #94 (ID 54385) — False Negative (SMOTENC)</p>
+                <p class="ss-sec-sub" style="margin-bottom:0;">
+                    <b>Probabilitas:</b> <code>18,57%</code> (LR-SMOTENC) &amp; <code>5,50%</code> (RF-SMOTENC)<br>
+                    Male, 45 thn, hipertensi 0, jantung 0, glukosa 64,14, BMI 29,4 (lengkap), never smoked.
                 </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
+                """,
+                unsafe_allow_html=True,
+            )
+
+    with st.container(border=True):
+        c1, c2, c3 = st.columns([1.2, 1.6, 1.0], vertical_alignment="bottom")
+        with c1:
+            err_model = st.selectbox(
+                "Pilih Model",
+                options=active_models,
+                index=active_models.index("LR - SMOTENC") if "LR - SMOTENC" in active_models else 0,
+            )
+        with c2:
+            err_type_filter = st.radio(
+                "Jenis Kesalahan",
+                ["False Negative (FN)", "False Positive (FP)", "Semua Kesalahan"],
+                horizontal=True,
+            )
+
+        y_prob = prob_store[err_model]
+        y_pred = (y_prob >= 0.5).astype(int)
+
+        err_df = X_test.copy()
+        err_df.insert(0, "index_data", X_test.index)
+        err_df.insert(1, "patient_id", df.loc[X_test.index, "id"].values)
+        err_df["aktual"] = y_test.values
+        err_df["prediksi"] = y_pred
+        err_df["prob_stroke"] = np.round(y_prob, 4)
+        err_df["tipe_error"] = np.where(
+            (err_df["aktual"] == 1) & (err_df["prediksi"] == 0),
+            "False Negative (FN)",
+            np.where(
+                (err_df["aktual"] == 0) & (err_df["prediksi"] == 1),
+                "False Positive (FP)",
+                "Benar",
+            ),
         )
 
-    c1, c2, c3 = st.columns([1.3, 1.5, 1])
-    with c1:
-        err_model = st.selectbox(
-            "Pilih Model:",
-            options=active_models,
-            index=active_models.index("LR - SMOTENC") if "LR - SMOTENC" in active_models else 0,
-        )
-    with c2:
-        err_type_filter = st.radio(
-            "Filter Jenis Kesalahan:",
-            ["False Negative (FN)", "False Positive (FP)", "Semua Kesalahan"],
-            horizontal=True,
-        )
+        if err_type_filter == "Semua Kesalahan":
+            view_df = err_df[err_df["tipe_error"] != "Benar"].sort_values("prob_stroke", ascending=False)
+        else:
+            view_df = err_df[err_df["tipe_error"] == err_type_filter].sort_values("prob_stroke", ascending=False)
 
-    y_prob = prob_store[err_model]
-    y_pred = (y_prob >= 0.5).astype(int)
+        with c3:
+            st.download_button(
+                "Download Kasus (.csv)",
+                data=to_csv_bytes(view_df),
+                file_name=f"error_analysis_{err_model.lower().replace(' ', '_')}.csv",
+                mime="text/csv",
+                icon=":material/download:",
+                width="stretch",
+            )
 
-    err_df = X_test.copy()
-    err_df.insert(0, "index_data", X_test.index)
-    err_df.insert(1, "patient_id", df.loc[X_test.index, "id"].values)
-    err_df["aktual"] = y_test.values
-    err_df["prediksi"] = y_pred
-    err_df["prob_stroke"] = np.round(y_prob, 4)
-    err_df["tipe_error"] = np.where(
-        (err_df["aktual"] == 1) & (err_df["prediksi"] == 0),
-        "False Negative (FN)",
-        np.where(
-            (err_df["aktual"] == 0) & (err_df["prediksi"] == 1),
-            "False Positive (FP)",
-            "Benar",
-        ),
-    )
-
-    if err_type_filter == "Semua Kesalahan":
-        view_df = err_df[err_df["tipe_error"] != "Benar"].sort_values("prob_stroke", ascending=False)
-    else:
-        view_df = err_df[err_df["tipe_error"] == err_type_filter].sort_values("prob_stroke", ascending=False)
-
-    with c3:
-        st.markdown("<div style='height:26px'></div>", unsafe_allow_html=True)
-        st.download_button(
-            "Download Kasus Error (.csv)",
-            data=to_csv_bytes(view_df),
-            file_name=f"error_analysis_{err_model.lower().replace(' ', '_')}.csv",
-            mime="text/csv",
-            icon=":material/download:",
-            width="stretch",
-        )
-
-    st.caption(f"Ditemukan **{len(view_df)}** kasus `{err_type_filter}` pada model **{err_model}** (threshold 0.50).")
-    st.dataframe(view_df.reset_index(drop=True), width="stretch", height=300, hide_index=True)
+        st.caption(f"Ditemukan **{len(view_df)}** kasus `{err_type_filter}` pada **{err_model}** (threshold 0.50).")
+        st.dataframe(view_df.reset_index(drop=True), width="stretch", height=270, hide_index=True)
 
     if len(view_df) > 0:
-        st.divider()
-        st.markdown('<p class="ss-card-title">Bedah Detail 1 Kasus Pasien & Kontribusi Fitur</p>', unsafe_allow_html=True)
-        chosen_idx = st.selectbox(
-            "Pilih Indeks Data Uji untuk Dibedah:",
-            options=view_df["index_data"].tolist(),
-        )
-        row = view_df[view_df["index_data"] == chosen_idx].iloc[0]
+        with st.container(border=True):
+            sel_l, sel_r = st.columns([1.8, 1.2], vertical_alignment="bottom")
+            with sel_l:
+                render_section_header("Bedah Detail 1 Kasus Salah Prediksi", "Pilih indeks pasien untuk melihat faktor apa yang menarik skor model")
+            with sel_r:
+                chosen_idx = st.selectbox("Pilih Indeks Data Uji", options=view_df["index_data"].tolist())
 
-        d1, d2, d3, d4 = st.columns(4)
-        with d1:
-            render_kpi_card("Indeks / Patient ID", f"#{int(row['index_data'])}", f"Patient ID: {int(row['patient_id'])}", "id_card", "info", "muted")
-        with d2:
-            render_kpi_card("Aktual vs Prediksi", f"{int(row['aktual'])} vs {int(row['prediksi'])}", row["tipe_error"], "alert", "danger", "danger")
-        with d3:
-            render_kpi_card("Probabilitas Model", f"{row['prob_stroke'] * 100:.2f}%", f"Model: {err_model}", "bar_chart", "warning", "muted")
-        with d4:
-            render_kpi_card("Profil Usia & Glukosa", f"{row['age']:.0f} thn", f"Glukosa {row['avg_glucose_level']:.1f} | BMI {'NaN' if pd.isna(row['bmi']) else row['bmi']}", "activity", "ai", "muted")
+            row = view_df[view_df["index_data"] == chosen_idx].iloc[0]
+            d1, d2, d3, d4 = st.columns(4)
+            with d1:
+                render_kpi_card("Indeks / Patient ID", f"#{int(row['index_data'])}", f"ID: {int(row['patient_id'])}", "id_card", "info", "muted")
+            with d2:
+                render_kpi_card("Aktual vs Prediksi", f"{int(row['aktual'])} vs {int(row['prediksi'])}", row["tipe_error"], "alert", "danger", "danger")
+            with d3:
+                render_kpi_card("Probabilitas", f"{row['prob_stroke'] * 100:.2f}%", err_model, "bar_chart", "warning", "muted")
+            with d4:
+                render_kpi_card("Usia & Glukosa", f"{row['age']:.0f} thn", f"Glukosa {row['avg_glucose_level']:.1f} · BMI {'NaN' if pd.isna(row['bmi']) else row['bmi']}", "activity", "ai", "muted")
 
-        case_input = X_test.loc[[chosen_idx]]
-        contrib_case, _ = compute_local_feature_contributions(err_model, case_input, bundle)
-        fig_case = go.Figure(
-            data=[
-                go.Bar(
-                    y=contrib_case["Fitur"],
-                    x=contrib_case["Kontribusi"],
-                    orientation="h",
-                    marker_color=[DANGER if v >= 0 else BRAND for v in contrib_case["Kontribusi"]],
-                    text=[f"{v:+.3f}" for v in contrib_case["Kontribusi"]],
-                    textposition="outside",
-                )
-            ]
-        )
-        fig_case.update_layout(
-            title=f"Kenapa Model {err_model} Memprediksi {row['prob_stroke'] * 100:.2f}% pada Indeks #{int(chosen_idx)}?",
-            xaxis_title="Mendorong ke Tidak Stroke  |  Mendorong ke Stroke",
-            showlegend=False,
-        )
-        st.plotly_chart(style_plotly(fig_case, height=340), width="stretch")
+            st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+            case_input = X_test.loc[[chosen_idx]]
+            contrib_case, _ = compute_local_feature_contributions(err_model, case_input, bundle)
+            fig_case = go.Figure(
+                data=[
+                    go.Bar(
+                        y=contrib_case["Fitur"],
+                        x=contrib_case["Kontribusi"],
+                        orientation="h",
+                        marker_color=[DANGER if v >= 0 else BRAND for v in contrib_case["Kontribusi"]],
+                        text=[f"{v:+.3f}" for v in contrib_case["Kontribusi"]],
+                        textposition="outside",
+                    )
+                ]
+            )
+            fig_case.update_layout(
+                xaxis_title="Mendorong ke Tidak Stroke  |  Mendorong ke Stroke",
+                showlegend=False,
+            )
+            st.plotly_chart(style_plotly(fig_case, height=310), width="stretch")
 
 
 # ==================================================
@@ -2709,152 +2617,149 @@ elif menu == "Error Analysis (M2)":
 else:
     render_page_header(
         eyebrow="Dokumentasi & Pusat Unduh Data",
-        title="Kesimpulan, Ekspor CSV & Tim Kelompok 5",
-        subtitle="Ringkasan temuan ilmiah, pusat unduh seluruh artefak CSV (siap buka di Excel), dan pembagian peran resmi Kelompok 5.",
+        title="Laporan Ringkas, Ekspor CSV & Tim",
+        subtitle="Unduh seluruh data dan hasil eksperimen dalam 1 klik (format UTF-8 BOM siap Excel) serta lihat struktur resmi Kelompok 5.",
         badge_text="Universitas Mercu Buana · Teknik Informatika",
     )
 
-    st.markdown(
-        '<div class="ss-card"><p class="ss-card-title">Pusat Unduh Data & Laporan CSV (Excel-Ready UTF-8 BOM)</p>'
-        '<p class="ss-card-desc">Unduh seluruh hasil eksperimen, cohort prediksi, dan dataset dengan 1 klik</p></div>',
-        unsafe_allow_html=True,
-    )
-    e1, e2, e3, e4 = st.columns(4)
-    with e1:
-        st.download_button(
-            "Dataset Asli (5.110 Baris)",
-            data=to_csv_bytes(df),
-            file_name="healthcare_dataset_stroke_data.csv",
-            mime="text/csv",
-            icon=":material/download:",
-            width="stretch",
+    with st.container(border=True):
+        render_section_header(
+            "Pusat Unduh CSV (Siap Buka di Excel)",
+            "Semua file diekspor dalam format UTF-8 BOM sehingga kolom langsung rapi di Microsoft Excel.",
         )
-    with e2:
-        st.download_button(
-            "Evaluasi Lengkap 10 Model",
-            data=to_csv_bytes(metrics_df),
-            file_name="evaluasi_10_model_kelompok5.csv",
-            mime="text/csv",
-            icon=":material/download:",
-            width="stretch",
-        )
-    with e3:
-        full_cohort_export = X_test.copy()
-        full_cohort_export.insert(0, "index_uji", X_test.index)
-        full_cohort_export.insert(1, "patient_id", df.loc[X_test.index, "id"].values)
-        full_cohort_export["aktual_stroke"] = y_test.values
-        full_cohort_export["prob_LR_SMOTENC"] = np.round(prob_store["LR - SMOTENC"], 4)
-        full_cohort_export["prob_LR_SMOTE"] = np.round(prob_store["LR - SMOTE"], 4)
-        full_cohort_export["prob_RF_SMOTENC"] = np.round(prob_store["RF - SMOTENC"], 4)
-        st.download_button(
-            "Prediksi 1.022 Data Uji",
-            data=to_csv_bytes(full_cohort_export),
-            file_name="hasil_prediksi_1022_data_uji.csv",
-            mime="text/csv",
-            icon=":material/download:",
-            width="stretch",
-        )
-    with e4:
-        cost_10_20 = cm_df.copy()
-        cost_10_20["Biaya_FN10_FP1"] = cost_10_20["FN"] * 10 + cost_10_20["FP"]
-        cost_10_20["Biaya_FN20_FP1"] = cost_10_20["FN"] * 20 + cost_10_20["FP"]
-        st.download_button(
-            "Analisis Biaya FN:FP (10:1 & 20:1)",
-            data=to_csv_bytes(cost_10_20),
-            file_name="analisis_biaya_risiko_kelompok5.csv",
-            mime="text/csv",
-            icon=":material/download:",
-            width="stretch",
-        )
+        e1, e2, e3, e4 = st.columns(4)
+        with e1:
+            st.download_button(
+                "Dataset Asli (5.110)",
+                data=to_csv_bytes(df),
+                file_name="healthcare_dataset_stroke_data.csv",
+                mime="text/csv",
+                icon=":material/download:",
+                width="stretch",
+            )
+        with e2:
+            st.download_button(
+                "Evaluasi 10 Model",
+                data=to_csv_bytes(metrics_df),
+                file_name="evaluasi_10_model_kelompok5.csv",
+                mime="text/csv",
+                icon=":material/download:",
+                width="stretch",
+            )
+        with e3:
+            full_cohort_export = X_test.copy()
+            full_cohort_export.insert(0, "index_uji", X_test.index)
+            full_cohort_export.insert(1, "patient_id", df.loc[X_test.index, "id"].values)
+            full_cohort_export["aktual_stroke"] = y_test.values
+            full_cohort_export["prob_LR_SMOTENC"] = np.round(prob_store["LR - SMOTENC"], 4)
+            full_cohort_export["prob_LR_SMOTE"] = np.round(prob_store["LR - SMOTE"], 4)
+            full_cohort_export["prob_RF_SMOTENC"] = np.round(prob_store["RF - SMOTENC"], 4)
+            st.download_button(
+                "Prediksi 1.022 Data Uji",
+                data=to_csv_bytes(full_cohort_export),
+                file_name="hasil_prediksi_1022_data_uji.csv",
+                mime="text/csv",
+                icon=":material/download:",
+                width="stretch",
+            )
+        with e4:
+            cost_10_20 = cm_df.copy()
+            cost_10_20["Biaya_FN10_FP1"] = cost_10_20["FN"] * 10 + cost_10_20["FP"]
+            cost_10_20["Biaya_FN20_FP1"] = cost_10_20["FN"] * 20 + cost_10_20["FP"]
+            st.download_button(
+                "Biaya Risiko FN:FP",
+                data=to_csv_bytes(cost_10_20),
+                file_name="analisis_biaya_risiko_kelompok5.csv",
+                mime="text/csv",
+                icon=":material/download:",
+                width="stretch",
+            )
 
-    st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
     col_l, col_r = st.columns(2)
     with col_l:
-        st.markdown(
-            f"""
-            <div class="ss-card">
-                <p class="ss-card-title">Temuan Utama Penelitian</p>
-                <ul style="font-size:13px;color:{INK};line-height:1.7;padding-left:18px;margin-top:10px;">
-                    <li><b>Imbalance Ekstrem:</b> Dari 5.110 pasien, hanya <b>249 (4,87%)</b> mengalami stroke (rasio 19,5:1).</li>
-                    <li><b>Accuracy Trap:</b> <code>LR - Baseline</code> meraih Accuracy 95,21% tetapi Recall hanya <b>2%</b> (49/50 stroke terlewat).</li>
-                    <li><b>Dampak SMOTENC:</b> <code>LR - SMOTENC</code> menaikkan Recall menjadi <b>80%</b> (40/50 terdeteksi; FN turun 49 menjadi 10) dengan F1 tertinggi (<b>0,2410</b>).</li>
-                    <li><b>Pembanding Decision Tree:</b> <code>DT - Baseline</code> (Recall 18%) &amp; <code>DT - Class Weight</code> (Recall 10%) memperlihatkan kecenderungan overfitting pohon tunggal dibanding model linier terregularisasi.</li>
-                    <li><b>Efisiensi Biaya Risiko:</b> Pada rasio biaya <code>FN:FP = 10:1</code> dan <code>20:1</code>, <code>LR - SMOTENC</code> mencetak total biaya risiko terendah.</li>
+        with st.container(border=True):
+            render_section_header("Kesimpulan Utama")
+            st.markdown(
+                f"""
+                <ul style="font-size:13px;color:{INK};line-height:1.75;padding-left:18px;margin:0;">
+                    <li><b>Imbalance Ekstrem:</b> Dari 5.110 pasien, hanya <b>249 (4,87%)</b> stroke (rasio 19,5:1).</li>
+                    <li><b>Accuracy Trap:</b> <code>LR - Baseline</code> meraih Accuracy 95,21% namun Recall hanya <b>2%</b> (49/50 stroke terlewat).</li>
+                    <li><b>Efektivitas SMOTENC:</b> <code>LR - SMOTENC</code> menaikkan Recall ke <b>80%</b> (FN turun 49 menjadi 10) dengan F1 tertinggi <b>0,2410</b>.</li>
+                    <li><b>Pembanding Decision Tree:</b> <code>DT - Baseline</code> (18%) &amp; <code>DT - Class Weight</code> (10%) rentan overfitting dibanding model linier terregularisasi.</li>
+                    <li><b>Biaya Terendah:</b> Pada rasio <code>FN:FP = 10:1</code> dan <code>20:1</code>, <code>LR - SMOTENC</code> mencetak biaya risiko terendah.</li>
                 </ul>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+                """,
+                unsafe_allow_html=True,
+            )
     with col_r:
-        st.markdown(
-            f"""
-            <div class="ss-card">
-                <p class="ss-card-title">Rekomendasi Skrining Klinis</p>
-                <ul style="font-size:13px;color:{INK};line-height:1.7;padding-left:18px;margin-top:10px;">
-                    <li>Gunakan <b><code>LR - SMOTENC</code></b> sebagai kandidat utama alat bantu skrining awal (Recall 80%, F1 tertinggi, FP paling rendah di kelasnya).</li>
-                    <li>Terapkan stratifikasi 3 tingkat (<b>KRITIS</b>, <b>WASPADA</b>, <b>AMAN</b>) agar kapasitas pemeriksaan medis fokus pada pasien berisiko tinggi.</li>
-                    <li>Sesuaikan threshold probabilitas secara dinamis sesuai rasio biaya <code>FN:FP</code> klinik (cutoff optimal <b>0,70</b> di 10:1 dan <b>0,55</b> di 20:1).</li>
-                    <li>Perlakukan seluruh skor prediksi sebagai <b>sinyal prioritas rujukan</b>, bukan diagnosis medis final.</li>
+        with st.container(border=True):
+            render_section_header("Rekomendasi Implementasi")
+            st.markdown(
+                f"""
+                <ul style="font-size:13px;color:{INK};line-height:1.75;padding-left:18px;margin:0;">
+                    <li>Gunakan <b><code>LR - SMOTENC</code></b> sebagai kandidat utama alat bantu skrining awal.</li>
+                    <li>Terapkan stratifikasi 3 tingkat (<b>KRITIS</b>, <b>WASPADA</b>, <b>AMAN</b>) agar rujukan klinis lebih terarah.</li>
+                    <li>Atur threshold sesuai kapasitas klinik (cutoff optimal <b>0,70</b> di 10:1 dan <b>0,55</b> di 20:1).</li>
+                    <li>Gunakan skor prediksi sebagai <b>sinyal prioritas pemeriksaan</b>, bukan pengganti diagnosis dokter.</li>
                 </ul>
+                """,
+                unsafe_allow_html=True,
+            )
+
+    with st.container(border=True):
+        render_section_header("Struktur Tim & Pembagian Peran — Kelompok 5 (UMB)")
+        team_df = pd.DataFrame(
+            [
+                {
+                    "No": 1,
+                    "Nama Anggota": "Arjuna Putra Raspati Pinayungan",
+                    "NIM": "41525010139",
+                    "Peran": "Project Lead & Data Governance",
+                    "Tanggung Jawab Utama": "Koordinasi proyek, perumusan masalah, integrasi hasil, manajemen GitHub, & tata kelola pengerjaan",
+                },
+                {
+                    "No": 2,
+                    "Nama Anggota": "Bayu Samudra B",
+                    "NIM": "41525010020",
+                    "Peran": "Machine Learning Modeler & Full-Stack Developer",
+                    "Tanggung Jawab Utama": "Pembangunan, pelatihan, & evaluasi Logistic Regression, Decision Tree, dan Random Forest (Class Weight, SMOTE, SMOTENC), Error Analysis, serta pengembangan aplikasi web dashboard",
+                },
+                {
+                    "No": 3,
+                    "Nama Anggota": "Valiant Tegar Pratomo",
+                    "NIM": "41525010168",
+                    "Peran": "Data Analyst",
+                    "Tanggung Jawab Utama": "Eksplorasi data (EDA), statistik deskriptif, analisis distribusi kelas, & interpretasi temuan",
+                },
+                {
+                    "No": 4,
+                    "Nama Anggota": "Muhammad Hafiz Azvi",
+                    "NIM": "41525010108",
+                    "Peran": "Dashboard & Report",
+                    "Tanggung Jawab Utama": "Visualisasi hasil, penyusunan & revisi laporan artikel ilmiah, ringkasan rekomendasi, & materi presentasi",
+                },
+                {
+                    "No": 5,
+                    "Nama Anggota": "Pandu Pratama",
+                    "NIM": "41525010045",
+                    "Peran": "Data Preprocessing",
+                    "Tanggung Jawab Utama": "Pemeriksaan kualitas data, imputasi missing value, encoding, scaling, & pembagian data",
+                },
+            ]
+        )
+        st.dataframe(team_df, width="stretch", hide_index=True)
+
+        st.markdown(
+            """
+            <div class="ss-banner ss-banner-brand">
+                <b>Tautan Resmi Proyek Kelompok 5:</b><br>
+                &bull; GitHub Repository: <a href="https://github.com/lyeiz/sains-data-mini-project-kelompok-5" target="_blank">https://github.com/lyeiz/sains-data-mini-project-kelompok-5</a><br>
+                &bull; Google Colab Kelompok 5: <a href="https://colab.research.google.com/drive/16uJXoVjCXrD39-8kt4rw2AEJ8s-AEKsj" target="_blank">https://colab.research.google.com/drive/16uJXoVjCXrD39-8kt4rw2AEJ8s-AEKsj</a>
+            </div>
+            <div class="ss-banner ss-banner-warning">
+                <b>Disclaimer Akademik:</b> Aplikasi ini merupakan karya akademik Mini Project Sains Data (Universitas Mercu Buana)
+                dan <b>bukan</b> alat diagnosis medis maupun pengganti pemeriksaan dokter.
             </div>
             """,
             unsafe_allow_html=True,
         )
-
-    team_df = pd.DataFrame(
-        [
-            {
-                "No": 1,
-                "Nama Anggota": "Arjuna Putra Raspati Pinayungan",
-                "NIM": "41525010139",
-                "Peran": "Project Lead & Data Governance",
-                "Tanggung Jawab Utama": "Koordinasi proyek, perumusan masalah, integrasi hasil, manajemen GitHub, & tata kelola pengerjaan",
-            },
-            {
-                "No": 2,
-                "Nama Anggota": "Bayu Samudra B",
-                "NIM": "41525010020",
-                "Peran": "Machine Learning Modeler & Full-Stack Developer",
-                "Tanggung Jawab Utama": "Pembangunan, pelatihan, & evaluasi Logistic Regression, Decision Tree, dan Random Forest (Class Weight, SMOTE, SMOTENC), Error Analysis, serta pengembangan aplikasi web dashboard",
-            },
-            {
-                "No": 3,
-                "Nama Anggota": "Valiant Tegar Pratomo",
-                "NIM": "41525010168",
-                "Peran": "Data Analyst",
-                "Tanggung Jawab Utama": "Eksplorasi data (EDA), statistik deskriptif, analisis distribusi kelas, & interpretasi temuan",
-            },
-            {
-                "No": 4,
-                "Nama Anggota": "Muhammad Hafiz Azvi",
-                "NIM": "41525010108",
-                "Peran": "Dashboard & Report",
-                "Tanggung Jawab Utama": "Visualisasi hasil, penyusunan & revisi laporan artikel ilmiah, ringkasan rekomendasi, & materi presentasi",
-            },
-            {
-                "No": 5,
-                "Nama Anggota": "Pandu Pratama",
-                "NIM": "41525010045",
-                "Peran": "Data Preprocessing",
-                "Tanggung Jawab Utama": "Pemeriksaan kualitas data, imputasi missing value, encoding, scaling, & pembagian data",
-            },
-        ]
-    )
-
-    st.markdown('<p class="ss-card-title" style="margin-bottom:8px;">Struktur Tim & Pembagian Peran — Kelompok 5 (UMB)</p>', unsafe_allow_html=True)
-    st.dataframe(team_df, width="stretch", hide_index=True)
-
-    st.markdown(
-        """
-        <div class="ss-banner ss-banner-brand">
-            <b>Tautan Resmi Proyek Kelompok 5:</b><br>
-            &bull; GitHub Hosting: <a href="https://github.com/lyeiz/sains-data-mini-project-kelompok-5" target="_blank">https://github.com/lyeiz/sains-data-mini-project-kelompok-5</a><br>
-            &bull; Google Colab Kelompok 5: <a href="https://colab.research.google.com/drive/16uJXoVjCXrD39-8kt4rw2AEJ8s-AEKsj" target="_blank">https://colab.research.google.com/drive/16uJXoVjCXrD39-8kt4rw2AEJ8s-AEKsj</a>
-        </div>
-        <div class="ss-banner ss-banner-warning">
-            <b>Disclaimer Akademik:</b> Aplikasi ini merupakan karya akademik Mini Project Sains Data (Universitas Mercu Buana)
-            dan <b>bukan</b> alat diagnosis medis maupun pengganti pemeriksaan dokter.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
